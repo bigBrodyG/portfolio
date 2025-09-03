@@ -49,9 +49,10 @@ const activityTypeIcons: { [key: string]: React.ReactNode } = {
   "Training Program": <BookOpenCheck className="h-4 w-4" />,
   "CTF Competition": <Trophy className="h-4 w-4" />,
   Certification: <Award className="h-4 w-4" />,
+  "Workshop / Lab": <BookOpenCheck className="h-4 w-4" />,
 };
 
-type Activity = (typeof learningCategories)[number]["activities"][number];
+type Activity = (typeof learningCategories)[number]["activities"][number] & { imageUrl?: string };
 
 export default function LearningGrowthPage() {
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(null);
@@ -95,7 +96,7 @@ export default function LearningGrowthPage() {
                       >
                         <div className="relative h-48 w-full">
                           <Image
-                            src={`https://picsum.photos/400/300?random=${index + 1}`}
+                            src={activity.imageUrl || `https://picsum.photos/400/300?random=${index + 1}`}
                             alt={activity.name}
                             fill
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -134,7 +135,7 @@ export default function LearningGrowthPage() {
               <DialogContent className="sm:max-w-2xl bg-card/80 backdrop-blur-xl border-white/20">
                 <div className="relative h-64 w-full rounded-t-lg overflow-hidden -m-6 mb-6">
                     <Image
-                        src={`https://picsum.photos/800/400?random=${learningCategories.flatMap(c => c.activities).indexOf(selectedActivity) + 1}`}
+                        src={selectedActivity.imageUrl || `https://picsum.photos/800/400?random=${learningCategories.flatMap(c => c.activities).indexOf(selectedActivity) + 1}`}
                         alt={selectedActivity.name}
                         fill
                         className="object-cover"

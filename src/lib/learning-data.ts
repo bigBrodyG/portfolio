@@ -9,6 +9,7 @@ export const learningCategories = [
         year: 2021,
         location: "Montecreto (IT)",
         description: "Immersive coding, robotics, and home automation camp. Gained hands-on experience with hardware and collaborative project development.",
+        imageUrl: "https://summercamp.makerdojo.it/wp-content/uploads/2023/04/Montecreto-900x641-1.webp",
       },
       {
         name: "Tech Starting Approach Lab with CASCO Learning",
