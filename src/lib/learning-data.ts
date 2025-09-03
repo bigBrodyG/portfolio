@@ -1,3 +1,4 @@
+
 export const learningCategories = [
   {
     title: "Coding & Robotics",
@@ -10,11 +11,11 @@ export const learningCategories = [
         description: "Immersive coding, robotics, and home automation camp. Gained hands-on experience with hardware and collaborative project development.",
       },
       {
-        name: "Maker Dojo – Talents for Future",
-        type: "Workshop",
+        name: "Tech Starting Approach Lab with CASCO Learning",
+        type: "Workshop / Lab",
         year: 2024,
         location: "Modena (IT)",
-        description: "Intensive 2-day workshop on personal skills, teamwork, and collaboration, honing soft skills essential for the tech industry.",
+        description: "Introductory experience in technology and innovation, combining coding, electronics, and creative problem-solving through the CASCO Learning methodology. Focused on hands-on experimentation, teamwork, and building a strong foundation in digital skills.",
       },
       {
         name: "Python Stage",
