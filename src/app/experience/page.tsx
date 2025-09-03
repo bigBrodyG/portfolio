@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import { learningCategories } from "@/lib/learning-data";
 import {
   Card,
@@ -76,8 +76,18 @@ export default function LearningGrowthPage() {
                 {category.activities.map((activity, index) => (
                   <Card
                     key={index}
-                    className="flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30"
+                    className="flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30 overflow-hidden"
                   >
+                    <div className="relative h-48 w-full">
+                       <Image
+                        src={`https://picsum.photos/400/300?random=${index + 1}`}
+                        alt={activity.name}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={activity.type.toLowerCase()}
+                      />
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    </div>
                     <CardHeader>
                       <CardTitle className="font-headline text-2xl text-primary-foreground">
                         {activity.name}

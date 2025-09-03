@@ -13,24 +13,27 @@ export const projects = [
     tags: ["React", "Solidity", "Web3.js", "IPFS"],
     dataAiHint: "blockchain network",
   },
-  {
-    title: "MindScape VR",
-    description: "A virtual reality experience for mental wellness, offering guided meditations in immersive, AI-generated environments.",
-    imageUrl: "https://picsum.photos/600/400?random=3",
-    tags: ["Unity", "C#", "Stable Diffusion", "VR"],
-    dataAiHint: "virtual reality",
-  },
-  {
-    title: "QuantumFlow",
-    description: "A node-based interface for building and visualizing quantum computing circuits, simplifying algorithm design.",
-    imageUrl: "https://picsum.photos/600/400?random=4",
-    tags: ["Svelte", "TypeScript", "WebAssembly", "Rust"],
-    dataAiHint: "quantum computing",
-  },
 ];
 
 export const experiences: { title: string; company: string; date: string; description: string; }[] = [
- 
+  {
+    title: "Cybersecurity Intern",
+    company: "SecureTech Innovations",
+    date: "Summer 2024",
+    description: "Assisted the security operations team with monitoring network traffic, analyzing potential threats, and responding to incidents. Gained hands-on experience with SIEM tools and vulnerability scanning.",
+  },
+  {
+    title: "Software Developer Intern",
+    company: "Creative Code Labs",
+    date: "Summer 2023",
+    description: "Contributed to the development of a client-facing web application using React and Node.js. Collaborated with a team of developers to implement new features and resolve bugs.",
+  },
+  {
+    title: "IT Support Assistant",
+    company: "University of Technology",
+    date: "2022 - 2023",
+    description: "Provided technical support to students and faculty, resolving hardware and software issues. Managed user accounts and maintained campus computer labs.",
+  },
 ];
 
 

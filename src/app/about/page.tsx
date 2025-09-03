@@ -9,6 +9,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
+import Timeline from "@/components/timeline";
 
 function AnimatedParagraph({ text, delay }: { text: string; delay: number }) {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
@@ -95,6 +96,7 @@ export default function AboutPage() {
           </CardContent>
         </Card>
       </section>
+      <Timeline />
     </div>
   );
 }
