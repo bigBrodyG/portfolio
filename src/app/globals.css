@@ -98,6 +98,20 @@ body {
       radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.1) 0px, transparent 50%),
       radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.1) 0px, transparent 50%);
   }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    background: transparent;
+    animation: grain 8s steps(10) infinite;
+    z-index: 100;
+  }
+
   html {
     scroll-behavior: smooth;
   }

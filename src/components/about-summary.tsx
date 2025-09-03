@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function AboutSummary() {
   return (
-    <section className="py-24 sm:py-32 bg-secondary">
+    <section className="py-24 sm:py-32 bg-secondary/50">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -23,7 +23,7 @@ export default function AboutSummary() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
             </div>
             <div className="lg:col-start-2">
-              <Card className="bg-card/70 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-xl">
+              <Card className="bg-card/50 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-2xl">
                 <CardContent className="p-0">
                   <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
                   <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">

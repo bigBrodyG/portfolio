@@ -55,7 +55,7 @@ const skillCategories = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-secondary">
+    <section id="skills" className="py-24 sm:py-32 bg-secondary/50">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
@@ -69,7 +69,7 @@ export default function Skills() {
           {skillCategories.map((category) => (
             <div
               key={category.title}
-              className="rounded-2xl p-8 border bg-card/50 border-white/10"
+              className="rounded-2xl p-8 border bg-card/50 backdrop-blur-lg border-white/10"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
