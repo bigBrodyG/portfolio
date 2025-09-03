@@ -1,12 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const socialLinks = [
-  { name: "GitHub", icon: Github, url: "https://github.com" },
-  { name: "LinkedIn", icon: Linkedin, url: "https://linkedin.com" },
-  { name: "Twitter", icon: Twitter, url: "https://twitter.com" },
+  { name: "GitHub", icon: Github, url: "https://github.com/bigBrodyG" },
+  { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/giordi/" },
+  { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/fornari.giordano" },
 ];
 
 export default function Footer() {
