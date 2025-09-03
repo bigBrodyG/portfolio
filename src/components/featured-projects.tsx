@@ -36,7 +36,7 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
           {projects.map((project) => (
             <Card
               key={project.title}
-              className="group overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:shadow-primary/20 bg-card/50 backdrop-blur-lg border-white/10"
+              className="group overflow-hidden transition-all duration-300 ease-in-out hover:shadow-primary/20 bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl"
             >
               <CardHeader className="p-0">
                 <div className="relative h-60 w-full overflow-hidden">
