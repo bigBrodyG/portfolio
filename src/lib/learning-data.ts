@@ -25,6 +25,7 @@ export const learningCategories = [
         year: 2025,
         location: "UNIPR Parma (IT)",
         description: "Intensive 10-day workshop on Python and video game creation hosted by UNIPR, building a complete project from scratch.",
+        imageUrl: "https://franciuto.com/images/experiences/pygame_cert.webp",
       },
     ],
   },
