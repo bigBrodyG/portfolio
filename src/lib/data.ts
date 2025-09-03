@@ -1,10 +1,10 @@
 export const projects = [
   {
-    title: "Project Nebula",
-    description: "A real-time collaborative code editor with integrated AI-powered debugging and code completion.",
-    imageUrl: "https://picsum.photos/600/400?random=1",
-    tags: ["Next.js", "Genkit", "Firebase", "Monaco Editor"],
-    dataAiHint: "space galaxy",
+    title: "Maker Dojo - Summer Camp 2021",
+    description: "A two-week intensive coding camp focused on Arduino, electronics, and collaborative problem-solving. I built and programmed embedded systems, strengthened my C/C++ skills, and learned to work effectively in a team.",
+    imageUrl: "https://summercamp.makerdojo.it/wp-content/uploads/2023/04/Montecreto-900x641-1.webp",
+    tags: ["Arduino", "C/C++", "Electronics", "Teamwork"],
+    dataAiHint: "summer camp coding",
   },
   {
     title: "Chrono-Syncer",
@@ -34,13 +34,13 @@ export const experiences = [
     title: "IT & Telecommunications",
     company: "ITIS Leonardo da Vinci, Parma",
     date: "2022 – 2027 (Expected)",
-    description: "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery. But I’ve never been content with theory alone—I love to build. In my second year, this curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes. Then I discovered cybersecurity, and everything shifted. What started as a school course evolved into a national training camp experience, where I placed 69th in Italy and earned a seat at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel.",
+    description: "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery. But I’ve never been content with theory alone—I love to build. In my second year, this curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes. Then I discovered cybersecurity, and everything shifted. What started as a school course evolved into a national training camp experience, where I placed 14th in Italy and earned a Silver Medal at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel.",
   },
   {
     title: "Notable Experiences",
     company: "Extracurriculars",
     date: "1st - 3rd Year",
-    description: "1st year: Chemistry Olympics, Bocconi Mathematics Competition. 2nd year: Embedded systems projects (Arduino, ESP32). 3rd year: Bocconi Mathematics Competition, Cybersecurity training & competitions.",
+    description: "1st year: Chemistry Olympics, Archimede Mathematics Games (1st place in school). 2nd year: Embedded systems projects (Arduino, ESP32). 3rd year: Olicyber National Finals (Silver Medal), Cybersecurity training & competitions.",
   },
   {
     title: "Middle School",
