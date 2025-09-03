@@ -23,12 +23,12 @@ export default function Timeline({ isPreview = false }: { isPreview?: boolean })
           </p>
         </div>
         <div className="relative">
-          <div className="absolute left-1/2 -ml-px w-0.5 h-full bg-border" aria-hidden="true" />
+          <div className="absolute left-1/2 -ml-px w-0.5 h-full bg-gradient-to-b from-transparent via-primary/50 to-transparent" aria-hidden="true" />
           {displayedExperiences.map((item, index) => (
             <div key={index} className="relative mb-12">
               <div className={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
                 <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                  <div className={`bg-card/50 backdrop-blur-lg border border-white/10 p-6 rounded-lg shadow-lg ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
+                  <div className={`bg-card/70 border border-white/10 p-6 rounded-lg shadow-lg ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
                     <p className="text-sm font-semibold text-primary">{item.date}</p>
                     <h3 className="mt-1 text-xl font-bold text-primary-foreground">{item.title}</h3>
                     <p className="mt-1 text-base font-medium text-muted-foreground">{item.school}</p>
@@ -49,7 +49,7 @@ export default function Timeline({ isPreview = false }: { isPreview?: boolean })
                     )}
                   </div>
                 </div>
-                 <div className="z-10 flex items-center justify-center w-12 h-12 bg-primary rounded-full ring-8 ring-background text-primary-foreground absolute left-1/2 -translate-x-1/2">
+                 <div className="z-10 flex items-center justify-center w-12 h-12 bg-primary rounded-full ring-8 ring-background text-primary-foreground absolute left-1/2 -translate-x-1/2 shadow-lg shadow-primary/30">
                   {item.icon}
                 </div>
               </div>
