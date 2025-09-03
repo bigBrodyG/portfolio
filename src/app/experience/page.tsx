@@ -76,29 +76,37 @@ export default function LearningGrowthPage() {
                 {category.activities.map((activity, index) => (
                   <Card
                     key={index}
-                    className="flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30 overflow-hidden"
+                    tabIndex={0}
+                    className="group flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <div className="relative h-48 w-full">
                        <Image
                         src={`https://picsum.photos/400/300?random=${index + 1}`}
                         alt={activity.name}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                         data-ai-hint={activity.type.toLowerCase()}
                       />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/80 transition-colors" />
+                        <div className="absolute top-4 left-4">
+                          <Badge variant="secondary" className="flex items-center gap-2">
+                           {
+                              activityTypeIcons[
+                                activity.type as keyof typeof activityTypeIcons
+                              ]
+                            }
+                            {activity.type}
+                          </Badge>
+                        </div>
                     </div>
                     <CardHeader>
-                      <CardTitle className="font-headline text-2xl text-primary-foreground">
+                      <CardTitle className="font-headline text-2xl text-primary-foreground group-hover:text-primary transition-colors">
                         {activity.name}
                       </CardTitle>
-                      <CardDescription className="flex items-center text-base pt-2">
-                        {
-                          activityTypeIcons[
-                            activity.type as keyof typeof activityTypeIcons
-                          ]
-                        }
-                        <span className="ml-2">{activity.type}</span>
+                      <CardDescription className="flex items-center text-base pt-1">
+                        <span className="font-semibold">{activity.year}</span>
+                        <span className="mx-2">&bull;</span>
+                        <span>{activity.location}</span>
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow">
@@ -106,10 +114,6 @@ export default function LearningGrowthPage() {
                         {activity.description}
                       </p>
                     </CardContent>
-                    <div className="flex justify-between items-center p-6 pt-0">
-                      <Badge variant="secondary">{activity.location}</Badge>
-                      <Badge variant="outline">{activity.year}</Badge>
-                    </div>
                   </Card>
                 ))}
               </div>
