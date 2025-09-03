@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -55,16 +56,16 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
                 <CardTitle className="font-headline text-2xl text-primary-foreground">
                   {project.title}
                 </CardTitle>
-                <p className="mt-2 text-base text-muted-foreground">
-                  {project.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <Badge key={tag} variant="secondary">
                       {tag}
                     </Badge>
                   ))}
                 </div>
+                <p className="mt-4 text-base text-muted-foreground">
+                  {project.description}
+                </p>
               </CardContent>
               <CardFooter className="px-6 pb-6 flex justify-end gap-2">
                 <Button variant="ghost" size="icon" asChild>
