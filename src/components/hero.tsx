@@ -25,7 +25,7 @@ export default function Hero() {
           <span>Available for new projects</span>
         </div>
         <h1 className="mt-6 font-headline text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-          From Puzzles to Prototypes
+          Giordano Fornari
         </h1>
         <p className="mt-6 max-w-2xl font-body text-lg text-primary-foreground/80 sm:text-xl">
           My passion has always been figuring things out—whether it's a science competition, a cybersecurity challenge, or an electronics project. I love the process of building, breaking, and learning, and I channel that energy into creating things that are both innovative and secure.
