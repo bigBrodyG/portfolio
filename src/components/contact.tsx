@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -53,13 +53,12 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-24 sm:py-32">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Card className="max-w-3xl mx-auto">
+        <Card className="max-w-3xl mx-auto bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl">
           <CardHeader className="text-center">
-            <CardTitle className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+            <CardTitle className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
               Get In Touch
             </CardTitle>
-            <CardDescription className="mt-4 text-lg">
+            <CardDescription className="mt-4 text-lg text-muted-foreground">
               Have a project in mind or just want to say hello? Drop me a line.
             </CardDescription>
           </CardHeader>
@@ -112,15 +111,14 @@ export default function Contact() {
                   )}
                 />
                 <div className="text-center">
-                  <Button type="submit" size="lg">
-                    Send Message <Mail className="ml-2 h-5 w-5" />
+                  <Button type="submit" size="lg" className="font-bold">
+                    Send Message <Send className="ml-2 h-5 w-5" />
                   </Button>
                 </div>
               </form>
             </Form>
           </CardContent>
         </Card>
-      </div>
     </section>
   );
 }

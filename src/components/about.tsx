@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function AnimatedParagraph({ text, delay }: { text: string; delay: number }) {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
@@ -50,46 +51,48 @@ export default function About() {
   }, [toast]);
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-secondary">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
-          <div>
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-              About My Journey
-            </h2>
-            <div className="mt-8 space-y-6">
-              {loading ? (
-                <>
-                  <Skeleton className="h-6 w-full" />
-                  <Skeleton className="h-6 w-5/6" />
-                  <Skeleton className="h-6 w-full" />
-                  <Skeleton className="h-6 w-3/4" />
-                  <Skeleton className="h-6 w-full" />
-                </>
-              ) : (
-                story.map((paragraph, index) => (
-                  <AnimatedParagraph
-                    key={index}
-                    text={paragraph}
-                    delay={index * 100}
-                  />
-                ))
-              )}
+    <section id="about" className="py-24 sm:py-32">
+      <Card className="bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl">
+        <CardContent className="p-0">
+          <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+            <div className="p-8 lg:p-12">
+              <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+                About My Journey
+              </h2>
+              <div className="mt-8 space-y-6">
+                {loading ? (
+                  <>
+                    <Skeleton className="h-6 w-full" />
+                    <Skeleton className="h-6 w-5/6" />
+                    <Skeleton className="h-6 w-full" />
+                    <Skeleton className="h-6 w-3/4" />
+                    <Skeleton className="h-6 w-full" />
+                  </>
+                ) : (
+                  story.map((paragraph, index) => (
+                    <AnimatedParagraph
+                      key={index}
+                      text={paragraph}
+                      delay={index * 100}
+                    />
+                  ))
+                )}
+              </div>
+            </div>
+            <div className="aspect-[3/4] relative overflow-hidden rounded-r-lg">
+              <Image
+                src="https://picsum.photos/600/800"
+                alt="Portrait"
+                fill
+                className="object-cover"
+                data-ai-hint="man portrait"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10" />
             </div>
           </div>
-          <div className="aspect-[3/4] relative overflow-hidden rounded-2xl shadow-2xl">
-            <Image
-              src="https://picsum.photos/600/800"
-              alt="Portrait"
-              fill
-              className="object-cover"
-              data-ai-hint="man portrait"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10" />
-          </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </section>
   );
 }
