@@ -46,13 +46,6 @@ export const learningCategories = [
         location: "Kean University (US)",
         description: "Educational experience in the USA, gaining new perspectives on global tech trends and academic environments.",
       },
-      {
-        name: "MiniMaster 2030 Generation",
-        type: "Event",
-        year: 2023,
-        location: "ONU College, Turin (IT)",
-        description: "Participated in a UN simulation, developing diplomatic, negotiation, and public speaking skills in a formal setting.",
-      },
     ],
   },
   {
