@@ -36,11 +36,11 @@ export default function AboutSummary() {
             </div>
             <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-lg lg:-mb-12 lg:mt-12">
               <Image
-                src="https://picsum.photos/600/800"
-                alt="Portrait"
+                src="https://images.unsplash.com/photo-1715257742146-598dd2e9a00f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMnx8d29kZGVuJTIwbWluaW1hbCUyMHRleHR1cmV8ZW58MHx8fHwxNzU2OTEyMzEzfDA&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="Wooden texture background"
                 fill
                 className="object-cover"
-                data-ai-hint="man portrait"
+                data-ai-hint="wooden texture"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
