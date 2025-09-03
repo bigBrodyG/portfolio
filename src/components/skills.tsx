@@ -26,19 +26,12 @@ const skillCategories = [
       { name: "C", icon: <IconC className="h-8 w-8" /> },
       { name: "C++", icon: <IconCpp className="h-8 w-8" /> },
       { name: "Python", icon: <IconPython className="h-8 w-8" /> },
-      { name: "TypeScript", icon: <IconTypescript className="h-8 w-8" /> },
-      { name: "Next.js", icon: <IconNextjs className="h-8 w-8" /> },
-      { name: "React", icon: <IconReact className="h-8 w-8" /> },
-      { name: "Node.js", icon: <IconNodejs className="h-8 w-8" /> },
       { name: "Bash", icon: <IconGnuBash className="h-8 w-8" /> },
-      { name: "Tailwind CSS", icon: <IconTailwind className="h-8 w-8" /> },
     ],
   },
   {
     title: 'AI, DevOps & Platforms',
     skills: [
-      { name: "Genkit AI", icon: <IconGenkit className="h-8 w-8" /> },
-      { name: "Firebase", icon: <IconFirebase className="h-8 w-8" /> },
       { name: "Docker", icon: <IconDocker className="h-8 w-8" /> },
       { name: "Git", icon: <IconGit className="h-8 w-8" /> },
     ],
@@ -58,7 +51,6 @@ const skillCategories = [
       { name: "Burp Suite", icon: <ShieldCheck className="h-8 w-8" /> },
       { name: "Wireshark", icon: <ShieldCheck className="h-8 w-8" /> },
       { name: "Ghidra", icon: <ShieldCheck className="h-8 w-8" /> },
-      { name: "Flask", icon: <ToyBrick className="h-8 w-8" /> },
     ],
   },
 ];
