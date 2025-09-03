@@ -15,7 +15,7 @@ export default function AboutSummary() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-1">
           <div className="mx-auto max-w-3xl text-center">
-            <Card className="bg-card/50 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-2xl">
+            <Card className="bg-card/70 backdrop-blur-md border-white/10 p-8 lg:p-12 shadow-2xl">
               <CardContent className="p-0">
                 <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
                 <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
