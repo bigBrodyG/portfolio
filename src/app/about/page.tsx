@@ -58,7 +58,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
               <div className="p-8 lg:p-12">
                 <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
-                  About My Journey
+                  About me
                 </h2>
                 <div className="mt-8 space-y-6">
                   {loading ? (
