@@ -25,10 +25,10 @@ export default function Hero() {
           <span>Available for new projects</span>
         </div>
         <h1 className="mt-6 font-headline text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-          Driven by Curiosity, Built on Code
+          From Puzzles to Prototypes
         </h1>
         <p className="mt-6 max-w-2xl font-body text-lg text-primary-foreground/80 sm:text-xl">
-          From the thrill of science olympiads to the challenge of national cybersecurity finals, my path has always been about solving puzzles. I channel that passion into creating secure systems and innovative embedded solutions, always eager for the next problem to solve.
+          My passion has always been figuring things out—whether it's a science competition, a cybersecurity challenge, or an electronics project. I love the process of building, breaking, and learning, and I channel that energy into creating things that are both innovative and secure.
         </p>
         <div className="mt-10 flex items-center gap-4">
           <Button asChild size="lg" className="font-bold">
