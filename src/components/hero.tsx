@@ -25,10 +25,10 @@ export default function Hero() {
           <span>Available for new projects</span>
         </div>
         <h1 className="mt-6 font-headline text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-          I Build Exceptional Web Experiences
+          From Competitive Code to Secure Systems
         </h1>
         <p className="mt-6 max-w-2xl font-body text-lg text-primary-foreground/80 sm:text-xl">
-          As a creative developer, I craft beautiful, fast, and accessible websites that users love. Let's build something amazing together.
+          A cybersecurity enthusiast and embedded systems creator with a passion for turning complex challenges into secure, innovative solutions. Driven by a love for competition and hands-on building, I'm ready to shape a safer digital future.
         </p>
         <div className="mt-10 flex items-center gap-4">
           <Button asChild size="lg" className="font-bold">
