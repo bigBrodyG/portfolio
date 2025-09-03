@@ -1,4 +1,8 @@
 
+'use client';
+
+import { useInView } from '@/hooks/use-in-view';
+import { cn } from '@/lib/utils';
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -6,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function AboutSummary() {
+    const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
     <section 
       className="relative py-24 sm:py-32 bg-cover bg-center" 
@@ -15,7 +20,8 @@ export default function AboutSummary() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-1">
           <div className="mx-auto max-w-3xl text-center">
-            <Card className="bg-card/70 backdrop-blur-md border-white/10 p-8 lg:p-12 shadow-2xl">
+            <Card ref={ref} className={cn("bg-card/70 backdrop-blur-md border-white/10 p-8 lg:p-12 shadow-2xl transition-all duration-500", 
+                        isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>
               <CardContent className="p-0">
                 <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
                 <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">

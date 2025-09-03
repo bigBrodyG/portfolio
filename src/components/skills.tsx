@@ -1,4 +1,6 @@
 
+'use client';
+
 import {
   IconC,
   IconCpp,
@@ -12,6 +14,44 @@ import {
 } from "@/components/icons";
 import { Code, ShieldCheck, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useInView } from "@/hooks/use-in-view";
+
+
+function SkillCategory({ category, index }: { category: (typeof skillCategories)[number], index: number }) {
+  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
+  return (
+    <div
+      ref={ref}
+      className={cn("rounded-2xl p-8 border bg-card/50 backdrop-blur-lg border-white/10 transition-all duration-500", 
+                  isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}
+      style={{ transitionDelay: `${index * 150}ms` }}
+    >
+      <div className="flex items-center gap-4">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+          {category.icon}
+        </div>
+        <h3 className="text-2xl font-bold font-headline text-primary-foreground">
+          {category.title}
+        </h3>
+      </div>
+      <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-6">
+        {category.skills.map((skill) => (
+          <div
+            key={skill.name}
+            className="group relative flex flex-col items-center gap-3 text-center"
+          >
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
+              {skill.icon}
+            </div>
+            <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary-foreground">
+              {skill.name}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const skillCategories = [
   {
@@ -54,10 +94,11 @@ const skillCategories = [
 ];
 
 export default function Skills() {
+  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
     <section id="skills" className="py-24 sm:py-32 bg-secondary/50">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
             My Technical Toolbox
           </h2>
@@ -66,35 +107,8 @@ export default function Skills() {
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skillCategories.map((category) => (
-            <div
-              key={category.title}
-              className="rounded-2xl p-8 border bg-card/50 backdrop-blur-lg border-white/10"
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  {category.icon}
-                </div>
-                <h3 className="text-2xl font-bold font-headline text-primary-foreground">
-                  {category.title}
-                </h3>
-              </div>
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-6">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group relative flex flex-col items-center gap-3 text-center"
-                  >
-                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
-                      {skill.icon}
-                    </div>
-                    <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary-foreground">
-                      {skill.name}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {skillCategories.map((category, index) => (
+            <SkillCategory key={category.title} category={category} index={index} />
           ))}
         </div>
       </div>
