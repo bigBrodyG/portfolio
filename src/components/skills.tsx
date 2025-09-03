@@ -17,7 +17,6 @@ const skillCategories = [
   {
     title: 'Languages & Frameworks',
     icon: <Code className="h-6 w-6" />,
-    className: "from-blue-500/20 to-blue-500/5",
     skills: [
       { name: "C", icon: <IconC className="h-8 w-8" /> },
       { name: "C++", icon: <IconCpp className="h-8 w-8" /> },
@@ -28,7 +27,6 @@ const skillCategories = [
   {
     title: 'AI, DevOps & Platforms',
     icon: <Cpu className="h-6 w-6" />,
-    className: "from-purple-500/20 to-purple-500/5",
     skills: [
       { name: "Docker", icon: <IconDocker className="h-8 w-8" /> },
       { name: "Git", icon: <IconGit className="h-8 w-8" /> },
@@ -37,7 +35,6 @@ const skillCategories = [
   {
     title: 'Hardware & Design',
     icon: <Cpu className="h-6 w-6" />,
-    className: "from-red-500/20 to-red-500/5",
     skills: [
       { name: "Arduino", icon: <IconArduino className="h-8 w-8" /> },
       { name: "Raspberry Pi", icon: <IconRaspberryPi className="h-8 w-8" /> },
@@ -48,7 +45,6 @@ const skillCategories = [
   {
     title: 'Cybersecurity & More',
     icon: <ShieldCheck className="h-6 w-6" />,
-    className: "from-green-500/20 to-green-500/5",
     skills: [
       { name: "Burp Suite", icon: <ShieldCheck className="h-8 w-8" /> },
       { name: "Wireshark", icon: <ShieldCheck className="h-8 w-8" /> },
@@ -73,7 +69,7 @@ export default function Skills() {
           {skillCategories.map((category) => (
             <div
               key={category.title}
-              className={cn("rounded-2xl p-8 border bg-gradient-to-br border-white/10", category.className)}
+              className="rounded-2xl p-8 border bg-card/50 border-white/10"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">

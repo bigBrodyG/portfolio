@@ -11,7 +11,7 @@ export default function AboutSummary() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl lg:-mb-12 lg:mt-12">
+            <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-lg lg:-mb-12 lg:mt-12">
               <Image
                 src="https://picsum.photos/600/800"
                 alt="Portrait"
@@ -23,7 +23,7 @@ export default function AboutSummary() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
             </div>
             <div className="lg:col-start-2">
-              <Card className="bg-card/50 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-2xl">
+              <Card className="bg-card/70 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-xl">
                 <CardContent className="p-0">
                   <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
                   <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
