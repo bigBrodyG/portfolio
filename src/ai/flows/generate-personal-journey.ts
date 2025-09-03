@@ -25,23 +25,20 @@ const GeneratePersonalJourneyOutputSchema = z.object({
 });
 export type GeneratePersonalJourneyOutput = z.infer<typeof GeneratePersonalJourneyOutputSchema>;
 
+const personalStory = `My passion for science and technology truly ignited at the start of high school, when I enrolled at ITIS Leonardo da Vinci, specializing in IT & Telecommunications. Early on, my curiosity for physics and chemistry drove me beyond the classroom, leading me to compete successfully in the Chemistry Olympics, where I ranked 6th in Emilia-Romagna, and in the Archimede Mathematics Games, achieving 1st place in my school.
+
+I have never been satisfied with theory alone. In my second year, I explored the world of embedded systems, creating projects with Arduino, ESP32, and microcontrollers, turning ideas into functional prototypes.
+
+Then I discovered cybersecurity, and everything changed. What began as a school course became a true passion, culminating in a national training camp, where I placed 14th in Italy and earned a Silver Medal at the Olicyber National Finals in Turin. Those four intense days, tackling complex challenges, solidified my drive to grow and excel in a field where innovation and security go hand in hand.
+
+My journey continues to be fueled by exploration, hands-on creation, and competitive achievement, driven by an insatiable desire to learn, build, and shape a safer, more innovative future.`;
+
+
 export async function generatePersonalJourney(
   input: GeneratePersonalJourneyInput
 ): Promise<GeneratePersonalJourneyOutput> {
   return generatePersonalJourneyFlow(input);
 }
-
-const prompt = ai.definePrompt({
-  name: 'generatePersonalJourneyPrompt',
-  input: {schema: GeneratePersonalJourneyInputSchema},
-  output: {schema: GeneratePersonalJourneyOutputSchema},
-  prompt: `You are an expert storyteller who can craft compelling personal journey narratives.
-
-  Based on the provided experience timeline, create an engaging and inspiring personal journey story.
-
-  Experience Timeline: {{{experienceTimeline}}}
-  `,
-});
 
 const generatePersonalJourneyFlow = ai.defineFlow(
   {
@@ -49,8 +46,10 @@ const generatePersonalJourneyFlow = ai.defineFlow(
     inputSchema: GeneratePersonalJourneyInputSchema,
     outputSchema: GeneratePersonalJourneyOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    // Return the static story instead of generating it.
+    return {
+      personalJourneyStory: personalStory,
+    };
   }
 );
