@@ -32,12 +32,12 @@ export default function Hero() {
         </p>
         <div className="mt-10 flex items-center gap-4">
           <Button asChild size="lg" className="font-bold">
-            <Link href="#projects">
+            <Link href="/projects">
               Explore My Work
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="font-bold bg-transparent backdrop-blur-sm">
-            <Link href="#contact">
+            <Link href="/contact">
               Get in Touch <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
