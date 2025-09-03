@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         hostname: 'summercamp.makerdojo.it',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

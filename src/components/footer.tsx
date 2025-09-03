@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BotMessageSquare, Github, Linkedin, Twitter } from "lucide-react";
+import Image from "next/image";
+import { Github, Linkedin, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const socialLinks = [
@@ -14,12 +15,12 @@ export default function Footer() {
     <footer className="bg-secondary">
       <div className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold">
-            <BotMessageSquare className="h-5 w-5 text-primary" />
-            <span>ApexFolio</span>
+          <Link href="/" className="flex items-center gap-3 font-headline text-lg font-bold">
+            <Image src="https://avatars.githubusercontent.com/u/152636135?v=4" alt="Giordano Fornari" width={24} height={24} className="rounded-full" />
+            <span>Giordano Fornari</span>
           </Link>
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} ApexFolio. All rights reserved.
+            &copy; {currentYear} Giordano Fornari. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             {socialLinks.map((social) => (
