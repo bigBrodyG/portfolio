@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { getPersonalJourneyStory } from "@/app/actions";
-import { experienceTimelineForAI } from "@/lib/data";
+import { experienceTimelineForAI } from "@/lib/data.tsx";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
