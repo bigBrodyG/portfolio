@@ -110,7 +110,7 @@ body {
     position: relative;
   }
 
-  .bg-secondary::after, .bg-card\/50::after {
+  .bg-secondary::after, .bg-card\/50::after, .from-blue-500\/20::after, .from-purple-500\/20::after, .from-red-500\/20::after, .from-green-500\/20::after {
     content: "";
     position: absolute;
     top: 0;

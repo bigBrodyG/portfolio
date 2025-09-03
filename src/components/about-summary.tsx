@@ -3,40 +3,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function AboutSummary() {
   return (
     <section className="py-24 sm:py-32">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 items-center">
-          <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-            <Image
-              src="https://picsum.photos/600/800"
-              alt="Portrait"
-              fill
-              className="object-cover"
-              data-ai-hint="man portrait"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
-          </div>
-          <div>
-            <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
-              A Journey Fueled by Curiosity and Creation
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              My journey into technology was sparked by a passion for science and ignited by hands-on creation. From competing in the Chemistry Olympics to building embedded systems with Arduino and diving deep into cybersecurity, I thrive on turning complex challenges into tangible solutions.
-            </p>
-            <p className="mt-4 text-lg text-muted-foreground">
-              This path, marked by competitive achievement and a relentless drive to learn, has shaped me into a dedicated problem-solver committed to building a safer, more innovative future.
-            </p>
-            <div className="mt-8">
-              <Button asChild size="lg" variant="outline" className="font-bold bg-transparent backdrop-blur-sm">
-                <Link href="/about">
-                  Learn More About My Journey <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+        <div className="relative">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl lg:-mb-12 lg:mt-12">
+              <Image
+                src="https://picsum.photos/600/800"
+                alt="Portrait"
+                fill
+                className="object-cover"
+                data-ai-hint="man portrait"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
+            </div>
+            <div className="lg:col-start-2">
+              <Card className="bg-card/50 backdrop-blur-lg border-white/10 p-8 lg:p-12 shadow-2xl">
+                <CardContent className="p-0">
+                  <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
+                  <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
+                    A Journey Fueled by Curiosity and Creation
+                  </h2>
+                  <p className="mt-6 text-lg text-muted-foreground">
+                    My journey into technology was sparked by a passion for science and ignited by hands-on creation. From competing in the Chemistry Olympics to building embedded systems with Arduino and diving deep into cybersecurity, I thrive on turning complex challenges into tangible solutions.
+                  </p>
+                  <p className="mt-4 text-lg text-muted-foreground">
+                    This path, marked by competitive achievement and a relentless drive to learn, has shaped me into a dedicated problem-solver committed to building a safer, more innovative future.
+                  </p>
+                  <div className="mt-8">
+                    <Button asChild size="lg" variant="outline" className="font-bold bg-transparent backdrop-blur-sm">
+                      <Link href="/about">
+                        Learn More About My Journey <ArrowRight className="ml-2 h-5 w-5" />
+                      </Link>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
