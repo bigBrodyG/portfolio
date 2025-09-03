@@ -3,18 +3,18 @@ import { GraduationCap, School, Sparkles } from "lucide-react";
 
 export const projects = [
   {
-    title: "Maker Dojo - Summer Camp 2021",
-    description: "During a two-week intensive coding experience with Maker Dojo, I immersed myself in the world of Arduino programming, electronics, and collaborative problem-solving. Through daily hands-on projects, I learned how to build and program embedded systems using sensors, actuators, and microcontrollers. Working in a team environment taught me how to share responsibilities, communicate technical ideas effectively, and adapt quickly to challenges. This experience significantly strengthened my skills in C/C++ for Arduino, deepened my understanding of circuit design, and helped me grow as a team player and creative thinker in tech-focused environments.",
-    imageUrl: "https://summercamp.makerdojo.it/wp-content/uploads/2023/04/Montecreto-900x641-1.webp",
-    tags: ["Arduino", "C/C++", "Electronics", "Teamwork"],
-    dataAiHint: "summer camp coding",
+    title: "Quantum State Simulator",
+    description: "A web application for simulating and visualizing quantum states on the Bloch sphere. This project combines my passion for physics and programming, providing an intuitive tool for students and enthusiasts to explore the principles of quantum mechanics. It features interactive controls to manipulate quantum bits (qubits) and observe their behavior in real-time.",
+    imageUrl: "https://picsum.photos/600/400?random=3",
+    tags: ["React", "TypeScript", "Three.js", "Quantum Computing"],
+    dataAiHint: "quantum physics",
   },
   {
-    title: "Chrono-Syncer",
-    description: "A decentralized event scheduling platform that uses blockchain to ensure privacy and prevent censorship.",
-    imageUrl: "https://picsum.photos/600/400?random=2",
-    tags: ["React", "Solidity", "Web3.js", "IPFS"],
-    dataAiHint: "blockchain network",
+    title: "Particle Collision Analyzer",
+    description: "A data analysis tool that processes and visualizes data from simulated high-energy particle collisions. Leveraging my skills in Python and data science, this project identifies particle tracks, calculates energies, and reconstructs decay events to help uncover underlying physics principles in a clear, graphical interface.",
+    imageUrl: "https://picsum.photos/600/400?random=4",
+    tags: ["Python", "Data Visualization", "Physics", "Data Analysis"],
+    dataAiHint: "particle accelerator",
   },
 ];
 
