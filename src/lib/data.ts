@@ -31,28 +31,28 @@ export const projects = [
 
 export const experiences = [
   {
-    title: "Lead AI Architect",
-    company: "Innovatech Dynamics",
-    date: "2021 - Present",
-    description: "Architected and led the development of a proprietary AI engine, improving data processing speeds by 300%. Spearheaded a team of 15 engineers.",
+    title: "IT & Telecommunications",
+    company: "ITIS Leonardo da Vinci, Parma",
+    date: "2022 – 2027 (Expected)",
+    description: "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery.",
   },
   {
-    title: "Senior Software Engineer",
-    company: "DataDriven Inc.",
-    date: "2018 - 2021",
-    description: "Developed scalable microservices for real-time data analysis. Enhanced system reliability by 40% through implementing robust testing protocols.",
+    title: "Embedded Systems & Prototyping",
+    company: "Personal Projects",
+    date: "2nd Year",
+    description: "I’ve never been content with theory alone—I love to build. This curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes.",
   },
   {
-    title: "Software Engineer",
-    company: "CodeGenius",
-    date: "2016 - 2018",
-    description: "Contributed to the flagship product by developing key features. Collaborated in an agile environment to deliver high-quality software on schedule.",
+    title: "Cybersecurity Competitor",
+    company: "Olicyber National Finals",
+    date: "3rd Year",
+    description: "What started as a school course evolved into a national training camp experience, where I placed 69th in Italy and earned a seat at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel.",
   },
   {
-    title: "R&D Intern",
-    company: "FutureLabs",
-    date: "2015",
-    description: "Researched emerging technologies in machine learning and presented findings that influenced the company's new R&D direction.",
+    title: "Notable Experiences",
+    company: "Extracurriculars",
+    date: "1st - 3rd Year",
+    description: "1st year: Chemistry Olympics, Bocconi Mathematics Competition. 2nd year: Embedded systems projects (Arduino, ESP32). 3rd year: Bocconi Mathematics Competition, Cybersecurity training & competitions.",
   },
 ];
 
