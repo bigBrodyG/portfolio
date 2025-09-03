@@ -1,5 +1,5 @@
 
-import { experiences } from "@/lib/data.tsx";
+import { experiences } from "@/lib/data";
 
 export default function Timeline() {
     if (!experiences || experiences.length === 0) {

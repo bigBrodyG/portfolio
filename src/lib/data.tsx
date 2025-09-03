@@ -1,3 +1,4 @@
+
 import { GraduationCap, School, Sparkles } from "lucide-react";
 
 export const projects = [
