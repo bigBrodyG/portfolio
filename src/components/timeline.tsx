@@ -1,10 +1,15 @@
 
+import Link from 'next/link';
 import { experiences } from "@/lib/data";
+import { Button } from './ui/button';
+import { ArrowRight } from 'lucide-react';
 
-export default function Timeline() {
+export default function Timeline({ isPreview = false }: { isPreview?: boolean }) {
     if (!experiences || experiences.length === 0) {
         return null;
     }
+
+    const displayedExperiences = isPreview ? experiences.slice(0, 1) : experiences;
 
   return (
     <section id="timeline" className="py-24 sm:py-32">
@@ -19,7 +24,7 @@ export default function Timeline() {
         </div>
         <div className="relative">
           <div className="absolute left-1/2 -ml-px w-0.5 h-full bg-border" aria-hidden="true" />
-          {experiences.map((item, index) => (
+          {displayedExperiences.map((item, index) => (
             <div key={index} className="relative mb-12">
               <div className={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
                 <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
@@ -32,7 +37,7 @@ export default function Timeline() {
                         <p key={pIndex}>{paragraph}</p>
                       ))}
                     </div>
-                    {item.details && (
+                    {!isPreview && item.details && (
                         <div className="mt-4 text-base text-muted-foreground">
                             <h4 className="font-semibold text-primary-foreground mb-2">Notable experiences:</h4>
                             <ul className={`list-disc ${index % 2 === 0 ? 'list-inside' : 'pl-5'}`}>
@@ -51,6 +56,15 @@ export default function Timeline() {
             </div>
           ))}
         </div>
+        {isPreview && (
+          <div className="mt-8 text-center">
+            <Button asChild size="lg" variant="outline" className="font-bold bg-transparent backdrop-blur-sm">
+              <Link href="/about">
+                Read the Full Story <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

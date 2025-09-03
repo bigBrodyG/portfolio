@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <Hero />
       <AboutSummary />
-      <Timeline />
+      <Timeline isPreview />
       <FeaturedProjects projects={projects.slice(0, 2)} />
       <Skills />
     </>
