@@ -23,13 +23,13 @@ export default function AboutSummary() {
           <div>
             <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
             <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
-              A Passionate Creator of Digital Experiences
+              A Journey Fueled by Curiosity and Creation
             </h2>
             <p className="mt-6 text-lg text-muted-foreground">
-              With a background in both design and development, I specialize in building beautiful, functional, and user-centered digital products. My journey into technology was driven by a desire to solve complex problems and create tangible solutions that make a difference.
+              My journey into technology was sparked by a passion for science and ignited by hands-on creation. From competing in the Chemistry Olympics to building embedded systems with Arduino and diving deep into cybersecurity, I thrive on turning complex challenges into tangible solutions.
             </p>
             <p className="mt-4 text-lg text-muted-foreground">
-              When I'm not coding, you can find me exploring the latest in AI, contributing to open-source projects, or hiking in the great outdoors.
+              This path, marked by competitive achievement and a relentless drive to learn, has shaped me into a dedicated problem-solver committed to building a safer, more innovative future.
             </p>
             <div className="mt-8">
               <Button asChild size="lg" variant="outline" className="font-bold bg-transparent backdrop-blur-sm">
