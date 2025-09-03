@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function AboutSummary() {
   return (
-    <section className="py-24 sm:py-32 bg-secondary/50">
+    <section className="py-24 sm:py-32 bg-[#2a211c]">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">

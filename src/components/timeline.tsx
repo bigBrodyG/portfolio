@@ -12,7 +12,7 @@ export default function Timeline({ isPreview = false }: { isPreview?: boolean })
     const displayedExperiences = isPreview ? experiences.slice(0, 1) : experiences;
 
   return (
-    <section id="timeline" className="py-24 sm:py-32">
+    <section id="timeline" className="py-24 sm:py-32 bg-transparent">
       <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
