@@ -17,6 +17,7 @@ export const learningCategories = [
         year: 2024,
         location: "Modena (IT)",
         description: "Introductory experience in technology and innovation, combining coding, electronics, and creative problem-solving through the CASCO Learning methodology. Focused on hands-on experimentation, teamwork, and building a strong foundation in digital skills.",
+        imageUrl: "https://www.cascolearning.it/wp-content/uploads/2023/08/cascolearning-1.jpg",
       },
       {
         name: "Python Stage",
