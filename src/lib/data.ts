@@ -34,25 +34,25 @@ export const experiences = [
     title: "IT & Telecommunications",
     company: "ITIS Leonardo da Vinci, Parma",
     date: "2022 – 2027 (Expected)",
-    description: "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery.",
-  },
-  {
-    title: "Embedded Systems & Prototyping",
-    company: "Personal Projects",
-    date: "2nd Year",
-    description: "I’ve never been content with theory alone—I love to build. This curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes.",
-  },
-  {
-    title: "Cybersecurity Competitor",
-    company: "Olicyber National Finals",
-    date: "3rd Year",
-    description: "What started as a school course evolved into a national training camp experience, where I placed 69th in Italy and earned a seat at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel.",
+    description: "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery. But I’ve never been content with theory alone—I love to build. In my second year, this curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes. Then I discovered cybersecurity, and everything shifted. What started as a school course evolved into a national training camp experience, where I placed 69th in Italy and earned a seat at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel.",
   },
   {
     title: "Notable Experiences",
     company: "Extracurriculars",
     date: "1st - 3rd Year",
     description: "1st year: Chemistry Olympics, Bocconi Mathematics Competition. 2nd year: Embedded systems projects (Arduino, ESP32). 3rd year: Bocconi Mathematics Competition, Cybersecurity training & competitions.",
+  },
+  {
+    title: "Middle School",
+    company: "Malpeli, I.C. Bocchi, Baganzola",
+    date: "2019 – 2022",
+    description: "Graduated with 10/10. A period of constant exploration, where I built a solid academic foundation and developed the discipline and curiosity that continue to guide me today.",
+  },
+  {
+    title: "Elementary School",
+    company: "Elementari Palli, I.C. Bocchi, Parma",
+    date: "2014 – 2019",
+    description: "Where it all began—the first spark of curiosity and creativity, setting the stage for everything that followed.",
   },
 ];
 

@@ -13,7 +13,7 @@ function TimelineItem({
   experience: (typeof experiences)[0];
   isLast: boolean;
 }) {
-  const { ref, isInView } = useInView({ threshold: 0.3, triggerOnce: true });
+  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
     <div
@@ -38,9 +38,11 @@ function TimelineItem({
         <p className="mt-1 text-base font-medium text-primary">
           {experience.company}
         </p>
-        <p className="mt-2 text-base text-muted-foreground">
-          {experience.description}
-        </p>
+        <div className="mt-2 text-base text-muted-foreground space-y-2">
+          {experience.description.split('. ').map((sentence, index) => (
+            sentence.trim() && <p key={index}>{sentence.trim()}{sentence.endsWith('.') ? '' : '.'}</p>
+          ))}
+        </div>
       </div>
     </div>
   );
