@@ -19,7 +19,7 @@ export default function Hero() {
     <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-20 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://images.unsplash.com/photo-1572491501256-3f39a734d457?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhd2FyZHxlbnwwfHx8fDE3NTcwMzM0NTV8MA&ixlib=rb-4.1.0&q=80&w=1080"
+          src="/images/bkg3.jpg"
           alt="Hero background image"
           fill
           className="object-cover"

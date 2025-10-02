@@ -84,9 +84,9 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section id="featured-projects" className="py-24 sm:py-32 bg-black">
+    <section id="featured-projects" className="py-24 sm:py-32 bg-black -mt-24">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
+        <div ref={ref} className={cn("text-center transition-all duration-500 pt-24", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
             Featured Work
           </h2>

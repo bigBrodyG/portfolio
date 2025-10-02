@@ -13,7 +13,7 @@ export default function AboutSummary() {
     const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
     <section 
-      className="relative py-24 sm:py-32 bg-cover bg-center" 
+      className="relative py-24 sm:py-32 bg-cover bg-center -mt-24" 
       style={{ backgroundImage: "url('https://images.unsplash.com/photo-1705475025559-ad8efdedc74f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2hvb2wlMjBlbmdlbmVlcnxlbnwwfHx8fDE3NTY5MTI0NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080')" }}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />

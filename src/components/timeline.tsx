@@ -55,9 +55,9 @@ export default function Timeline({ isPreview = false }: { isPreview?: boolean })
     const displayedExperiences = isPreview ? experiences.slice(0, 1) : experiences;
 
   return (
-    <section id="timeline" className="py-24 sm:py-32 bg-secondary/30">
+    <section id="timeline" className="py-24 sm:py-32 bg-secondary/30 -mt-24">
       <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={ref} className={cn("text-center mb-16 transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
+        <div ref={ref} className={cn("text-center mb-16 transition-all duration-500 pt-24", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
             My Journey
           </h2>
