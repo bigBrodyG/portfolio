@@ -18,17 +18,15 @@ export default function Hero() {
   return (
     <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-20 overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/50" />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-          poster="https://picsum.photos/1920/1080"
-        >
-          <source src="https://studiocdn.prod.web.a.app/us-central1-studio-f15a3/projects/4NpQ99X4tVfV392AyowG/builds/default/latest/files/assets/hero-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="https://images.unsplash.com/photo-1629472149364-c2a475141a3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9qZWN0b3IlMjBzY3JlZW58ZW58MHx8fHwxNzU3MTEyOTY4fDA&ixlib=rb-4.1.0&q=80&w=1080"
+          alt="Hero background image"
+          fill
+          className="object-cover"
+          priority
+          data-ai-hint="man award"
+        />
+        <div className="absolute inset-0 bg-black/60" />
       </div>
       <div className={cn("relative z-10 flex flex-col items-center text-center text-white p-4 transition-all duration-500", isMounted ? "opacity-100" : "opacity-0")}>
         <div className={cn("inline-flex items-center rounded-full bg-primary/20 px-4 py-1.5 text-sm font-medium text-primary-foreground backdrop-blur-sm border border-primary/30 transition-all duration-500 delay-100", isMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")}>
