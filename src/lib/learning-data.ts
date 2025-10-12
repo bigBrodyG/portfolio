@@ -68,7 +68,7 @@ export const learningCategories = [
         type: "CTF Competition",
         year: 2024,
         location: "Turin (IT)",
-        description: "Achieved a Silver Medal and placed 14th in Italy at the national cybersecurity finals, competing against the best young talent in the country.",
+        description: "Achieved a Silver Medal and placed 15th in Italy at the national cybersecurity finals, competing against the best young talent in the country.",
       },
       {
         name: "Chemistry Olympics",
