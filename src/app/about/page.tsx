@@ -54,8 +54,8 @@ export default function AboutPage() {
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="about" className="py-24 sm:py-32">
-        <Card className="bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl">
-          <CardContent className="p-0 lg:pr-8">
+        <Card className="bg-card/50 backdrop-blur-lg border-border/30 shadow-2xl">
+          <CardContent className="p-0">
             <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
               <div className="p-8 lg:p-12">
                 <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">

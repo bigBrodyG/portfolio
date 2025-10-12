@@ -15,7 +15,7 @@ function TimelineItem({ item, index, isPreview }: { item: (typeof experiences)[n
           <div className={cn(`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`)}>
             <div className={cn(`w-1/2 transition-all duration-500 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`,
                           isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
-              <div className={`bg-card/50 p-6 rounded-lg shadow-lg ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
+              <div className={`bg-card/50 p-6 rounded-lg shadow-lg border border-border/30 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
                 <p className="text-sm font-semibold text-primary">{item.date}</p>
                 <h3 className="mt-1 text-xl font-bold text-primary-foreground">{item.title}</h3>
                 <p className="mt-1 text-base font-medium text-muted-foreground">{item.school}</p>
@@ -55,7 +55,7 @@ export default function Timeline({ isPreview = false }: { isPreview?: boolean })
     const displayedExperiences = isPreview ? experiences.slice(0, 1) : experiences;
 
   return (
-    <section id="timeline" className="py-24 sm:py-32 bg-secondary/30 -mt-24">
+    <section id="timeline" className="py-24 sm:py-32 bg-background -mt-24">
       <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className={cn("text-center mb-16 transition-all duration-500 pt-24", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
