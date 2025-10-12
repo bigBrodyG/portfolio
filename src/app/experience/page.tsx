@@ -1,3 +1,4 @@
+
 "use client";
 import { useState } from "react";
 import Image from "next/image";
@@ -94,7 +95,7 @@ export default function LearningGrowthPage() {
                         tabIndex={0}
                         className="group flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
                       >
-                        <div className="relative h-48 w-full">
+                        <div className="relative h-48 w-full overflow-hidden">
                           <Image
                             src={activity.imageUrl || `https://picsum.photos/400/300?random=${index + 1}`}
                             alt={activity.name}
