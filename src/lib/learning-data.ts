@@ -111,6 +111,13 @@ export const learningCategories = [
     title: "Certifications",
     activities: [
       {
+        name: "Cambridge English A2",
+        type: "Certification",
+        year: 2020,
+        location: "Oxford Institute, Parma (IT)",
+        description: "Achieved Cambridge A2 English language certification, validating foundational proficiency in reading, writing, listening, and speaking.",
+      },
+      {
         name: "Cambridge English B1",
         type: "Certification",
         year: 2023,
