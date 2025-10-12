@@ -41,6 +41,51 @@ export const schoolProjects = [
     imageUrl: `https://picsum.photos/seed/cybersec/600/400`,
     dataAiHint: "cyber security",
   },
+  {
+    title: "School Journey",
+    description: "A collection of projects and exercises from my school journey.",
+    tags: ["School", "C", "Java"],
+    githubUrl: "https://github.com/bigBrodyG/School_journey",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/school-journey/600/400`,
+    dataAiHint: "school project",
+  },
+  {
+    title: "C Repository",
+    description: "A collection of my projects and exercises written in C.",
+    tags: ["C", "Programming"],
+    githubUrl: "https://github.com/bigBrodyG/c",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/c-repo/600/400`,
+    dataAiHint: "c programming",
+  },
+    {
+    title: "TDP Repository",
+    description: "Projects related to Technology and Design Processes (TDP).",
+    tags: ["TDP", "School"],
+    githubUrl: "https://github.com/bigBrodyG/tdp",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/tdp-repo/600/400`,
+    dataAiHint: "technology design",
+  },
+  {
+    title: "Java Repository",
+    description: "A collection of my projects and exercises written in Java.",
+    tags: ["Java", "Programming"],
+    githubUrl: "https://github.com/bigBrodyG/java",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/java-repo/600/400`,
+    dataAiHint: "java code",
+  },
+  {
+    title: "Showcase Site",
+    description: "A personal showcase website to display my projects and skills.",
+    tags: ["Web", "Portfolio"],
+    githubUrl: "https://github.com/bigBrodyG/showcase-site",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/showcase-site/600/400`,
+    dataAiHint: "portfolio website",
+  }
 ];
 
 export const experiences: { title: string; school: string; date: string; description: string[]; details?: string[]; icon: React.ReactNode; }[] = [
