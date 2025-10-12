@@ -27,6 +27,13 @@ export const learningCategories = [
         description: "Intensive 10-day workshop on Python and video game creation hosted by UNIPR, building a complete project from scratch.",
         imageUrl: "https://franciuto.com/images/experiences/pygame_cert.webp",
       },
+      {
+        name: "CoderDojo Parma",
+        type: "Workshop",
+        year: 2018,
+        location: "Parma (IT)",
+        description: "My first introduction to coding, where I learned the fundamentals of visual programming with Scratch in a fun, collaborative environment.",
+      },
     ],
   },
   {
@@ -37,7 +44,7 @@ export const learningCategories = [
         type: "Study Trip",
         year: 2025,
         location: "UKLC Chester University (GB)",
-        description: "Linguistic and cultural immersion in the UK, which took place in September 2025, to further improve English fluency and cross-cultural communication skills.",
+        description: "A linguistic and cultural immersion in the UK to further improve English fluency and cross-cultural communication skills.",
       },
     ],
   },
