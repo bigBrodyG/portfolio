@@ -54,11 +54,11 @@ export default function AboutPage() {
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="about" className="py-24 sm:py-32">
-        <Card className="bg-card/50 backdrop-blur-lg border-border/30 shadow-2xl">
+        <Card className="bg-card shadow-2xl overflow-hidden">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
               <div className="p-8 lg:p-12">
-                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-card-foreground">
                   About me
                 </h2>
                 <div className="mt-8 space-y-6">
@@ -81,7 +81,7 @@ export default function AboutPage() {
                   )}
                 </div>
               </div>
-              <div className="aspect-[3/4] relative overflow-hidden rounded-lg">
+              <div className="aspect-[3/4] relative">
                 <Image
                   src="https://picsum.photos/600/800"
                   alt="Portrait"
@@ -90,7 +90,7 @@ export default function AboutPage() {
                   data-ai-hint="man portrait"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10" />
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/50 dark:to-transparent" />
               </div>
             </div>
           </CardContent>
