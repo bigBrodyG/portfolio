@@ -49,6 +49,7 @@ const activityTypeIcons: { [key: string]: React.ReactNode } = {
   Event: <BookOpenCheck className="h-4 w-4" />,
   "Training Program": <BookOpenCheck className="h-4 w-4" />,
   "CTF Competition": <Trophy className="h-4 w-4" />,
+  Competition: <Trophy className="h-4 w-4" />,
   Certification: <Award className="h-4 w-4" />,
   "Workshop / Lab": <BookOpenCheck className="h-4 w-4" />,
 };

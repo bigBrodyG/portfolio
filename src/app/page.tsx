@@ -9,10 +9,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AboutSummary />
-      <Timeline isPreview />
-      <FeaturedProjects projects={projects.slice(0, 2)} />
-      <Skills />
+      <div className="relative z-10 bg-background">
+        <AboutSummary />
+        <Timeline isPreview />
+        <FeaturedProjects projects={projects.slice(0, 2)} />
+        <Skills />
+      </div>
     </>
   );
 }
