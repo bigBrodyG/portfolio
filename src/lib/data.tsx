@@ -3,11 +3,11 @@ import { GraduationCap, School, Sparkles } from "lucide-react";
 
 export const projects = [
   {
-    title: "Quantum State Simulator",
-    description: "A web application for simulating and visualizing quantum states on the Bloch sphere. This project combines my passion for physics and programming, providing an intuitive tool for students and enthusiasts to explore the principles of quantum mechanics. It features interactive controls to manipulate quantum bits (qubits) and observe their behavior in real-time.",
+    title: "Domotic Room",
+    description: "A fully automated room controlled by a custom-built system using Arduino and ESP32 microcontrollers. This project integrates lighting, climate control, and smart devices into a unified dashboard, accessible via a web interface. It showcases practical skills in embedded systems programming, IoT, and creating seamless user experiences for smart home environments.",
     imageUrl: "https://picsum.photos/600/400?random=3",
-    tags: ["React", "TypeScript", "Three.js", "Quantum Computing"],
-    dataAiHint: "quantum physics",
+    tags: ["Arduino", "ESP32", "IoT", "Home Automation"],
+    dataAiHint: "smart home technology",
     githubUrl: "https://github.com/bigBrodyG",
     liveUrl: "#",
   },
