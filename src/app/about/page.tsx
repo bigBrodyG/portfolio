@@ -55,7 +55,7 @@ export default function AboutPage() {
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="about" className="py-24 sm:py-32">
         <Card className="bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl">
-          <CardContent className="p-0">
+          <CardContent className="p-0 lg:pr-8">
             <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
               <div className="p-8 lg:p-12">
                 <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
@@ -81,7 +81,7 @@ export default function AboutPage() {
                   )}
                 </div>
               </div>
-              <div className="aspect-[3/4] relative overflow-hidden rounded-r-lg">
+              <div className="aspect-[3/4] relative overflow-hidden rounded-lg">
                 <Image
                   src="https://picsum.photos/600/800"
                   alt="Portrait"
