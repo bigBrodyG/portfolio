@@ -64,6 +64,27 @@ export const learningCategories = [
     title: "Competitions",
     activities: [
       {
+        name: "Olicyber National Finals",
+        type: "CTF Competition",
+        year: 2024,
+        location: "Turin (IT)",
+        description: "Achieved a Silver Medal and placed 14th in Italy at the national cybersecurity finals, competing against the best young talent in the country.",
+      },
+      {
+        name: "Chemistry Olympics",
+        type: "Competition",
+        year: 2022,
+        location: "Emilia-Romagna (IT)",
+        description: "Ranked 6th in the regional phase of the Chemistry Olympics, demonstrating strong analytical and scientific problem-solving skills.",
+      },
+      {
+        name: "Archimede Mathematics Games",
+        type: "Competition",
+        year: 2022,
+        location: "ITIS Leonardo da Vinci, Parma (IT)",
+        description: "Secured 1st place within my school in this challenging national mathematics competition, showcasing advanced mathematical aptitude.",
+      },
+      {
         name: "m0leCon Beginner CTF",
         type: "CTF Competition",
         year: 2024,
