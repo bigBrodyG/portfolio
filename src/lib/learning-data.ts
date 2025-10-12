@@ -35,9 +35,9 @@ export const learningCategories = [
       {
         name: "Study Trip to London",
         type: "Study Trip",
-        year: 2022,
-        location: "Christ’s Hospital College (GB)",
-        description: "Linguistic and cultural immersion in the UK, significantly improving English fluency and cross-cultural communication skills.",
+        year: 2025,
+        location: "UKLC Chester University (GB)",
+        description: "Upcoming linguistic and cultural immersion in the UK, scheduled for September 2025, to further improve English fluency and cross-cultural communication skills.",
       },
       {
         name: "Study Trip to New York",
