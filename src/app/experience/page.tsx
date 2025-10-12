@@ -133,8 +133,8 @@ export default function LearningGrowthPage() {
               </TabsContent>
             ))}
              {selectedActivity && (
-              <DialogContent className="sm:max-w-2xl bg-card/80 backdrop-blur-xl border-white/20">
-                <div className="relative h-64 w-full rounded-t-lg overflow-hidden -m-6 mb-6">
+              <DialogContent className="sm:max-w-2xl bg-card/80 backdrop-blur-xl border-white/20 p-0">
+                <div className="relative h-64 w-full rounded-t-lg overflow-hidden">
                     <Image
                         src={selectedActivity.imageUrl || `https://picsum.photos/800/400?random=${learningCategories.flatMap(c => c.activities).indexOf(selectedActivity) + 1}`}
                         alt={selectedActivity.name}
@@ -144,24 +144,26 @@ export default function LearningGrowthPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                 </div>
-                <DialogHeader>
-                  <div className="flex items-center gap-4">
-                    <Badge variant="secondary" className="flex items-center gap-2 mb-2">
-                        {activityTypeIcons[selectedActivity.type as keyof typeof activityTypeIcons]}
-                        {selectedActivity.type}
-                    </Badge>
-                  </div>
-                  <DialogTitle className="font-headline text-4xl text-primary-foreground">
-                    {selectedActivity.name}
-                  </DialogTitle>
-                  <DialogDescription className="text-lg text-muted-foreground pt-1">
-                    <span className="font-semibold">{selectedActivity.year}</span>
-                    <span className="mx-2">&bull;</span>
-                    <span>{selectedActivity.location}</span>
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="py-4 text-base text-primary-foreground/90">
-                  {selectedActivity.description}
+                <div className="p-6">
+                    <DialogHeader>
+                    <div className="flex items-center gap-4">
+                        <Badge variant="secondary" className="flex items-center gap-2 mb-2">
+                            {activityTypeIcons[selectedActivity.type as keyof typeof activityTypeIcons]}
+                            {selectedActivity.type}
+                        </Badge>
+                    </div>
+                    <DialogTitle className="font-headline text-4xl text-primary-foreground">
+                        {selectedActivity.name}
+                    </DialogTitle>
+                    <DialogDescription className="text-lg text-muted-foreground pt-1">
+                        <span className="font-semibold">{selectedActivity.year}</span>
+                        <span className="mx-2">&bull;</span>
+                        <span>{selectedActivity.location}</span>
+                    </DialogDescription>
+                    </DialogHeader>
+                    <div className="py-4 text-base text-primary-foreground/90">
+                    {selectedActivity.description}
+                    </div>
                 </div>
               </DialogContent>
             )}
