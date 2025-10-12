@@ -52,13 +52,13 @@ export default function AboutPage() {
   }, [toast]);
 
   return (
-    <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <section id="about" className="py-24 sm:py-32">
-        <Card className="bg-card shadow-2xl overflow-hidden">
+        <Card className="overflow-hidden bg-card shadow-2xl">
           <CardContent className="p-0">
-            <div className="grid grid-cols-1 items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2">
               <div className="p-8 lg:p-12">
-                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-card-foreground">
+                <h2 className="font-headline text-3xl font-bold tracking-tight text-card-foreground sm:text-4xl">
                   About me
                 </h2>
                 <div className="mt-8 space-y-6">
@@ -81,16 +81,18 @@ export default function AboutPage() {
                   )}
                 </div>
               </div>
-              <div className="aspect-[3/4] relative">
-                <Image
-                  src="https://picsum.photos/600/800"
-                  alt="Portrait"
-                  fill
-                  className="object-cover"
-                  data-ai-hint="man portrait"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/50 dark:to-transparent" />
+              <div className="relative h-full w-full">
+                <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-full">
+                  <Image
+                    src="https://picsum.photos/600/800"
+                    alt="Portrait"
+                    fill
+                    className="object-cover lg:rounded-l-none rounded-b-lg lg:rounded-r-lg"
+                    data-ai-hint="man portrait"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/50 dark:to-transparent lg:rounded-r-lg" />
+                </div>
               </div>
             </div>
           </CardContent>
