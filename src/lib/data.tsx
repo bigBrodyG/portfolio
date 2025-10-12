@@ -24,15 +24,6 @@ export const projects = [
 
 export const schoolProjects = [
   {
-    title: "AI Dev",
-    description: "Exploring AI development concepts and creating intelligent applications.",
-    tags: ["AI", "Python"],
-    githubUrl: "https://pastebin.com/raw/eearx7eM",
-    liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/ai-dev/600/400`,
-    dataAiHint: "artificial intelligence",
-  },
-  {
     title: "Cybersec Training",
     description: "A repository of my journey and projects in cybersecurity.",
     tags: ["Cybersecurity", "CTF"],
