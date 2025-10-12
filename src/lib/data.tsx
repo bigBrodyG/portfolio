@@ -8,6 +8,8 @@ export const projects = [
     imageUrl: "https://picsum.photos/600/400?random=3",
     tags: ["React", "TypeScript", "Three.js", "Quantum Computing"],
     dataAiHint: "quantum physics",
+    githubUrl: "https://github.com/bigBrodyG",
+    liveUrl: "#",
   },
   {
     title: "Particle Collision Analyzer",
@@ -15,6 +17,29 @@ export const projects = [
     imageUrl: "https://picsum.photos/600/400?random=4",
     tags: ["Python", "Data Visualization", "Physics", "Data Analysis"],
     dataAiHint: "particle accelerator",
+    githubUrl: "https://github.com/bigBrodyG",
+    liveUrl: "#",
+  },
+];
+
+export const schoolProjects = [
+  {
+    title: "AI Dev",
+    description: "Exploring AI development concepts and creating intelligent applications.",
+    tags: ["AI", "Python"],
+    githubUrl: "https://pastebin.com/raw/eearx7eM",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/ai-dev/600/400`,
+    dataAiHint: "artificial intelligence",
+  },
+  {
+    title: "Cybersec Training",
+    description: "A repository of my journey and projects in cybersecurity.",
+    tags: ["Cybersecurity", "CTF"],
+    githubUrl: "https://github.com/bigBrodyG/cybersectraining",
+    liveUrl: "#",
+    imageUrl: `https://picsum.photos/seed/cybersec/600/400`,
+    dataAiHint: "cyber security",
   },
 ];
 
@@ -27,7 +52,7 @@ export const experiences: { title: string; school: string; date: string; descrip
     description: [
         "My journey began with a spark of curiosity in physics and chemistry, which drove me to push beyond the classroom—from participating in the Chemistry Olympics to competing in the Bocconi Mathematics Competitions. Every challenge fueled my passion for discovery.",
         "But I’ve never been content with theory alone—I love to build. In my second year, this curiosity led me into the world of embedded systems, where I experimented with Arduino, ESP32, and microcontrollers, transforming bold ideas into working prototypes.",
-        "Then I discovered cybersecurity, and everything shifted. What started as a school course evolved into a national training camp experience, where I placed 69th in Italy and earned a seat at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges deepened my drive to grow and excel."
+        "Then I discovered cybersecurity, and everything changed. What started as a school course evolved into a national training camp experience, culminating in a Silver Medal at the Olicyber National Finals in Turin. Four unforgettable days of tackling complex challenges solidified my drive to grow and excel in a field where innovation and security go hand in hand."
     ],
     details: [
         "1st year: Chemistry Olympics, Bocconi Mathematics Competition",
