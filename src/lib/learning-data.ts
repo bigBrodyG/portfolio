@@ -51,6 +51,13 @@ export const learningCategories = [
         location: "UNIPR Parma (IT)",
         description: "Completed a 4-month cybersecurity training program, covering topics from cryptography to web security and ethical hacking.",
       },
+      {
+        name: "Olicyber Bootcamp",
+        type: "Training Program",
+        year: 2024,
+        location: "ITCILO, Turin (IT)",
+        description: "An intensive 4-day preparation course for the Olicyber territorial competition, held at the United Nations ITCILO campus."
+      }
     ],
   },
   {
