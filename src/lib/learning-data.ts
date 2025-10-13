@@ -124,20 +124,6 @@ export const learningCategories = [
         location: "Oxford Institute, Parma (IT)",
         description: "Achieved Cambridge A2 English language certification, validating foundational proficiency in reading, writing, listening, and speaking.",
       },
-      {
-        name: "Cambridge English B1",
-        type: "Certification",
-        year: 2023,
-        location: "Liceo STEAM International, Parma (IT)",
-        description: "Achieved Cambridge B1 English language certification, validating intermediate proficiency in reading, writing, listening, and speaking.",
-      },
-      {
-        name: "UAS Pilot Certification",
-        type: "Certification",
-        year: 2024,
-        location: "Online",
-        description: "Certified for piloting Unmanned Aerial Vehicles (Drones), demonstrating knowledge of regulations, safety, and flight operations.",
-      },
     ],
   },
 ];
