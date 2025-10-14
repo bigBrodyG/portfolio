@@ -3,7 +3,7 @@ import { SVGProps } from "react";
 
 export function IconCpp(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 128 128" {...props}>
+    <svg viewBox="-10 -10 138 138" {...props}>
       <rect width="128" height="128" rx="16" fill="#00599c" />
       <path
         fill="#fff"

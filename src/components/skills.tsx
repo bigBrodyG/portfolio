@@ -3,7 +3,10 @@
 
 import {
   IconC,
-  IconCpp,
+  IconJava,
+  IconJavascript,
+  IconHtml5,
+  IconCss3,
   IconPython,
   IconDocker,
   IconGnuBash,
@@ -12,7 +15,7 @@ import {
   IconRaspberryPi,
   IconGit,
 } from "@/components/icons";
-import { Code, ShieldCheck, Cpu } from "lucide-react";
+import { Code, ShieldCheck, Cpu, BrainCircuit, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -59,8 +62,11 @@ const skillCategories = [
     icon: <Code className="h-6 w-6" />,
     skills: [
       { name: "C", icon: <IconC className="h-8 w-8" /> },
-      { name: "C++", icon: <IconCpp className="h-8 w-8" /> },
+      { name: "Java", icon: <IconJava className="h-8 w-8" /> },
       { name: "Python", icon: <IconPython className="h-8 w-8" /> },
+      { name: "JavaScript", icon: <IconJavascript className="h-8 w-8" /> },
+      { name: "HTML5", icon: <IconHtml5 className="h-8 w-8" /> },
+      { name: "CSS3", icon: <IconCss3 className="h-8 w-8" /> },
       { name: "Bash", icon: <IconGnuBash className="h-8 w-8" /> },
     ],
   },
@@ -68,8 +74,10 @@ const skillCategories = [
     title: 'AI, DevOps & Platforms',
     icon: <Cpu className="h-6 w-6" />,
     skills: [
+      { name: "AI", icon: <BrainCircuit className="h-8 w-8" /> },
       { name: "Docker", icon: <IconDocker className="h-8 w-8" /> },
-      { name: "Git", icon: <IconGit className="h-8 w-8" /> },
+      { name: "GitHub", icon: <IconGit className="h-8 w-8" /> },
+      { name: "Domain Management", icon: <Globe className="h-8 w-8" /> },
     ],
   },
   {
@@ -89,6 +97,7 @@ const skillCategories = [
       { name: "Burp Suite", icon: <ShieldCheck className="h-8 w-8" /> },
       { name: "Wireshark", icon: <ShieldCheck className="h-8 w-8" /> },
       { name: "Ghidra", icon: <ShieldCheck className="h-8 w-8" /> },
+      { name: "Pwntools", icon: <Code className="h-8 w-8" /> },
     ],
   },
 ];
@@ -96,9 +105,9 @@ const skillCategories = [
 export default function Skills() {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-black -mt-24">
+    <section id="skills" className="py-24 sm:py-32 bg-transparent">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={ref} className={cn("text-center transition-all duration-500 pt-24", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
+        <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
             My Technical Toolbox
           </h2>
