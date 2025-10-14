@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate-icons": "node scripts/generate-icons.js",
+    "find-icon": "node scripts/find-icon.js"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",

@@ -1,0 +1,9 @@
+import { SVGProps } from "react";
+
+export function IconAnsys(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path fill="#ffb71b" d="M46.883 8.313 0 119.679h32.013L77.153 8.313z"/><path d="M82.593 11.824 67.42 49.262l28.545 70.425H128z"/>
+    </svg>
+  );
+}

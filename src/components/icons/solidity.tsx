@@ -1,21 +1,9 @@
-
 import { SVGProps } from "react";
 
 export function IconSolidity(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 256 256" {...props}>
-      <path
-        fill="#363636"
-        d="M128.3 0C57.6 0 0 57.6 0 128.3s57.6 128.3 128.3 128.3 128.3-57.6 128.3-128.3S199 0 128.3 0z"
-      ></path>
-      <path
-        fill="#8C8C8C"
-        d="M141.7 186.1l-60.8-35.3c-2.4-1.4-2.4-4.8 0-6.2l60.8-35.3c2.4-1.4 5.3.3 5.3 3.1v70.5c0 2.8-3 4.5-5.3 3.2z"
-      ></path>
-      <path
-        fill="#BDBDBD"
-        d="M114.9 70.5l60.8 35.3c2.4 1.4 2.4 4.8 0 6.2l-60.8 35.3c-2.4 1.4-5.3-.3-5.3-3.1V73.6c0-2.8 3-4.5 5.3-3.1z"
-      ></path>
+    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M84.466 0L63.887 36.578H22.756L43.321 0z" opacity=".45"/><path d="M63.887 36.576h41.145L84.468 0H43.323z" opacity=".6"/><path d="M43.323 73.138l20.565-36.562L43.323 0 22.759 36.576z" opacity=".8"/><path d="M43.521 128L64.1 91.424h41.145L84.666 128z" opacity=".45"/><path d="M64.1 91.426H22.955l20.564 36.575h41.145z" opacity=".6"/><path d="M84.666 54.864L64.102 91.426l20.564 36.575 20.579-36.575z" opacity=".8"/>
     </svg>
   );
 }
