@@ -3,6 +3,7 @@
 
 import {
   IconC,
+  IconCpp,
   IconJava,
   IconJavascript,
   IconHtml5,
@@ -14,6 +15,7 @@ import {
   IconArduino,
   IconRaspberryPi,
   IconGit,
+  IconGithub,
 } from "@/components/icons";
 import { Code, ShieldCheck, Cpu, BrainCircuit, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -61,43 +63,45 @@ const skillCategories = [
     title: 'Languages & Frameworks',
     icon: <Code className="h-6 w-6" />,
     skills: [
-      { name: "C", icon: <IconC className="h-8 w-8" /> },
-      { name: "Java", icon: <IconJava className="h-8 w-8" /> },
-      { name: "Python", icon: <IconPython className="h-8 w-8" /> },
-      { name: "JavaScript", icon: <IconJavascript className="h-8 w-8" /> },
-      { name: "HTML5", icon: <IconHtml5 className="h-8 w-8" /> },
-      { name: "CSS3", icon: <IconCss3 className="h-8 w-8" /> },
-      { name: "Bash", icon: <IconGnuBash className="h-8 w-8" /> },
+      { name: "C", icon: <IconC className="h-10 w-10" /> },
+      { name: "C++", icon: <IconCpp className="h-10 w-10" /> },
+      { name: "Java", icon: <IconJava className="h-10 w-10" /> },
+      { name: "Python", icon: <IconPython className="h-10 w-10" /> },
+      { name: "JavaScript", icon: <IconJavascript className="h-10 w-10" /> },
+      { name: "HTML5", icon: <IconHtml5 className="h-10 w-10" /> },
+      { name: "CSS3", icon: <IconCss3 className="h-10 w-10" /> },
+      { name: "Bash", icon: <IconGnuBash className="h-10 w-10" /> },
     ],
   },
   {
     title: 'AI, DevOps & Platforms',
     icon: <Cpu className="h-6 w-6" />,
     skills: [
-      { name: "AI", icon: <BrainCircuit className="h-8 w-8" /> },
-      { name: "Docker", icon: <IconDocker className="h-8 w-8" /> },
-      { name: "GitHub", icon: <IconGit className="h-8 w-8" /> },
-      { name: "Domain Management", icon: <Globe className="h-8 w-8" /> },
+      { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
+      { name: "Docker", icon: <IconDocker className="h-10 w-10" /> },
+      { name: "Git", icon: <IconGit className="h-10 w-10" /> },
+      { name: "GitHub", icon: <IconGithub className="h-10 w-10" /> },
+      { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
     ],
   },
   {
     title: 'Hardware & Design',
     icon: <Cpu className="h-6 w-6" />,
     skills: [
-      { name: "Arduino", icon: <IconArduino className="h-8 w-8" /> },
-      { name: "Raspberry Pi", icon: <IconRaspberryPi className="h-8 w-8" /> },
-      { name: "GIMP", icon: <IconGimp className="h-8 w-8" /> },
-      { name: "ESP32", icon: <Cpu className="h-8 w-8" /> },
+      { name: "Arduino", icon: <IconArduino className="h-10 w-10" /> },
+      { name: "Raspberry Pi", icon: <IconRaspberryPi className="h-10 w-10" /> },
+      { name: "GIMP", icon: <IconGimp className="h-10 w-10" /> },
+      { name: "ESP32", icon: <Cpu className="h-10 w-10" /> },
     ],
   },
   {
     title: 'Cybersecurity & More',
     icon: <ShieldCheck className="h-6 w-6" />,
     skills: [
-      { name: "Burp Suite", icon: <ShieldCheck className="h-8 w-8" /> },
-      { name: "Wireshark", icon: <ShieldCheck className="h-8 w-8" /> },
-      { name: "Ghidra", icon: <ShieldCheck className="h-8 w-8" /> },
-      { name: "Pwntools", icon: <Code className="h-8 w-8" /> },
+      { name: "Burp Suite", icon: <ShieldCheck className="h-10 w-10" /> },
+      { name: "Wireshark", icon: <ShieldCheck className="h-10 w-10" /> },
+      { name: "Ghidra", icon: <ShieldCheck className="h-10 w-10" /> },
+      { name: "Pwntools", icon: <Code className="h-10 w-10" /> },
     ],
   },
 ];

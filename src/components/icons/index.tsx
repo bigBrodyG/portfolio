@@ -24,3 +24,5 @@ export * from './java';
 export * from './javascript';
 export * from './html5';
 export * from './css3';
+export * from './cpp';
+export * from './github';

@@ -3,11 +3,10 @@ import { SVGProps } from "react";
 
 export function IconHtml5(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" {...props}>
-      <path fill="#E34F26" d="m12 21.32l-5.36-1.28L4 2.68h16l-2.64 17.36L12 21.32z"/>
-      <path fill="#EF652A" d="M12 19.88V4.12h7.76L17.3 18.6z"/>
-      <path fill="#EBEBEB" d="m12 9.08l-.16.02h-3.32l-.22-2.52h3.7zm0 4.96l-.16.02h-5.2l.34 3.84l4.98 1.4v-5.26z"/>
-      <path fill="#FFF" d="m11.84 9.1l.16-.02V4.12H5.16l.44 5.02h6.24zm-.16 9.3v-5.26H6.84l-.32-3.84h5.48v5.26l.02.02z"/>
+    <svg viewBox="0 0 128 128" {...props}>
+      <path fill="#E34F26" d="M25.9 114.3L11.5 0h105.1l-14.4 114.3-38.2 10.7z"/>
+      <path fill="#EF652A" d="M64 105.1V12.1h52.5l-12.2 93z"/>
+      <path fill="#EBEBEB" d="M64 60.6h25.2l1.7-19.1H64V24.8h44.3l-4 44.4H64v-8.6zm0 17.5v-8.6h-24l-2.2 24.3 26.2 7.3v-9l-17.6-4.9.8-9.1h16.8z"/>
     </svg>
   );
 }
