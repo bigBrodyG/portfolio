@@ -45,7 +45,7 @@ function SkillCategory({ category, index }: { category: (typeof skillCategories)
             key={skill.name}
             className="group relative flex flex-col items-center gap-3 text-center"
           >
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 p-2 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
               {skill.icon}
             </div>
             <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary-foreground">
@@ -63,14 +63,14 @@ const skillCategories = [
     title: 'Languages & Frameworks',
     icon: <Code className="h-6 w-6" />,
     skills: [
-      { name: "C", icon: <IconC className="h-10 w-10" /> },
-      { name: "C++", icon: <IconCpp className="h-10 w-10" /> },
-      { name: "Java", icon: <IconJava className="h-10 w-10" /> },
-      { name: "Python", icon: <IconPython className="h-10 w-10" /> },
-      { name: "JavaScript", icon: <IconJavascript className="h-10 w-10" /> },
-      { name: "HTML5", icon: <IconHtml5 className="h-10 w-10" /> },
-      { name: "CSS3", icon: <IconCss3 className="h-10 w-10" /> },
-      { name: "Bash", icon: <IconGnuBash className="h-10 w-10" /> },
+      { name: "C", icon: <IconC /> },
+      { name: "C++", icon: <IconCpp /> },
+      { name: "Java", icon: <IconJava /> },
+      { name: "Python", icon: <IconPython /> },
+      { name: "JavaScript", icon: <IconJavascript /> },
+      { name: "HTML5", icon: <IconHtml5 /> },
+      { name: "CSS3", icon: <IconCss3 /> },
+      { name: "Bash", icon: <IconGnuBash /> },
     ],
   },
   {
@@ -78,9 +78,9 @@ const skillCategories = [
     icon: <Cpu className="h-6 w-6" />,
     skills: [
       { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
-      { name: "Docker", icon: <IconDocker className="h-10 w-10" /> },
-      { name: "Git", icon: <IconGit className="h-10 w-10" /> },
-      { name: "GitHub", icon: <IconGithub className="h-10 w-10" /> },
+      { name: "Docker", icon: <IconDocker /> },
+      { name: "Git", icon: <IconGit /> },
+      { name: "GitHub", icon: <IconGithub className="text-white" /> },
       { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
     ],
   },
@@ -88,9 +88,9 @@ const skillCategories = [
     title: 'Hardware & Design',
     icon: <Cpu className="h-6 w-6" />,
     skills: [
-      { name: "Arduino", icon: <IconArduino className="h-10 w-10" /> },
-      { name: "Raspberry Pi", icon: <IconRaspberryPi className="h-10 w-10" /> },
-      { name: "GIMP", icon: <IconGimp className="h-10 w-10" /> },
+      { name: "Arduino", icon: <IconArduino /> },
+      { name: "Raspberry Pi", icon: <IconRaspberryPi /> },
+      { name: "GIMP", icon: <IconGimp /> },
       { name: "ESP32", icon: <Cpu className="h-10 w-10" /> },
     ],
   },
