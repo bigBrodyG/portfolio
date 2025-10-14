@@ -3,17 +3,17 @@
 
 import {
   IconC,
-  IconCpp,
+  IconCplusplus,
   IconJava,
   IconJavascript,
   IconHtml5,
   IconCss3,
   IconPython,
   IconDocker,
-  IconGnuBash,
+  IconBash,
   IconGimp,
   IconArduino,
-  IconRaspberryPi,
+  IconRaspberrypi,
   IconGit,
   IconGithub,
 } from "@/components/icons";
@@ -64,13 +64,13 @@ const skillCategories = [
     icon: <Code className="h-6 w-6" />,
     skills: [
       { name: "C", icon: <IconC /> },
-      { name: "C++", icon: <IconCpp /> },
+      { name: "C++", icon: <IconCplusplus /> },
       { name: "Java", icon: <IconJava /> },
       { name: "Python", icon: <IconPython /> },
       { name: "JavaScript", icon: <IconJavascript /> },
       { name: "HTML5", icon: <IconHtml5 /> },
       { name: "CSS3", icon: <IconCss3 /> },
-      { name: "Bash", icon: <IconGnuBash /> },
+      { name: "Bash", icon: <IconBash /> },
     ],
   },
   {
@@ -89,7 +89,7 @@ const skillCategories = [
     icon: <Cpu className="h-6 w-6" />,
     skills: [
       { name: "Arduino", icon: <IconArduino /> },
-      { name: "Raspberry Pi", icon: <IconRaspberryPi /> },
+      { name: "Raspberry Pi", icon: <IconRaspberrypi /> },
       { name: "GIMP", icon: <IconGimp /> },
       { name: "ESP32", icon: <Cpu className="h-10 w-10" /> },
     ],
