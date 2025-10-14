@@ -47,6 +47,26 @@ function generateIconComponent(
   // Replace any xmlns attributes that might be in inner elements
   innerSvg = innerSvg.replace(/xmlns="[^"]*"/g, '');
   
+  // Convert XML namespace attributes to React-compatible format
+  // xlink:href -> xlinkHref
+  innerSvg = innerSvg.replace(/xlink:href=/g, 'xlinkHref=');
+  
+  // Convert other common XML attributes to camelCase
+  innerSvg = innerSvg.replace(/fill-opacity=/g, 'fillOpacity=');
+  innerSvg = innerSvg.replace(/fill-rule=/g, 'fillRule=');
+  innerSvg = innerSvg.replace(/clip-path=/g, 'clipPath=');
+  innerSvg = innerSvg.replace(/clip-rule=/g, 'clipRule=');
+  innerSvg = innerSvg.replace(/stroke-width=/g, 'strokeWidth=');
+  innerSvg = innerSvg.replace(/stroke-linecap=/g, 'strokeLinecap=');
+  innerSvg = innerSvg.replace(/stroke-linejoin=/g, 'strokeLinejoin=');
+  innerSvg = innerSvg.replace(/stroke-dasharray=/g, 'strokeDasharray=');
+  innerSvg = innerSvg.replace(/stroke-dashoffset=/g, 'strokeDashoffset=');
+  innerSvg = innerSvg.replace(/stop-color=/g, 'stopColor=');
+  innerSvg = innerSvg.replace(/stop-opacity=/g, 'stopOpacity=');
+  innerSvg = innerSvg.replace(/font-family=/g, 'fontFamily=');
+  innerSvg = innerSvg.replace(/font-size=/g, 'fontSize=');
+  innerSvg = innerSvg.replace(/text-anchor=/g, 'textAnchor=');
+  
   const componentName = `Icon${toPascalCase(iconName)}`;
   
   return `import { SVGProps } from "react";

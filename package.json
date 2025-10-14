@@ -11,7 +11,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "generate-icons": "node scripts/generate-icons.js",
-    "find-icon": "node scripts/find-icon.js"
+    "find-icon": "node scripts/find-icon.js",
+    "fix-icons": "node scripts/fix-icons.js"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",

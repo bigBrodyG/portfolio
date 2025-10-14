@@ -5,8 +5,8 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" {...props}>
       <defs>
 <linearGradient id="q" x1="97.988" x2="84.177" y1="119.56" y2="116.33" gradientUnits="userSpaceOnUse">
-<stop stop-color="#fde859" offset="0"/>
-<stop stop-color="#fde859" stop-opacity="0" offset="1"/>
+<stop stopColor="#fde859" offset="0"/>
+<stop stopColor="#fde859" stopOpacity="0" offset="1"/>
 </linearGradient>
 <filter id="ae" color-interpolation-filters="sRGB">
 <feGaussianBlur result="blur" stdDeviation="0.23"/>
@@ -15,16 +15,16 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
 <feComposite in2="composite2" operator="in" result="composite3"/>
 </filter>
 <linearGradient id="p" x1="48.706" x2="59.061" y1="81.451" y2="78.814" gradientUnits="userSpaceOnUse">
-<stop stop-color="#d9b862" offset="0"/>
-<stop stop-color="#d9b862" stop-opacity="0" offset="1"/>
+<stop stopColor="#d9b862" offset="0"/>
+<stop stopColor="#d9b862" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="o" x1="49.354" x2="49.426" y1="75.243" y2="76.417" gradientUnits="userSpaceOnUse">
-<stop stop-color="#e8ca63" offset="0"/>
-<stop stop-color="#e8ca63" stop-opacity="0" offset="1"/>
+<stop stopColor="#e8ca63" offset="0"/>
+<stop stopColor="#e8ca63" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="n" x1="38.639" x2="37.754" y1="75.171" y2="69.842" gradientUnits="userSpaceOnUse">
-<stop stop-color="#d3aa6d" offset="0"/>
-<stop stop-color="#d3aa6d" stop-opacity="0" offset="1"/>
+<stop stopColor="#d3aa6d" offset="0"/>
+<stop stopColor="#d3aa6d" stopOpacity="0" offset="1"/>
 </linearGradient>
 <filter id="ad" color-interpolation-filters="sRGB">
 <feGaussianBlur result="blur" stdDeviation="0.31"/>
@@ -39,24 +39,24 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
 <feComposite in2="composite2" operator="in" result="composite3"/>
 </filter>
 <linearGradient id="m" x1="63.864" x2="64.746" y1="67.797" y2="69.831" gradientUnits="userSpaceOnUse">
-<stop stop-color="#ecb8a9" offset="0"/>
-<stop stop-color="#ecb8a9" stop-opacity="0" offset="1"/>
+<stop stopColor="#ecb8a9" offset="0"/>
+<stop stopColor="#ecb8a9" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="l" x1="48.407" x2="49.492" y1="59.797" y2="58.712" gradientUnits="userSpaceOnUse">
-<stop stop-color="#e9ac9c" offset="0"/>
-<stop stop-color="#e9ac9c" stop-opacity="0" offset="1"/>
+<stop stopColor="#e9ac9c" offset="0"/>
+<stop stopColor="#e9ac9c" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="k" x1="48.136" x2="47.988" y1="70.034" y2="68.899" gradientUnits="userSpaceOnUse">
-<stop stop-color="#e3c959" offset="0"/>
-<stop stop-color="#e3c959" stop-opacity="0" offset="1"/>
+<stop stopColor="#e3c959" offset="0"/>
+<stop stopColor="#e3c959" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="j" x1="48.983" x2="49.186" y1="97.661" y2="97.22" gradientUnits="userSpaceOnUse">
-<stop stop-color="#dcb668" offset="0"/>
-<stop stop-color="#dcb668" stop-opacity="0" offset="1"/>
+<stop stopColor="#dcb668" offset="0"/>
+<stop stopColor="#dcb668" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="i" x1="66.313" x2="66.397" y1="59.868" y2="62.354" gradientUnits="userSpaceOnUse">
-<stop stop-color="#fffdfd" offset="0"/>
-<stop stop-color="#fffdfd" stop-opacity="0" offset="1"/>
+<stop stopColor="#fffdfd" offset="0"/>
+<stop stopColor="#fffdfd" stopOpacity="0" offset="1"/>
 </linearGradient>
 <filter id="ab" color-interpolation-filters="sRGB">
 <feGaussianBlur result="blur" stdDeviation="0.11"/>
@@ -77,12 +77,12 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
 <feComposite in2="composite2" operator="in" result="composite3"/>
 </filter>
 <linearGradient id="h" x1="47.186" x2="50.305" y1="37.017" y2="38.508" gradientUnits="userSpaceOnUse">
-<stop stop-color="#eec1b2" offset="0"/>
-<stop stop-color="#eec1b2" stop-opacity="0" offset="1"/>
+<stop stopColor="#eec1b2" offset="0"/>
+<stop stopColor="#eec1b2" stopOpacity="0" offset="1"/>
 </linearGradient>
 <linearGradient id="g" x1="45.831" x2="48.407" y1="83.119" y2="89.22" gradientUnits="userSpaceOnUse">
-<stop stop-color="#9f9f9f" offset="0"/>
-<stop stop-color="#9f9f9f" stop-opacity="0" offset="1"/>
+<stop stopColor="#9f9f9f" offset="0"/>
+<stop stopColor="#9f9f9f" stopOpacity="0" offset="1"/>
 </linearGradient>
 <filter id="y" color-interpolation-filters="sRGB">
 <feGaussianBlur result="blur" stdDeviation="0.11"/>
@@ -106,24 +106,24 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
 <feGaussianBlur stdDeviation="0.16328456"/>
 </filter>
 <radialGradient id="f" cx="55.64" cy="50.886" r="5.0563" gradientTransform="matrix(1.0136 -.1997 .16353 .83005 -8.9189 19.595)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#212848" offset="0"/>
-<stop stop-color="#2c3665" offset="1"/>
+<stop stopColor="#212848" offset="0"/>
+<stop stopColor="#2c3665" offset="1"/>
 </radialGradient>
 <radialGradient id="e" cx="76.881" cy="50.965" r="3.7777" gradientTransform="matrix(1.2128 .28116 -.26736 1.1532 -2.7318 -29.137)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#212848" offset="0"/>
-<stop stop-color="#2c3665" offset="1"/>
+<stop stopColor="#212848" offset="0"/>
+<stop stopColor="#2c3665" offset="1"/>
 </radialGradient>
 <radialGradient id="d" cx="46.738" cy="46.196" r="24.536" gradientTransform="matrix(-.035642 .52836 -1.2339 -.083239 126.37 13.065)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#eec0b2" offset="0"/>
-<stop stop-color="#eec0b2" stop-opacity="0" offset="1"/>
+<stop stopColor="#eec0b2" offset="0"/>
+<stop stopColor="#eec0b2" stopOpacity="0" offset="1"/>
 </radialGradient>
 <radialGradient id="c" cx="94.478" cy="30.526" r="32.374" gradientTransform="matrix(.10003 -.24267 .32605 .1344 52.096 48.694)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#ff7f7f" offset="0"/>
-<stop stop-color="#a66067" offset="1"/>
+<stop stopColor="#ff7f7f" offset="0"/>
+<stop stopColor="#a66067" offset="1"/>
 </radialGradient>
 <radialGradient id="b" cx="80.344" cy="98.345" r="23.782" gradientTransform="matrix(1.3342 .45378 -.51484 1.5137 21.296 -85.17)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#fde859" offset="0"/>
-<stop stop-color="#d3aa6d" offset="1"/>
+<stop stopColor="#fde859" offset="0"/>
+<stop stopColor="#d3aa6d" offset="1"/>
 </radialGradient>
 <filter id="t" x="-.059266" y="-.049593" width="1.1185" height="1.0992" color-interpolation-filters="sRGB">
 <feGaussianBlur result="blur" stdDeviation="1.0843571"/>
@@ -132,8 +132,8 @@ export function IconRenpy(props: SVGProps<SVGSVGElement>) {
 <feComposite in2="composite2" operator="in" result="composite3"/>
 </filter>
 <radialGradient id="a" cx="79.278" cy="95.485" r="26.347" gradientTransform="matrix(.88807 .43199 -.53935 1.1088 60.345 -43.368)" gradientUnits="userSpaceOnUse">
-<stop stop-color="#fde859" offset="0"/>
-<stop stop-color="#eacd61" offset="1"/>
+<stop stopColor="#fde859" offset="0"/>
+<stop stopColor="#eacd61" offset="1"/>
 </radialGradient>
 <filter id="s" x="-.026299" y="-.022071" width="1.0526" height="1.0441" color-interpolation-filters="sRGB">
 <feGaussianBlur result="fbSourceGraphic" stdDeviation="0.42443608"/>
