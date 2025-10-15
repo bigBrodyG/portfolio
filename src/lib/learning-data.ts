@@ -33,6 +33,7 @@ export const learningCategories = [
         year: 2018,
         location: "Parma (IT)",
         description: "My first introduction to coding, where I learned the fundamentals of visual programming with Scratch in a fun, collaborative environment.",
+        imageUrl: "/images/learning/coderdojo.jpg",
       },
     ],
   },
@@ -45,6 +46,7 @@ export const learningCategories = [
         year: 2025,
         location: "UKLC Chester University (GB)",
         description: "A linguistic and cultural immersion in the UK to further improve English fluency and cross-cultural communication skills.",
+        imageUrl: "/images/learning/study-trip.jpg",
       },
     ],
   },
@@ -57,13 +59,15 @@ export const learningCategories = [
         year: 2024,
         location: "UNIPR Parma (IT)",
         description: "Completed a 4-month cybersecurity training program, covering topics from cryptography to web security and ethical hacking.",
+        imageUrl: "/images/learning/cyberchallenge.webp",
       },
       {
         name: "Olicyber Bootcamp",
         type: "Training Program",
         year: 2024,
         location: "ITCILO, Turin (IT)",
-        description: "An intensive 4-day preparation course for the Olicyber territorial competition, held at the United Nations ITCILO campus."
+        description: "An intensive 4-day preparation course for the Olicyber territorial competition, held at the United Nations ITCILO campus.",
+        imageUrl: "/images/learning/olicyber-bootcamp.jpg",
       }
     ],
   },
@@ -76,6 +80,7 @@ export const learningCategories = [
         year: 2024,
         location: "Turin (IT)",
         description: "Achieved a Silver Medal and placed 15th in Italy at the national cybersecurity finals, competing against the best young talent in the country.",
+        imageUrl: "/images/learning/finals.jpg",
       },
       {
         name: "Chemistry Olympics",
@@ -83,6 +88,7 @@ export const learningCategories = [
         year: 2022,
         location: "Emilia-Romagna (IT)",
         description: "Ranked 6th in the regional phase of the Chemistry Olympics, demonstrating strong analytical and scientific problem-solving skills.",
+        imageUrl: "/images/learning/chimica.png",
       },
       {
         name: "Archimede Mathematics Games",
@@ -90,6 +96,7 @@ export const learningCategories = [
         year: 2022,
         location: "ITIS Leonardo da Vinci, Parma (IT)",
         description: "Secured 1st place within my school in this challenging national mathematics competition, showcasing advanced mathematical aptitude.",
+        imageUrl: "/images/learning/archimede.jpg",
       },
       {
         name: "m0leCon Beginner CTF",
@@ -97,6 +104,7 @@ export const learningCategories = [
         year: 2024,
         location: "Online",
         description: "Participated in a 5-hour online CTF for beginners, solving challenges and sharpening problem-solving skills under pressure.",
+        imageUrl: "/images/learning/molecon.png",
       },
       {
         name: "CodeVinci CTF",
@@ -104,6 +112,7 @@ export const learningCategories = [
         year: 2024,
         location: "ITIS Leonardo da Vinci, Parma (IT)",
         description: "A 24-hour cybersecurity discovery event, working with a team to tackle a wide range of security puzzles.",
+        imageUrl: "/images/learning/codevinci.webp",
       },
       {
         name: "HAVCE Beginner CTF",
@@ -111,6 +120,7 @@ export const learningCategories = [
         year: 2024,
         location: "UNIPR Parma (IT)",
         description: "6-hour CTF organized by the University of Parma's team, competing against peers and learning new techniques.",
+        imageUrl: "/images/learning/havce.jpg",
       },
     ],
   },
@@ -123,6 +133,7 @@ export const learningCategories = [
         year: 2020,
         location: "Oxford Institute, Parma (IT)",
         description: "Achieved Cambridge A2 English language certification, validating foundational proficiency in reading, writing, listening, and speaking.",
+        imageUrl: "/images/learning/a2_eng_2.jpg",
       },
     ],
   },
