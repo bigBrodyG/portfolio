@@ -24,9 +24,9 @@ export const projects: Project[] = [
   {
     title: "Domotic Room",
     description: "A fully automated room controlled by a custom-built system using Arduino and ESP32 microcontrollers. This project integrates lighting, climate control, and smart devices into a unified dashboard, accessible via a web interface. It showcases practical skills in embedded systems programming, IoT, and creating seamless user experiences for smart home environments.",
-    imageUrl: "/images/domotic-room.svg",
+    imageUrl: "/images/projects/domotic.jpg",
     tags: ["Arduino", "ESP32", "IoT", "Home Automation"],
-    dataAiHint: "smart home blueprint illustration with glowing circuits",
+    dataAiHint: "modern smart room with warm lighting and technology",
     githubUrl: "https://github.com/bigBrodyG/roboticsAI",
     liveUrl: "#",
   },

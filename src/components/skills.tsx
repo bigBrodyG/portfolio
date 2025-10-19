@@ -17,13 +17,12 @@ import {
   IconJavascript,
   IconBurpsuite,
   IconGhidra,
-  IconPwntools,
   IconPython,
   IconRaspberrypi,
   IconCplusplus,
   IconWireshark,
 } from "@/components/icons";
-import { Code, ShieldCheck, Cpu, BrainCircuit, Globe } from "lucide-react";
+import { Code, ShieldCheck, Cpu, BrainCircuit, Globe, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -88,7 +87,7 @@ const skillCategories = [
       { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
       { name: "Docker", icon: <IconDocker className="h-12 w-12" /> },
       { name: "Git", icon: <IconGit className="h-12 w-12" /> },
-      { name: "GitHub", icon: <IconGithub className="h-12 w-12" /> },
+      { name: "GitHub", icon: <IconGithub className="h-12 w-12 text-white" /> },
       { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
     ],
   },
@@ -111,7 +110,7 @@ const skillCategories = [
       { name: "Burp Suite", icon: <IconBurpsuite className="h-12 w-12" /> },
       { name: "Wireshark", icon: <IconWireshark className="h-12 w-12" /> },
       { name: "Ghidra", icon: <IconGhidra className="h-12 w-12" /> },
-      { name: "Pwntools", icon: <IconPwntools className="h-12 w-12" /> },
+      { name: "CTF Writing", icon: <FileText className="h-10 w-10" /> },
     ],
   },
 ];

@@ -398,7 +398,6 @@ export * from './pulumi';
 export * from './puppeteer';
 export * from './purescript';
 export * from './putty';
-export * from './pwntools';
 export * from './pycharm';
 export * from './pypi';
 export * from './pyscript';
