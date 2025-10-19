@@ -1,81 +1,94 @@
 
 import { GraduationCap, School, Sparkles } from "lucide-react";
 
-export const projects = [
+export type Project = {
+  title: string;
+  description: string;
+  imageUrl: string;
+  tags: string[];
+  dataAiHint: string;
+  githubUrl: string;
+  liveUrl: string;
+};
+
+export type SchoolProject = {
+  title: string;
+  description: string;
+  tags: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  language?: string;
+};
+
+export const projects: Project[] = [
   {
     title: "Domotic Room",
     description: "A fully automated room controlled by a custom-built system using Arduino and ESP32 microcontrollers. This project integrates lighting, climate control, and smart devices into a unified dashboard, accessible via a web interface. It showcases practical skills in embedded systems programming, IoT, and creating seamless user experiences for smart home environments.",
-    imageUrl: "https://picsum.photos/600/400?random=3",
+    imageUrl: "/images/domotic-room.svg",
     tags: ["Arduino", "ESP32", "IoT", "Home Automation"],
-    dataAiHint: "smart home technology",
-    githubUrl: "https://github.com/bigBrodyG",
+    dataAiHint: "smart home blueprint illustration with glowing circuits",
+    githubUrl: "https://github.com/bigBrodyG/roboticsAI",
     liveUrl: "#",
   },
   {
     title: "To Be Defined",
     description: "A space reserved for a future project. Check back soon to see what I'm working on next. I'm always exploring new ideas and technologies, and I'm excited to share my next creation with you.",
-    imageUrl: "https://picsum.photos/600/400?random=4",
+    imageUrl: "/images/project-tbd.svg",
     tags: ["Coming Soon"],
-    dataAiHint: "abstract technology",
+    dataAiHint: "abstract question mark with gradient background",
     githubUrl: "https://github.com/bigBrodyG",
     liveUrl: "#",
   },
 ];
 
-export const schoolProjects = [
+export const schoolProjects: SchoolProject[] = [
   {
     title: "Cybersec Training",
-    description: "A repository of my journey and projects in cybersecurity.",
-    tags: ["Cybersecurity", "CTF"],
+    description: "My solved challenges and more from cybersecurity training paths focused on competitions and practice.",
+    tags: ["Cybersecurity", "CTF", "Python"],
     githubUrl: "https://github.com/bigBrodyG/cybersectraining",
     liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/cybersec/600/400`,
-    dataAiHint: "cyber security",
+    language: "Python",
   },
   {
     title: "School Journey",
-    description: "A collection of projects and exercises from my school journey.",
-    tags: ["School", "C", "Java"],
+    description: "A living notebook of assignments, labs, and reflections from my school years—now published as a static site.",
+    tags: ["School", "Portfolio", "Assembly"],
     githubUrl: "https://github.com/bigBrodyG/School_journey",
-    liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/school-journey/600/400`,
-    dataAiHint: "school project",
+    liveUrl: "https://bigbrodyg.github.io/School_journey/",
+    language: "Assembly",
   },
   {
-    title: "C Repository",
-    description: "A collection of my projects and exercises written in C.",
-    tags: ["C", "Programming"],
-    githubUrl: "https://github.com/bigBrodyG/c",
+    title: "C Exercises (Ugolotti)",
+    description: "Hands-on C programming assignments for Professor Ugolotti, covering algorithms, data structures, and low-level tooling.",
+    tags: ["C", "Algorithms", "School"],
+    githubUrl: "https://github.com/bigBrodyG/CUgolot",
     liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/c-repo/600/400`,
-    dataAiHint: "c programming",
-  },
-    {
-    title: "TDP Repository",
-    description: "Projects related to Technology and Design Processes (TDP).",
-    tags: ["TDP", "School"],
-    githubUrl: "https://github.com/bigBrodyG/tdp",
-    liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/tdp-repo/600/400`,
-    dataAiHint: "technology design",
+    language: "C",
   },
   {
-    title: "Java Repository",
-    description: "A collection of my projects and exercises written in Java.",
-    tags: ["Java", "Programming"],
-    githubUrl: "https://github.com/bigBrodyG/java",
-    liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/java-repo/600/400`,
-    dataAiHint: "java code",
+    title: "DIY JavaScript Labs",
+    description: "Self-directed JavaScript experiments from the TDP class, exploring DOM, UI patterns, and interactive widgets.",
+    tags: ["JavaScript", "TDP", "Frontend"],
+    githubUrl: "https://github.com/bigBrodyG/DIYJavaScript",
+    liveUrl: "https://bigbrodyg.github.io/DIYJavaScript/",
+    language: "HTML",
+  },
+  {
+    title: "ICT Java Projects",
+    description: "Java coursework for ICT class featuring OOP fundamentals, GUI assignments, and backend experiments.",
+    tags: ["Java", "OOP", "School"],
+    githubUrl: "https://github.com/bigBrodyG/JavaProjects",
+    liveUrl: "http://java.giordii.dev",
+    language: "Java",
   },
   {
     title: "Showcase Site",
-    description: "A personal showcase website to display my projects and skills.",
-    tags: ["Web", "Portfolio"],
-    githubUrl: "https://github.com/bigBrodyG/showcase-site",
-    liveUrl: "#",
-    imageUrl: `https://picsum.photos/seed/showcase-site/600/400`,
-    dataAiHint: "portfolio website",
+    description: "A modern web app that aggregates all of my GitHub repositories, projects, and exercises in one place.",
+    tags: ["Web", "Portfolio", "JavaScript"],
+    githubUrl: "https://github.com/bigBrodyG/ShowcaseSite",
+    liveUrl: "http://showcase.giordii.dev/",
+    language: "JavaScript",
   }
 ];
 

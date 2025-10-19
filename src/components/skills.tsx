@@ -2,20 +2,26 @@
 'use client';
 
 import {
-  IconC,
-  IconCplusplus,
-  IconJava,
-  IconJavascript,
-  IconHtml5,
-  IconCss3,
-  IconPython,
-  IconDocker,
-  IconBash,
-  IconGimp,
   IconArduino,
-  IconRaspberrypi,
+  IconBash,
+  IconC,
+  IconCanva,
+  IconCss3,
+  IconDocker,
+  IconFusion,
   IconGit,
   IconGithub,
+  IconGimp,
+  IconHtml5,
+  IconJava,
+  IconJavascript,
+  IconBurpsuite,
+  IconGhidra,
+  IconPwntools,
+  IconPython,
+  IconRaspberrypi,
+  IconCplusplus,
+  IconWireshark,
 } from "@/components/icons";
 import { Code, ShieldCheck, Cpu, BrainCircuit, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,8 +33,10 @@ function SkillCategory({ category, index }: { category: (typeof skillCategories)
   return (
     <div
       ref={ref}
-      className={cn("rounded-2xl p-8 border bg-card/50 backdrop-blur-lg border-white/10 transition-all duration-500", 
-                  isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}
+      className={cn(
+        "rounded-2xl p-8 border bg-background/80 dark:bg-card/60 backdrop-blur-md border-border/60 dark:border-white/10 shadow-xl transition-all duration-500",
+        isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      )}
       style={{ transitionDelay: `${index * 150}ms` }}
     >
       <div className="flex items-center gap-4">
@@ -63,14 +71,14 @@ const skillCategories = [
     title: 'Languages & Frameworks',
     icon: <Code className="h-6 w-6" />,
     skills: [
-      { name: "C", icon: <IconC /> },
-      { name: "C++", icon: <IconCplusplus /> },
-      { name: "Java", icon: <IconJava /> },
-      { name: "Python", icon: <IconPython /> },
-      { name: "JavaScript", icon: <IconJavascript /> },
-      { name: "HTML5", icon: <IconHtml5 /> },
-      { name: "CSS3", icon: <IconCss3 /> },
-      { name: "Bash", icon: <IconBash /> },
+      { name: "C", icon: <IconC className="h-12 w-12" /> },
+      { name: "C++", icon: <IconCplusplus className="h-12 w-12" /> },
+      { name: "Java", icon: <IconJava className="h-12 w-12" /> },
+      { name: "Python", icon: <IconPython className="h-12 w-12" /> },
+      { name: "JavaScript", icon: <IconJavascript className="h-12 w-12" /> },
+      { name: "HTML5", icon: <IconHtml5 className="h-12 w-12" /> },
+      { name: "CSS3", icon: <IconCss3 className="h-12 w-12" /> },
+      { name: "Bash", icon: <IconBash className="h-12 w-12" /> },
     ],
   },
   {
@@ -78,9 +86,9 @@ const skillCategories = [
     icon: <Cpu className="h-6 w-6" />,
     skills: [
       { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
-      { name: "Docker", icon: <IconDocker /> },
-      { name: "Git", icon: <IconGit /> },
-      { name: "GitHub", icon: <IconGithub className="text-white" /> },
+      { name: "Docker", icon: <IconDocker className="h-12 w-12" /> },
+      { name: "Git", icon: <IconGit className="h-12 w-12" /> },
+      { name: "GitHub", icon: <IconGithub className="h-12 w-12" /> },
       { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
     ],
   },
@@ -88,9 +96,11 @@ const skillCategories = [
     title: 'Hardware & Design',
     icon: <Cpu className="h-6 w-6" />,
     skills: [
-      { name: "Arduino", icon: <IconArduino /> },
-      { name: "Raspberry Pi", icon: <IconRaspberrypi /> },
-      { name: "GIMP", icon: <IconGimp /> },
+      { name: "Arduino", icon: <IconArduino className="h-12 w-12" /> },
+      { name: "Raspberry Pi", icon: <IconRaspberrypi className="h-12 w-12" /> },
+      { name: "GIMP", icon: <IconGimp className="h-12 w-12" /> },
+      { name: "Canva", icon: <IconCanva className="h-12 w-12" /> },
+      { name: "3D Printing", icon: <IconFusion className="h-12 w-12" /> },
       { name: "ESP32", icon: <Cpu className="h-10 w-10" /> },
     ],
   },
@@ -98,10 +108,10 @@ const skillCategories = [
     title: 'Cybersecurity & More',
     icon: <ShieldCheck className="h-6 w-6" />,
     skills: [
-      { name: "Burp Suite", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Wireshark", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Ghidra", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Pwntools", icon: <Code className="h-10 w-10" /> },
+      { name: "Burp Suite", icon: <IconBurpsuite className="h-12 w-12" /> },
+      { name: "Wireshark", icon: <IconWireshark className="h-12 w-12" /> },
+      { name: "Ghidra", icon: <IconGhidra className="h-12 w-12" /> },
+      { name: "Pwntools", icon: <IconPwntools className="h-12 w-12" /> },
     ],
   },
 ];
@@ -109,7 +119,8 @@ const skillCategories = [
 export default function Skills() {
   const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-transparent">
+    <section id="skills" className="relative py-24 sm:py-32">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-primary/5 to-background dark:from-slate-950 dark:via-slate-900/70 dark:to-slate-950" />
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">

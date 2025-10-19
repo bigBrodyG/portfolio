@@ -84,11 +84,10 @@ export default function AboutPage() {
               <div className="relative h-full w-full">
                 <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-full">
                   <Image
-                    src="https://picsum.photos/600/800"
-                    alt="Portrait"
+                    src="/images/bkg3.jpg"
+                    alt="Giordano Fornari"
                     fill
                     className="object-cover lg:rounded-l-none rounded-b-lg lg:rounded-r-lg"
-                    data-ai-hint="man portrait"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/50 dark:to-transparent lg:rounded-r-lg" />
