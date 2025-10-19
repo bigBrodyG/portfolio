@@ -2,101 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Inter', sans-serif;
-}
-
 @layer base {
   :root {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 263.4 70% 50.4%;
-    --radius: 0.8rem;
+    --background: 220 33% 98%;
+    --foreground: 226 37% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 226 37% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 37% 14%;
+    --primary: 220 90% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 258 83% 68%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 216 30% 92%;
+    --muted-foreground: 222 18% 46%;
+    --accent: 199 90% 62%;
+    --accent-foreground: 223 37% 14%;
+    --destructive: 0 84% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 24% 88%;
+    --input: 218 24% 88%;
+    --ring: 220 90% 56%;
+    --radius: 1.1rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 226 37% 14%;
+    --sidebar-primary: 220 90% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 216 30% 92%;
+    --sidebar-accent-foreground: 226 37% 14%;
+    --sidebar-border: 218 24% 88%;
+    --sidebar-ring: 220 90% 56%;
   }
 
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 263.4 70% 50.4%;
+    --background: 225 32% 7%;
+    --foreground: 210 78% 97%;
+    --card: 227 44% 9%;
+    --card-foreground: 210 78% 97%;
+    --popover: 227 44% 9%;
+    --popover-foreground: 210 78% 97%;
+    --primary: 199 89% 68%;
+    --primary-foreground: 223 32% 10%;
+    --secondary: 262 70% 75%;
+    --secondary-foreground: 223 32% 10%;
+    --muted: 225 28% 18%;
+    --muted-foreground: 215 18% 72%;
+    --accent: 198 82% 65%;
+    --accent-foreground: 223 32% 10%;
+    --destructive: 0 82% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 28% 22%;
+    --input: 222 28% 22%;
+    --ring: 199 89% 68%;
   }
-}
 
-@layer base {
+  ::selection {
+    background-color: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
   * {
     @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-     background-image:
-      radial-gradient(at 27% 37%, hsla(var(--primary), 0.1) 0px, transparent 50%),
-      radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.05) 0px, transparent 50%),
-      radial-gradient(at 52% 99%, hsla(355, 98%, 71%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.08) 0px, transparent 50%),
-      radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.08) 0px, transparent 50%),
-      radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.1) 0px, transparent 50%);
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    background: transparent;
-    animation: grain 8s steps(10) infinite;
-    z-index: 100;
   }
 
   html {
     scroll-behavior: smooth;
+    background: hsl(var(--background));
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body, 'Inter'), sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  body::before {
+    background:
+      radial-gradient(circle at 18% 18%, hsl(var(--primary) / 0.2) 0%, transparent 55%),
+      radial-gradient(circle at 78% 12%, hsl(var(--secondary) / 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 10% 82%, hsl(var(--accent) / 0.16) 0%, transparent 55%);
+    opacity: 0.45;
+  }
+
+  body::after {
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mix-blend-mode: soft-light;
+    animation: grain 8s steps(12) infinite;
+    opacity: 0.18;
   }
 }
 
@@ -109,5 +118,35 @@ body {
   .animate-in-view.is-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-2xl border border-border/60 shadow-soft;
+  }
+
+  .border-glow {
+    position: relative;
+  }
+
+  .border-glow::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, transparent, hsl(var(--primary) / 0.35), transparent);
+    filter: blur(16px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+  }
+
+  .border-glow:hover::after,
+  .border-glow:focus-visible::after {
+    opacity: 1;
+  }
+
+  .bg-grid {
+    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.12) 1px, transparent 0);
+    background-size: 26px 26px;
   }
 }

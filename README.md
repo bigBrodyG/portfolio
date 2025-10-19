@@ -1,4 +1,32 @@
 
+# Portfolio · Animated Edition
+
+This repository hosts the new animated rebuild of my personal site, crafted with Next.js 15, Tailwind CSS, Framer Motion, and a cinematic visual language. Every section is designed to feel alive—from the hero auroras to the immersive learning archive.
+
+## Getting Started
+
+### Local development
+
+```bash
+npm install
+npm run dev
+```
+
+The app runs on [http://localhost:9002](http://localhost:9002) by default.
+
+### Docker
+
+Build and run the production image:
+
+```bash
+docker build -t portfolio .
+docker run -p 3000:3000 portfolio
+```
+
+The container exposes the app on port `3000`.
+
+---
+
 ## 💙 All stuff I love
 
 ![Arch](https://img.shields.io/badge/Arch%20Linux-1793D1?logo=arch-linux&logoColor=fff&style=for-the-badge)

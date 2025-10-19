@@ -1,28 +1,31 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { getPersonalJourneyStory } from "@/app/actions";
 import { experienceTimelineForAI } from "@/lib/data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent } from "@/components/ui/card";
+import { FadeIn, StaggerOnView } from "@/components/motion/scroll-reveal";
 import Timeline from "@/components/timeline";
 
-function AnimatedParagraph({ text, delay }: { text: string; delay: number }) {
-  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
-  return (
-    <p
-      ref={ref}
-      className={cn("animate-in-view text-lg text-muted-foreground", isInView && "is-visible")}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {text}
-    </p>
-  );
-}
+const focusAreas = [
+  {
+    title: "Security meets storytelling",
+    description:
+      "Silver medalist at the Olicyber National Finals and constantly translating adversarial thinking into playful, resilient interfaces.",
+  },
+  {
+    title: "Experimentation mindset",
+    description:
+      "Microcontrollers, IoT, and creative coding experiments—each build starts curious, then matures into something reliable.",
+  },
+  {
+    title: "Learning in public",
+    description:
+      "From Chemistry Olympics to robotics camps and university labs, growth happens by showing up, asking questions, and iterating fast.",
+  },
+];
 
 export default function AboutPage() {
   const [story, setStory] = useState<string[]>([]);
@@ -32,7 +35,7 @@ export default function AboutPage() {
   useEffect(() => {
     async function fetchStory() {
       const { story: generatedStory, error } = await getPersonalJourneyStory(
-        experienceTimelineForAI
+        experienceTimelineForAI,
       );
       if (error) {
         toast({
@@ -52,52 +55,107 @@ export default function AboutPage() {
   }, [toast]);
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <section id="about" className="py-24 sm:py-32">
-        <Card className="overflow-hidden bg-card shadow-2xl">
-          <CardContent className="p-0">
-            <div className="grid grid-cols-1 items-center lg:grid-cols-2">
-              <div className="p-8 lg:p-12">
-                <h2 className="font-headline text-3xl font-bold tracking-tight text-card-foreground sm:text-4xl">
-                  About me
-                </h2>
-                <div className="mt-8 space-y-6">
-                  {loading ? (
-                    <>
-                      <Skeleton className="h-6 w-full" />
-                      <Skeleton className="h-6 w-5/6" />
-                      <Skeleton className="h-6 w-full" />
-                      <Skeleton className="h-6 w-3/4" />
-                      <Skeleton className="h-6 w-full" />
-                    </>
-                  ) : (
-                    story.map((paragraph, index) => (
-                      <AnimatedParagraph
-                        key={index}
-                        text={paragraph}
-                        delay={index * 100}
-                      />
+    <div className="relative">
+      <section className="relative overflow-hidden pb-24 pt-32 sm:pt-36">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-[-20%] h-[680px] w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_hsl(var(--primary)/0.35)_0%,_transparent_60%)] blur-3xl opacity-70" />
+          <div className="absolute -left-32 bottom-[-25%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,_hsl(var(--secondary)/0.25)_0%,_transparent_60%)] blur-3xl opacity-70" />
+        </div>
+        <div className="container mx-auto px-6 sm:px-10">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
+            <div className="space-y-8">
+              <FadeIn delay={0.05} className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-4 py-2 text-xs uppercase tracking-[0.35em] text-muted-foreground/80">
+                <span>About</span>
+              </FadeIn>
+              <FadeIn>
+                <h1 className="text-balance font-display text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
+                  From science labs to cyber ranges—curiosity keeps leading the
+                  way.
+                </h1>
+              </FadeIn>
+              <div className="space-y-6">
+                {loading
+                  ? Array.from({ length: 4 }).map((_, index) => (
+                      <Skeleton key={index} className="h-6 w-full bg-muted/40 dark:bg-white/10" />
                     ))
-                  )}
-                </div>
-              </div>
-              <div className="relative h-full w-full">
-                <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-full">
-                  <Image
-                    src="https://picsum.photos/600/800"
-                    alt="Portrait"
-                    fill
-                    className="object-cover lg:rounded-l-none rounded-b-lg lg:rounded-r-lg"
-                    data-ai-hint="man portrait"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/50 dark:to-transparent lg:rounded-r-lg" />
-                </div>
+                  : story.map((paragraph, index) => (
+                      <FadeIn
+                        key={index}
+                        delay={0.1 + index * 0.05}
+                        className="text-lg text-muted-foreground/90"
+                      >
+                        {paragraph}
+                      </FadeIn>
+                    ))}
               </div>
             </div>
-          </CardContent>
-        </Card>
+            <FadeIn
+              as="div"
+              delay={0.2}
+              y={40}
+              className="relative overflow-hidden rounded-[2.2rem] border border-border/50 bg-card/80 p-6 shadow-soft backdrop-blur-xl"
+            >
+              <div className="absolute inset-x-8 -top-12">
+                <div className="h-24 w-full rounded-full bg-gradient-to-r from-primary/30 via-transparent to-secondary/30 blur-3xl" />
+              </div>
+              <div className="relative overflow-hidden rounded-[1.8rem] border border-border/50">
+                <Image
+                  src="/images/bkg3.jpg"
+                  alt="Immersive technology setup"
+                  width={720}
+                  height={900}
+                  className="h-[420px] w-full object-cover"
+                  data-ai-hint="technology workspace"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/5 to-transparent" />
+              </div>
+              <div className="mt-6 space-y-4">
+                <div className="rounded-2xl border border-border/50 bg-card/80 p-4 backdrop-blur">
+                  <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                    Current focus
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground/90">
+                    Bridging cyber defence with immersive storytelling through
+                    interactive, resilient experiences.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-border/50 bg-card/80 p-4 backdrop-blur">
+                  <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                    Latest builds
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm text-muted-foreground/85">
+                    <li>• Domotic room orchestration with Arduino & ESP32</li>
+                    <li>• Embedded experiments blending sensors with AI</li>
+                    <li>• Portfolio experiences with cinematic motion</li>
+                  </ul>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
       </section>
+
+      <section className="pb-24">
+        <div className="container mx-auto px-6 sm:px-10">
+          <StaggerOnView className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {focusAreas.map((area, index) => (
+              <FadeIn
+                key={area.title}
+                delay={0.05 * index}
+                className="border-glow rounded-3xl border border-border/60 bg-card/80 p-6 backdrop-blur-xl"
+              >
+                <h3 className="font-display text-xl text-foreground">
+                  {area.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground/90">
+                  {area.description}
+                </p>
+              </FadeIn>
+            ))}
+          </StaggerOnView>
+        </div>
+      </section>
+
       <Timeline />
     </div>
   );

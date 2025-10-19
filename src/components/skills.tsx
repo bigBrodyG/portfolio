@@ -1,129 +1,136 @@
-
 'use client';
 
 import {
+  IconArduino,
+  IconBash,
   IconC,
   IconCplusplus,
-  IconJava,
-  IconJavascript,
-  IconHtml5,
   IconCss3,
-  IconPython,
   IconDocker,
-  IconBash,
   IconGimp,
-  IconArduino,
-  IconRaspberrypi,
   IconGit,
   IconGithub,
-} from "@/components/icons";
-import { Code, ShieldCheck, Cpu, BrainCircuit, Globe } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useInView } from "@/hooks/use-in-view";
-
-
-function SkillCategory({ category, index }: { category: (typeof skillCategories)[number], index: number }) {
-  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
-  return (
-    <div
-      ref={ref}
-      className={cn("rounded-2xl p-8 border bg-card/50 backdrop-blur-lg border-white/10 transition-all duration-500", 
-                  isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}
-      style={{ transitionDelay: `${index * 150}ms` }}
-    >
-      <div className="flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          {category.icon}
-        </div>
-        <h3 className="text-2xl font-bold font-headline text-primary-foreground">
-          {category.title}
-        </h3>
-      </div>
-      <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-6">
-        {category.skills.map((skill) => (
-          <div
-            key={skill.name}
-            className="group relative flex flex-col items-center gap-3 text-center"
-          >
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 p-2 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
-              {skill.icon}
-            </div>
-            <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary-foreground">
-              {skill.name}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+  IconHtml5,
+  IconJava,
+  IconJavascript,
+  IconPython,
+  IconRaspberrypi,
+} from '@/components/icons';
+import { FadeIn, StaggerOnView } from '@/components/motion/scroll-reveal';
+import { SectionHeading } from '@/components/section-heading';
+import {
+  BrainCircuit,
+  Code,
+  Cpu,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
 const skillCategories = [
   {
-    title: 'Languages & Frameworks',
-    icon: <Code className="h-6 w-6" />,
+    title: 'Languages & frameworks',
+    tagline: 'Combining low-level efficiency with expressive, modern tooling.',
+    icon: <Code className="h-5 w-5 text-primary" />,
     skills: [
-      { name: "C", icon: <IconC /> },
-      { name: "C++", icon: <IconCplusplus /> },
-      { name: "Java", icon: <IconJava /> },
-      { name: "Python", icon: <IconPython /> },
-      { name: "JavaScript", icon: <IconJavascript /> },
-      { name: "HTML5", icon: <IconHtml5 /> },
-      { name: "CSS3", icon: <IconCss3 /> },
-      { name: "Bash", icon: <IconBash /> },
+      { name: 'C', icon: <IconC /> },
+      { name: 'C++', icon: <IconCplusplus /> },
+      { name: 'Java', icon: <IconJava /> },
+      { name: 'Python', icon: <IconPython /> },
+      { name: 'JavaScript', icon: <IconJavascript /> },
+      { name: 'HTML5', icon: <IconHtml5 /> },
+      { name: 'CSS3', icon: <IconCss3 /> },
+      { name: 'Bash', icon: <IconBash /> },
     ],
   },
   {
-    title: 'AI, DevOps & Platforms',
-    icon: <Cpu className="h-6 w-6" />,
+    title: 'AI, DevOps & platforms',
+    tagline: 'Deploying intelligent, scalable systems that stay observable.',
+    icon: <Cpu className="h-5 w-5 text-primary" />,
     skills: [
-      { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
-      { name: "Docker", icon: <IconDocker /> },
-      { name: "Git", icon: <IconGit /> },
-      { name: "GitHub", icon: <IconGithub className="text-white" /> },
-      { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
+      { name: 'AI & automation', icon: <BrainCircuit className="h-8 w-8" /> },
+      { name: 'Docker', icon: <IconDocker /> },
+      { name: 'Git', icon: <IconGit /> },
+      { name: 'GitHub', icon: <IconGithub className="text-white" /> },
+      { name: 'Domain management', icon: <Sparkles className="h-8 w-8" /> },
     ],
   },
   {
-    title: 'Hardware & Design',
-    icon: <Cpu className="h-6 w-6" />,
+    title: 'Hardware & creative tech',
+    tagline: 'Rapid prototyping through electronics, fabrication, and design.',
+    icon: <Sparkles className="h-5 w-5 text-primary" />,
     skills: [
-      { name: "Arduino", icon: <IconArduino /> },
-      { name: "Raspberry Pi", icon: <IconRaspberrypi /> },
-      { name: "GIMP", icon: <IconGimp /> },
-      { name: "ESP32", icon: <Cpu className="h-10 w-10" /> },
+      { name: 'Arduino', icon: <IconArduino /> },
+      { name: 'Raspberry Pi', icon: <IconRaspberrypi /> },
+      { name: 'ESP32', icon: <Cpu className="h-8 w-8" /> },
+      { name: 'GIMP', icon: <IconGimp /> },
     ],
   },
   {
-    title: 'Cybersecurity & More',
-    icon: <ShieldCheck className="h-6 w-6" />,
+    title: 'Cybersecurity toolkit',
+    tagline: 'Offense-informed defence, sharpened through national finals.',
+    icon: <ShieldCheck className="h-5 w-5 text-primary" />,
     skills: [
-      { name: "Burp Suite", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Wireshark", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Ghidra", icon: <ShieldCheck className="h-10 w-10" /> },
-      { name: "Pwntools", icon: <Code className="h-10 w-10" /> },
+      { name: 'Burp Suite', icon: <ShieldCheck className="h-8 w-8" /> },
+      { name: 'Wireshark', icon: <ShieldCheck className="h-8 w-8" /> },
+      { name: 'Ghidra', icon: <ShieldCheck className="h-8 w-8" /> },
+      { name: 'Pwntools', icon: <Code className="h-8 w-8" /> },
     ],
   },
 ];
 
 export default function Skills() {
-  const { ref, isInView } = useInView({ threshold: 0.1, triggerOnce: true });
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-transparent">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
-          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
-            My Technical Toolbox
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            A collection of the primary languages, frameworks, and technologies I utilize to bring ideas to life.
-          </p>
-        </div>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section id="skills" className="relative py-32 sm:py-36">
+      <div className="container mx-auto px-6 sm:px-10">
+        <SectionHeading
+          eyebrow="Toolbox"
+          title="A spectrum of skills shaped by curiosity."
+          description="From circuitry to creative coding, every tool helps translate ideas into experiences that feel alive."
+        />
+
+        <StaggerOnView className="mt-16 grid gap-8 lg:grid-cols-2">
           {skillCategories.map((category, index) => (
-            <SkillCategory key={category.title} category={category} index={index} />
+            <FadeIn
+              key={category.title}
+              delay={0.05 * index}
+              className="border-glow flex flex-col gap-6 rounded-[2rem] border border-border/60 bg-card/80 p-8 shadow-soft backdrop-blur-xl"
+            >
+              <div className="flex items-start justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    {category.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl text-foreground">
+                      {category.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground/85">
+                      {category.tagline}
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-full border border-border/60 bg-primary/10 px-3 py-1 text-xs uppercase tracking-[0.35em] text-primary/80">
+                  {category.skills.length} skills
+                </span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {category.skills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="group flex items-center gap-4 rounded-2xl border border-border/60 bg-card/80 p-4 transition duration-300 hover:border-primary/40 hover:bg-primary/10"
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border/60 bg-card/80 text-primary">
+                      {skill.icon}
+                    </div>
+                    <p className="text-sm font-medium text-foreground group-hover:text-primary-foreground">
+                      {skill.name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
           ))}
-        </div>
+        </StaggerOnView>
       </div>
     </section>
   );
