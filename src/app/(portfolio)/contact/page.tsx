@@ -54,9 +54,9 @@ export default function ContactPage() {
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="contact" className="py-24 sm:py-32">
-          <Card className="max-w-3xl mx-auto bg-card/50 backdrop-blur-lg border-white/10 shadow-2xl">
+          <Card className="max-w-3xl mx-auto bg-card/70 backdrop-blur-lg border border-border/60 dark:border-white/10 shadow-2xl">
             <CardHeader className="text-center">
-              <CardTitle className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+              <CardTitle className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
                 Get In Touch
               </CardTitle>
               <CardDescription className="mt-4 text-lg text-muted-foreground">

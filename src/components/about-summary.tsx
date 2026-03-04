@@ -24,7 +24,7 @@ export default function AboutSummary() {
                         isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10")}>
               <CardContent className="p-0">
                 <span className="text-primary font-semibold uppercase tracking-wider font-headline">About Me</span>
-                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground mt-2">
+                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground mt-2">
                   A Journey Fueled by Curiosity and Creation
                 </h2>
                 <p className="mt-6 text-lg text-muted-foreground">

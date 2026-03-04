@@ -37,7 +37,7 @@ function ProjectCard({ project, index }: { project: Project, index: number }) {
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <CardTitle className="font-headline text-2xl text-primary-foreground">
+        <CardTitle className="font-headline text-2xl text-foreground">
           {project.title}
         </CardTitle>
          <div className="mt-2 flex flex-wrap gap-2">
@@ -82,7 +82,7 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/20 via-background to-background dark:from-slate-950 dark:via-slate-900/70 dark:to-slate-950" />
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className={cn("text-center transition-all duration-500 pt-24", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
-          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
             Featured Work
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">

@@ -1,20 +1,21 @@
-import Hero from "@/components/hero";
-import FeaturedProjects from "@/components/featured-projects";
-import { projects } from "@/lib/data";
-import AboutSummary from "@/components/about-summary";
-import Skills from "@/components/skills";
-import Timeline from "@/components/timeline";
-
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <div className="relative z-10 bg-background">
-        <AboutSummary />
-        <Timeline isPreview />
-        <FeaturedProjects projects={projects.slice(0, 2)} />
-        <Skills />
-      </div>
-    </>
+    <iframe
+      src="https://fluffy-role-955541.framer.app/"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        border: 'none',
+        margin: 0,
+        padding: 0,
+        overflow: 'hidden',
+        zIndex: 9999,
+      }}
+      allowFullScreen
+      loading="eager"
+    />
   );
 }

@@ -28,7 +28,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </CardHeader>
       <CardContent className="p-6">
-        <CardTitle className="font-headline text-2xl text-primary-foreground">{project.title}</CardTitle>
+        <CardTitle className="font-headline text-2xl text-foreground">{project.title}</CardTitle>
         <div className="mt-2 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Badge key={tag} variant="secondary">{tag}</Badge>
@@ -66,9 +66,9 @@ function SchoolProjectCard({ project }: { project: SchoolProject }) {
       <div className="pointer-events-none absolute inset-0 opacity-0 bg-[radial-gradient(circle_at_top,#6366f126,transparent_55%)] transition-opacity duration-500 group-hover:opacity-100" />
       <CardHeader className="relative space-y-4 pb-0">
         <div className="flex items-start justify-between gap-3">
-          <CardTitle className="font-headline text-2xl text-primary-foreground">{project.title}</CardTitle>
+          <CardTitle className="font-headline text-2xl text-foreground">{project.title}</CardTitle>
           {project.language && (
-            <Badge variant="secondary" className="font-medium bg-primary/15 text-primary-foreground border border-primary/30">
+            <Badge variant="secondary" className="font-medium bg-primary/15 text-primary border border-primary/30">
               {project.language}
             </Badge>
           )}
@@ -78,7 +78,7 @@ function SchoolProjectCard({ project }: { project: SchoolProject }) {
       <CardContent className="relative pt-0">
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <Badge key={tag} variant="secondary" className="bg-primary/10 text-primary-foreground border border-primary/20">
+            <Badge key={tag} variant="secondary" className="bg-primary/10 text-primary border border-primary/20">
               {tag}
             </Badge>
           ))}
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="projects" className="py-24 sm:py-32">
         <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
               Featured Work
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
@@ -134,7 +134,7 @@ export default function ProjectsPage() {
 
       <section id="school-projects" className="pb-24 sm:pb-32">
         <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
               School Exercises and Projects
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">

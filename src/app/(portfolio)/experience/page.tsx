@@ -63,7 +63,7 @@ export default function LearningGrowthPage() {
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="learning-growth" className="py-24 sm:py-32">
         <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
             Learning & Personal Growth
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -94,7 +94,7 @@ export default function LearningGrowthPage() {
                      <DialogTrigger asChild key={index} onClick={() => setSelectedActivity(activity)}>
                       <Card
                         tabIndex={0}
-                        className="group flex flex-col bg-card/50 backdrop-blur-lg border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
+                        className="group flex flex-col bg-card/70 backdrop-blur-lg border border-border/60 dark:border-white/10 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:border-primary/40 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
                       >
                         <div className="relative h-48 w-full overflow-hidden">
                           <Image
@@ -113,7 +113,7 @@ export default function LearningGrowthPage() {
                           </div>
                         </div>
                         <CardHeader>
-                          <CardTitle className="font-headline text-2xl text-primary-foreground group-hover:text-primary transition-colors">
+                          <CardTitle className="font-headline text-2xl text-foreground group-hover:text-primary transition-colors">
                             {activity.name}
                           </CardTitle>
                           <CardDescription className="flex items-center text-base pt-1">
@@ -134,7 +134,7 @@ export default function LearningGrowthPage() {
               </TabsContent>
             ))}
              {selectedActivity && (
-              <DialogContent className="sm:max-w-2xl bg-card/80 backdrop-blur-xl border-white/20 p-0">
+              <DialogContent className="sm:max-w-2xl bg-card/80 backdrop-blur-xl border border-border/60 dark:border-white/20 p-0">
                 <div className="relative h-64 w-full rounded-t-lg overflow-hidden">
                     <Image
                         src={selectedActivity.imageUrl || `https://picsum.photos/800/400?random=${learningCategories.flatMap(c => c.activities).indexOf(selectedActivity) + 1}`}
@@ -153,7 +153,7 @@ export default function LearningGrowthPage() {
                             {selectedActivity.type}
                         </Badge>
                     </div>
-                    <DialogTitle className="font-headline text-4xl text-primary-foreground">
+                    <DialogTitle className="font-headline text-4xl text-foreground">
                         {selectedActivity.name}
                     </DialogTitle>
                     <DialogDescription className="text-lg text-muted-foreground pt-1">
@@ -162,7 +162,7 @@ export default function LearningGrowthPage() {
                         <span>{selectedActivity.location}</span>
                     </DialogDescription>
                     </DialogHeader>
-                    <div className="py-4 text-base text-primary-foreground/90">
+                    <div className="py-4 text-base text-foreground/90">
                     {selectedActivity.description}
                     </div>
                 </div>

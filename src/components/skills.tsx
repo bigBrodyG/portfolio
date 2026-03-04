@@ -42,7 +42,7 @@ function SkillCategory({ category, index }: { category: (typeof skillCategories)
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           {category.icon}
         </div>
-        <h3 className="text-2xl font-bold font-headline text-primary-foreground">
+        <h3 className="text-2xl font-bold font-headline text-foreground">
           {category.title}
         </h3>
       </div>
@@ -52,10 +52,10 @@ function SkillCategory({ category, index }: { category: (typeof skillCategories)
             key={skill.name}
             className="group relative flex flex-col items-center gap-3 text-center"
           >
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 p-2 text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-primary/10 bg-primary/5 p-2 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10">
               {skill.icon}
             </div>
-            <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary-foreground">
+            <p className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
               {skill.name}
             </p>
           </div>
@@ -87,7 +87,7 @@ const skillCategories = [
       { name: "AI", icon: <BrainCircuit className="h-10 w-10" /> },
       { name: "Docker", icon: <IconDocker className="h-12 w-12" /> },
       { name: "Git", icon: <IconGit className="h-12 w-12" /> },
-      { name: "GitHub", icon: <IconGithub className="h-12 w-12 text-white" /> },
+      { name: "GitHub", icon: <IconGithub className="h-12 w-12 text-foreground" /> },
       { name: "Domain Management", icon: <Globe className="h-10 w-10" /> },
     ],
   },
@@ -122,7 +122,7 @@ export default function Skills() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-background via-primary/5 to-background dark:from-slate-950 dark:via-slate-900/70 dark:to-slate-950" />
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className={cn("text-center transition-all duration-500", isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10')}>
-          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-primary-foreground">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
             My Technical Toolbox
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">

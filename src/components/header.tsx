@@ -9,19 +9,22 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
+import { useTranslation } from "@/hooks/use-translation";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Learning & Growth", href: "/experience" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { key: "home" as const, href: "/" },
+  { key: "projects" as const, href: "/projects" },
+  { key: "learning" as const, href: "/experience" },
+  { key: "about" as const, href: "/about" },
+  { key: "contact" as const, href: "/contact" },
 ];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const t = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,17 +52,18 @@ export default function Header() {
           <nav className="hidden items-center gap-6 md:flex">
             {navItems.map((item) => (
               <Link
-                key={item.label}
+                key={item.key}
                 href={item.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary",
                   pathname === item.href ? "text-primary" : "text-muted-foreground"
                 )}
               >
-                {item.label}
+                {t.navigation[item.key]}
               </Link>
             ))}
           </nav>
+          <LanguageToggle />
           <ThemeToggle />
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -79,7 +83,7 @@ export default function Header() {
                 <nav className="mt-8 flex flex-col gap-6">
                   {navItems.map((item) => (
                     <Link
-                      key={item.label}
+                      key={item.key}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={cn(
@@ -87,7 +91,7 @@ export default function Header() {
                          pathname === item.href ? "text-primary" : "text-foreground"
                       )}
                     >
-                      {item.label}
+                      {t.navigation[item.key]}
                     </Link>
                   ))}
                 </nav>
