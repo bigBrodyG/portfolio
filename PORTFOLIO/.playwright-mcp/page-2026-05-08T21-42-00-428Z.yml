@@ -1,0 +1,107 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "home" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - button "menu" [ref=e7] [cursor=pointer]:
+        - generic [ref=e8]: menu
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - generic [ref=e15]: irina clark
+      - generic [ref=e16]:
+        - paragraph [ref=e18]: ©2020 — 2022
+        - paragraph [ref=e20]:
+          - text: hello, my name is
+          - text: irina CLARK
+        - paragraph [ref=e22]: creative designer
+    - generic [ref=e30]:
+      - generic [ref=e34]: motion design
+      - generic [ref=e36]: art direction
+      - generic [ref=e38]: ui design
+    - generic [ref=e39]:
+      - generic [ref=e46]:
+        - paragraph [ref=e47]: Irina Clark is an independent designer specializing in branding and digital design. If you'd like to discuss working together, get in touch
+        - link "Get in touch" [ref=e48] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e49]: Get in touch
+      - generic [ref=e52]:
+        - paragraph [ref=e53]: Maecenas faucibus mollis interdum. Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+        - link "Get in touch" [ref=e54] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e55]: Get in touch
+  - list [ref=e59]:
+    - listitem [ref=e60]:
+      - link [ref=e62] [cursor=pointer]:
+        - /url: /works/adrenaline
+    - listitem [ref=e64]:
+      - link [ref=e66] [cursor=pointer]:
+        - /url: /works/hexagram
+    - listitem [ref=e68]:
+      - link [ref=e70] [cursor=pointer]:
+        - /url: /works/koi-no-yokan
+    - listitem [ref=e72]:
+      - link [ref=e74] [cursor=pointer]:
+        - /url: /works/royal
+  - generic [ref=e78]:
+    - generic [ref=e79]:
+      - generic [ref=e80]: Go beyond the bounds of the websites templates.
+      - generic [ref=e81]: We’re always in the mood for food
+    - generic [ref=e83]: Go beyond the bounds of the websites templates.
+  - generic [ref=e84]:
+    - generic [ref=e87]:
+      - heading "Want to work together? I’d love to hear from you." [level=3] [ref=e88]:
+        - text: Want to work together?
+        - text: I’d love to hear from you.
+      - link "see all projects" [ref=e90] [cursor=pointer]:
+        - /url: https://webflow.com/templates/html/clark-portfolio-website-template
+        - generic [ref=e91]: see all projects
+    - generic [ref=e94]:
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - text: (2022) selected
+            - generic [ref=e99]: works
+          - generic [ref=e100]:
+            - generic [ref=e101]: clark
+            - text: Template
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - text: (2022) selected
+            - generic [ref=e104]: works
+          - generic [ref=e105]:
+            - generic [ref=e106]: clark
+            - text: Template
+        - generic [ref=e107]:
+          - generic [ref=e108]:
+            - text: (2022) selected
+            - generic [ref=e109]: works
+          - generic [ref=e110]:
+            - generic [ref=e111]: clark
+            - text: Template
+      - generic [ref=e113]:
+        - generic [ref=e115]:
+          - link "License" [ref=e116] [cursor=pointer]:
+            - /url: /utility-pages/licenses
+          - link "Style Guide" [ref=e117] [cursor=pointer]:
+            - /url: /utility-pages/style-guide
+          - link "Changelog" [ref=e118] [cursor=pointer]:
+            - /url: /utility-pages/changelog
+        - generic [ref=e120]:
+          - text: hello@clark.co
+          - text: 1 202 631-8124
+          - text: Clark © 2022
+        - generic [ref=e122]:
+          - text: Powered by
+          - link "Webflow" [ref=e123] [cursor=pointer]:
+            - /url: https://www.webflow.com
+        - generic [ref=e125]:
+          - text: Made by
+          - link "JP" [ref=e126] [cursor=pointer]:
+            - /url: https://www.webflow.com
+        - generic [ref=e128]:
+          - link [ref=e129] [cursor=pointer]:
+            - /url: "#"
+          - link [ref=e130] [cursor=pointer]:
+            - /url: "#"
+          - link [ref=e131] [cursor=pointer]:
+            - /url: "#"
