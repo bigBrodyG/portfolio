@@ -1,53 +1,101 @@
 ---
-// HeroSection.astro
+// HeroSection.astro — Liquid Signature
+// Anchor: WebGL liquid typography that condenses, breathes, dissolves.
+// Refs: lukebaffait.fr (char typo) · daveholloway.uk (precision UI) · kerna.studio (depth)
 ---
 
-<section id="hero" aria-label="Intro">
+<section id="hero" aria-label="Intro" data-hero>
 
-  <div class="hero-bg" aria-hidden="true"></div>
-
-  <!-- Subordinate photo card (supporting accent, off-center) -->
-  <div class="hero-card-stage" id="heroCardStage" aria-hidden="true">
-    <div class="hero-card" id="heroCard">
-      <span class="hero-card-status"><span class="hero-card-dot"></span>Available</span>
-      <span class="hero-card-meta">For select work<br />— 2026</span>
-      <span class="hero-card-index">01 / 04</span>
-    </div>
+  <!-- Layer 0: ambient aurora bg (slow-drifting gradient blobs) -->
+  <div class="hero-aurora" aria-hidden="true">
+    <div class="aurora-blob blob-a"></div>
+    <div class="aurora-blob blob-b"></div>
+    <div class="aurora-blob blob-c"></div>
   </div>
 
-  <!-- Dominant anchor: name + tagline -->
-  <div class="hero-headline">
-    <h1 class="hero-name" id="heroName">GIORDI</h1>
-    <p class="hero-tagline" id="heroTagline">
-      Designing &amp; building digital experiences with precision and craft.
+  <!-- Layer 1: grain overlay (procedural noise on a small canvas, tiled) -->
+  <canvas class="hero-grain" id="heroGrain" aria-hidden="true"></canvas>
+
+  <!-- Layer 2: WebGL liquid signature -->
+  <canvas class="hero-liquid" id="heroLiquid" aria-hidden="true"></canvas>
+
+  <!-- A11y / SEO: real H1 for screen readers + crawlers (visually hidden) -->
+  <h1 class="visually-hidden">Giordi — Creative developer crafting cinematic, motion-led interfaces.</h1>
+
+  <!-- Layer 3: tagline block (char-split anim) -->
+  <div class="hero-tagline-wrap">
+    <p class="hero-tagline" id="heroTagline" aria-hidden="true">
+      <span class="tagline-line line-a">Creative developer crafting</span>
+      <span class="tagline-line line-b"><em class="ital">cinematic</em>, motion-led interfaces.</span>
+    </p>
+    <p class="hero-subtagline" id="heroSubtagline" aria-hidden="true">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-label">Available for select work — 2026</span>
     </p>
   </div>
 
-  <!-- UI overlay -->
+  <!-- Layer 4: marquee descriptor strip -->
+  <div class="hero-marquee" id="heroMarquee" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- group repeats x2 for seamless loop -->
+      <span>WebGL</span><span class="dot">●</span>
+      <span>Motion Design</span><span class="dot">●</span>
+      <span>Three.js</span><span class="dot">●</span>
+      <span>Brand Systems</span><span class="dot">●</span>
+      <span>Frontend Craft</span><span class="dot">●</span>
+      <span>GSAP</span><span class="dot">●</span>
+      <span>Shaders</span><span class="dot">●</span>
+      <!-- duplicate -->
+      <span>WebGL</span><span class="dot">●</span>
+      <span>Motion Design</span><span class="dot">●</span>
+      <span>Three.js</span><span class="dot">●</span>
+      <span>Brand Systems</span><span class="dot">●</span>
+      <span>Frontend Craft</span><span class="dot">●</span>
+      <span>GSAP</span><span class="dot">●</span>
+      <span>Shaders</span><span class="dot">●</span>
+    </div>
+  </div>
+
+  <!-- Layer 5: UI corners (precision data overlay) -->
   <div class="hero-ui">
 
-    <div class="ui-monogram" id="uiMonogram"><span>G.</span></div>
+    <div class="ui-monogram" id="uiMonogram">
+      <span class="mono-mark" aria-hidden="true">
+        <span class="mono-g">G</span><span class="mono-slash">/</span><span class="mono-f">F</span>
+      </span>
+      <span class="mono-label" aria-hidden="true">Giordi Fornari</span>
+    </div>
 
     <nav class="ui-nav" id="uiNav" aria-label="Main navigation">
-      <button class="ui-nav-toggle" aria-expanded="false" aria-label="Open menu">
-        MENU <span class="ui-nav-dot" aria-hidden="true"></span>
+      <button type="button" class="ui-nav-toggle" data-magnetic aria-expanded="false" aria-label="Open menu">
+        <span class="nav-label">MENU</span>
+        <span class="nav-dot" aria-hidden="true"></span>
       </button>
     </nav>
 
-    <div class="ui-bottom-left" id="uiBottomLeft">
-      <span class="ui-smiley" aria-hidden="true">☺</span>
-      <span class="ui-copy">©2026</span>
+    <div class="ui-clock" id="uiClock" aria-hidden="true">
+      <span class="clock-label">PARMA · IT</span>
+      <span class="clock-time" id="uiClockTime">--:--:--</span>
     </div>
 
-    <a class="ui-scroll" id="uiScroll" href="#about" aria-label="Scroll to content">
-      <span class="ui-scroll-label">SCROLL</span>
-      <span class="ui-scroll-track" aria-hidden="true">
-        <span class="ui-scroll-thumb"></span>
+    <div class="ui-role" id="uiRole" aria-hidden="true">
+      <span class="role-label">ROLE</span>
+      <span class="role-value">Creative Developer<br/>&amp; Designer</span>
+    </div>
+
+    <a class="ui-scroll" id="uiScroll" href="#about" data-magnetic aria-label="Scroll to next section">
+      <span class="scroll-arrow" aria-hidden="true">
+        <svg viewBox="0 0 12 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 1 V22 M1 17 L6 22 L11 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
       </span>
+      <span class="scroll-label">SCROLL</span>
     </a>
 
-    <div class="ui-role" id="uiRole">
-      <span>DEVELOPER &amp; DESIGNER</span>
+    <div class="ui-index" id="uiIndex" aria-hidden="true">
+      <span class="idx-cur" id="uiIndexCur">00</span>
+      <span class="idx-sep">/</span>
+      <span class="idx-total">04</span>
     </div>
 
   </div>
@@ -55,492 +103,803 @@
 </section>
 
 <style>
-/* ─── Hero ─── */
+/* ─── Visually hidden (SR-only) ─── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Hero stage ─── */
 #hero {
   position: relative;
   width: 100%;
   height: 100dvh;
+  min-height: 640px;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  background: var(--color-bg);
+  isolation: isolate;
 }
 
-#hero.cursor-active { cursor: none; }
-
-.hero-bg {
+/* ─── Layer 0: aurora ─── */
+.hero-aurora {
   position: absolute;
   inset: 0;
-  background: var(--color-bg);
-  z-index: 0;
-}
-
-/* ─── Dominant headline (name + tagline) ─── */
-.hero-headline {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  z-index: 1;
   pointer-events: none;
-  padding-inline: clamp(20px, 5vw, 64px);
+  overflow: hidden;
+  filter: blur(70px) saturate(160%);
+  opacity: 0.72;
 }
 
-.hero-name {
-  display: block;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--color-accent);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  margin: 0;
-  opacity: 0;
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
   will-change: transform, opacity;
-  user-select: none;
+}
+
+.blob-a {
+  width: 70vmax; height: 70vmax;
+  top: -25vmax; left: -15vmax;
+  background: radial-gradient(closest-side, rgba(223,106,88,0.62), rgba(223,106,88,0) 70%);
+}
+.blob-b {
+  width: 55vmax; height: 55vmax;
+  bottom: -25vmax; right: -10vmax;
+  background: radial-gradient(closest-side, rgba(120,55,180,0.48), rgba(120,55,180,0) 70%);
+}
+.blob-c {
+  width: 50vmax; height: 50vmax;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(40,110,200,0.32), rgba(40,110,200,0) 70%);
+}
+
+/* ─── Layer 1: grain ─── */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0.10;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Layer 2: WebGL liquid (centered, slightly above optical center) ─── */
+.hero-liquid {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 54vh;
+  min-height: 300px;
+  max-height: 620px;
+  pointer-events: none;
+}
+
+/* ─── Layer 3: tagline ─── */
+.hero-tagline-wrap {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 76%;
+  transform: translate(-50%, 0);
+  text-align: center;
+  width: min(640px, 90vw);
+  pointer-events: none;
 }
 
 .hero-tagline {
-  max-width: 34ch;
-  margin-top: clamp(16px, 2.2vh, 28px);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
   text-wrap: balance;
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
-/* ─── Subordinate card (perspective container for 3D tilt) ─── */
-.hero-card-stage {
-  position: absolute;
-  z-index: 15; /* subordinate accent, lower-right — sits below name baseline */
-  top: 70%;
-  left: 80%;
-  transform: translate(-50%, -50%);
-  perspective: 900px;
-  perspective-origin: 50% 50%;
-}
-
-.hero-card {
-  width: clamp(150px, 14vw, 200px);
-  aspect-ratio: 4 / 5;
-  background: var(--color-bg-warm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0;
+.tagline-line {
+  display: block;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: clamp(0.85rem, 1vw, 1.1rem);
-  rotate: 4deg;
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
-.hero-card-status {
+.tagline-line .char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.tagline-line .char.space { width: 0.28em; }
+.tagline-line .char.italic {
+  font-style: italic;
+  color: var(--color-accent);
+  letter-spacing: 0;
+}
+
+.hero-subtagline {
+  margin: 18px 0 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--color-ink);
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  opacity: 0;
+  will-change: opacity, transform;
+  transform: translateY(8px);
 }
 
-.hero-card-dot {
-  width: 6px;
-  height: 6px;
+.status-dot {
+  width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 0 0 rgba(223, 106, 88, 0.5);
-  animation: heroCardPulse 2.4s ease-out infinite;
+  box-shadow: 0 0 0 0 rgba(223,106,88,0.5);
+  animation: subPulse 2.4s ease-out infinite;
 }
 
-@keyframes heroCardPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(223, 106, 88, 0.5); }
-  70%  { box-shadow: 0 0 0 7px rgba(223, 106, 88, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(223, 106, 88, 0); }
+@keyframes subPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(223,106,88,0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(223,106,88,0); }
+  100% { box-shadow: 0 0 0 0 rgba(223,106,88,0); }
 }
 
-.hero-card-meta {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.7rem;
-  line-height: 1.45;
-  color: var(--color-ink-muted);
-  margin-top: auto;
-}
-
-.hero-card-index {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.3);
-  align-self: flex-end;
-}
-
-/* ─── UI overlay ─── */
-.hero-ui {
+/* ─── Layer 4: marquee ─── */
+.hero-marquee {
   position: absolute;
-  inset: 0;
-  z-index: 20;
+  z-index: 4;
+  left: 0; right: 0;
+  bottom: 9%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  opacity: 0;
+  will-change: opacity;
   pointer-events: none;
 }
 
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  will-change: transform;
+  padding-inline: 24px;
+}
+
+.marquee-track .dot {
+  color: var(--color-accent);
+  font-size: 0.5rem;
+  transform: translateY(-1px);
+}
+
+/* ─── Layer 5: UI ─── */
+.hero-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
 .hero-ui > * {
   position: absolute;
   pointer-events: auto;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-:where(.ui-nav-toggle, .ui-scroll):focus-visible {
+/* focus rings */
+.hero-ui :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
+  outline-offset: 6px;
   border-radius: 2px;
 }
 
-/* Top-left monogram */
+/* monogram (top-left) */
 .ui-monogram {
   top: clamp(20px, 3vw, 36px);
   left: clamp(20px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-
-.ui-monogram span {
+.mono-mark {
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-display);
-  font-size: 1.1rem;
   font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
-  letter-spacing: -0.01em;
+}
+.mono-slash { color: var(--color-accent); margin-inline: 1px; }
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
 }
 
-/* Top-right nav */
-.ui-nav {
-  top: clamp(20px, 3vw, 36px);
-  right: clamp(20px, 3vw, 36px);
-}
-
+/* nav (top-right) */
+.ui-nav { top: clamp(20px, 3vw, 36px); right: clamp(20px, 3vw, 36px); }
 .ui-nav-toggle {
   background: none;
   border: none;
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-ink);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  transition: color 0.3s var(--ease-out-expo);
+  gap: 10px;
+  padding: 6px 2px;
+  will-change: transform;
 }
-
-.ui-nav-dot {
+.nav-dot {
   display: inline-block;
-  width: 18px;
-  height: 18px;
+  width: 16px; height: 16px;
   border-radius: 50%;
   background: var(--color-ink);
-  flex-shrink: 0;
-  transition: background-color 0.3s var(--ease-out-expo),
-              transform 0.3s var(--ease-out-expo);
+  transition: background-color 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
 }
-
-.ui-nav-toggle:hover .ui-nav-dot,
-.ui-nav-toggle:focus-visible .ui-nav-dot {
+.ui-nav-toggle:hover .nav-dot,
+.ui-nav-toggle:focus-visible .nav-dot {
   background: var(--color-accent);
-  transform: scale(1.15);
+  transform: scale(1.18);
 }
 
-/* Bottom-left: smiley + copyright */
-.ui-bottom-left {
+/* clock (bottom-left) */
+.ui-clock {
   bottom: clamp(20px, 3vw, 36px);
   left: clamp(20px, 3vw, 36px);
   display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ui-smiley {
-  font-size: 1rem;
-  color: var(--color-ink);
-  line-height: 1;
-  display: inline-block;
-}
-
-.ui-copy {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Bottom-center: scroll indicator */
-.ui-scroll {
-  bottom: clamp(20px, 3vw, 36px);
-  left: 50%;
-  /* xPercent: -50 set via GSAP set() before reveal */
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.ui-scroll-label {
-  font-family: var(--font-body);
+  gap: 4px;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  transition: color 0.3s var(--ease-out-expo);
 }
-
-.ui-scroll-track {
-  position: relative;
-  width: 1px;
-  height: 34px;
-  background: rgba(255, 255, 255, 0.2);
-  overflow: hidden;
-}
-
-.ui-scroll-thumb {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 12px;
-  background: var(--color-accent);
-}
-
-.ui-scroll:hover .ui-scroll-label,
-.ui-scroll:focus-visible .ui-scroll-label {
+.clock-label { color: var(--color-ink-muted); }
+.clock-time {
   color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Bottom-right: role */
+/* role (bottom-left, right of clock — but on smaller screens hides) */
 .ui-role {
   bottom: clamp(20px, 3vw, 36px);
-  right: clamp(20px, 3vw, 36px);
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  align-items: center;
-}
-
-.ui-role span {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
 }
+.role-label { color: var(--color-ink-muted); }
+.role-value { color: var(--color-ink); line-height: 1.3; }
+
+/* scroll cue (bottom-right) */
+.ui-scroll {
+  bottom: clamp(20px, 3vw, 36px);
+  right: clamp(20px, 3vw, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  will-change: transform;
+}
+.scroll-arrow {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 24px;
+  color: var(--color-ink-muted);
+  overflow: hidden;
+}
+.scroll-arrow svg {
+  width: 100%; height: 100%;
+  animation: scrollHint 1.6s var(--ease-in-out-circ) infinite;
+}
+@keyframes scrollHint {
+  0%   { transform: translateY(-30%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(30%); opacity: 0; }
+}
+.ui-scroll:hover .scroll-label,
+.ui-scroll:focus-visible .scroll-label { color: var(--color-accent); }
+.scroll-label { transition: color 0.25s var(--ease-out-expo); }
+
+/* index counter (top-center-ish) — sits below monogram on left */
+.ui-index {
+  top: calc(clamp(20px, 3vw, 36px) + 28px);
+  left: clamp(20px, 3vw, 36px);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--color-ink-muted);
+}
+.idx-cur { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.idx-sep { opacity: 0.4; }
 
 /* ─── Custom cursor ─── */
-.cursor {
+#hero.cursor-active { cursor: none; }
+#hero.cursor-active a,
+#hero.cursor-active button { cursor: none; }
+
+.cursor-dot, .cursor-ring {
   position: fixed;
   top: 0; left: 0;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--color-ink);
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
   will-change: transform;
 }
-
-.cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  width: 34px; height: 34px;
+.cursor-dot {
+  width: 6px; height: 6px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.3);
-  pointer-events: none;
+  background: var(--color-ink);
+}
+.cursor-ring {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
   z-index: 9998;
-  transform: translate(-50%, -50%);
-  will-change: transform;
+  transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo);
+}
+.cursor-ring.is-hover {
+  width: 56px; height: 56px;
+  border-color: var(--color-accent);
+}
+
+/* ─── Reduced motion: kill marquee + scroll arrow loops, show static ─── */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow svg { animation: none; }
+  .status-dot { animation: none; }
+  .marquee-track { animation: none !important; transform: none !important; }
 }
 
 /* ─── Responsive ─── */
-/* Wide desktop: card sits further out, larger */
-@media (min-width: 1440px) {
-  .hero-card-stage { left: 76%; }
-  .hero-card { width: clamp(200px, 13vw, 240px); }
-}
-
-/* Tablet: pull card inward, slightly smaller */
 @media (max-width: 1024px) {
-  .hero-card-stage { left: 82%; }
+  .hero-tagline-wrap { top: 76%; }
+  .hero-liquid { height: 50vh; }
 }
 
-/* Small tablet / large phone: card moves to empty zone above the name, centered */
 @media (max-width: 768px) {
-  .hero-card-stage {
-    top: 20%;
-    bottom: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .hero-card {
-    width: clamp(130px, 30vw, 170px);
-    rotate: 3deg;
-  }
-  .hero-tagline { max-width: 28ch; }
+  .ui-role { display: none; }
+  .hero-tagline-wrap { top: 74%; width: 92vw; }
+  .hero-subtagline { font-size: 0.66rem; }
+  .hero-liquid { height: 46vh; }
 }
 
-/* Phone */
-@media (max-width: 640px) {
-  .hero-card-stage { top: 18%; }
-  .hero-card { width: 130px; }
-  .ui-role { display: none; }
-  .hero-tagline {
-    font-size: 0.95rem;
-    max-width: 26ch;
-  }
+@media (max-width: 540px) {
+  .ui-index { display: none; }
+  .mono-label { display: none; }
+  .clock-label { display: none; }
+  .hero-marquee { display: none; }
+  .hero-tagline { font-size: 1rem; }
+  .hero-tagline-wrap { top: 72%; }
+  .hero-liquid { height: 38vh; }
 }
 </style>
 
 <script>
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { LiquidText } from '../../lib/webgl/liquidText';
+
+gsap.registerPlugin(ScrollTrigger);
+
+type Cleanup = () => void;
+
+function splitChars(el: HTMLElement): HTMLElement[] {
+  const nodes = Array.from(el.childNodes);
+  el.textContent = '';
+  const out: HTMLElement[] = [];
+
+  const emit = (ch: string, italic: boolean) => {
+    const span = document.createElement('span');
+    span.className = 'char' + (ch === ' ' ? ' space' : '') + (italic ? ' italic' : '');
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = ch === ' ' ? ' ' : ch;
+    if (italic) {
+      span.style.fontStyle = 'italic';
+      span.style.color = 'var(--color-accent)';
+      span.style.letterSpacing = '0';
+    }
+    el.appendChild(span);
+    out.push(span);
+  };
+
+  for (const node of nodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      for (const ch of node.textContent ?? '') emit(ch, false);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const e = node as HTMLElement;
+      const italic = e.tagName === 'EM' || e.classList.contains('ital');
+      for (const ch of e.textContent ?? '') emit(ch, italic);
+    }
+  }
+  return out;
+}
+
+function paintGrain(canvas: HTMLCanvasElement) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = 256, h = 256;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = '100%'; canvas.style.height = '100%';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const img = ctx.createImageData(w * dpr, h * dpr);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = (Math.random() * 255) | 0;
+    img.data[i] = v; img.data[i+1] = v; img.data[i+2] = v; img.data[i+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
 
 function initHero() {
-  const heroName  = document.getElementById('heroName') as HTMLElement | null;
-  const heroTag   = document.getElementById('heroTagline') as HTMLElement | null;
-  const heroCard  = document.getElementById('heroCard') as HTMLElement | null;
-  const cardStage = document.getElementById('heroCardStage') as HTMLElement | null;
-  const heroEl    = document.getElementById('hero') as HTMLElement | null;
+  const heroEl = document.querySelector('[data-hero]') as HTMLElement | null;
+  if (!heroEl) return;
 
-  if (!heroEl || !heroCard || !cardStage) return;
+  const liquidCanvas = heroEl.querySelector<HTMLCanvasElement>('#heroLiquid');
+  const grainCanvas  = heroEl.querySelector<HTMLCanvasElement>('#heroGrain');
+  const tagLineA     = heroEl.querySelector<HTMLElement>('.line-a');
+  const tagLineB     = heroEl.querySelector<HTMLElement>('.line-b');
+  const subTagline   = heroEl.querySelector<HTMLElement>('#heroSubtagline');
+  const marquee      = heroEl.querySelector<HTMLElement>('#heroMarquee');
+  const marqueeTrack = heroEl.querySelector<HTMLElement>('.marquee-track');
+  const clockTimeEl  = heroEl.querySelector<HTMLElement>('#uiClockTime');
+  const indexCurEl   = heroEl.querySelector<HTMLElement>('#uiIndexCur');
+  const auroraBlobs  = heroEl.querySelectorAll<HTMLElement>('.aurora-blob');
 
-  const uiGroup = ['#uiMonogram', '#uiNav', '#uiBottomLeft', '#uiRole'];
-  const scroll  = '#uiScroll';
+  const uiSelectors = ['#uiMonogram', '#uiNav', '#uiClock', '#uiRole', '#uiScroll', '#uiIndex'];
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsHover  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cleanups: Cleanup[] = [];
 
-  // Fit name to a fraction of viewport width (rAF to batch the reflow read)
-  function fitName() {
-    if (!heroName) return;
-    const TARGET = 0.9; // dominant but leaves edge margin
-    heroName.style.fontSize = '10px';
-    const vw = document.documentElement.clientWidth;
-    const ratio = vw / heroName.scrollWidth;
-    heroName.style.fontSize = `${10 * ratio * TARGET}px`;
+  // ── Grain (paint once, GPU repeats nothing — just static noise overlay) ──
+  if (grainCanvas) paintGrain(grainCanvas);
+
+  // ── Char split tagline (initial state set via GSAP since Astro scoped CSS doesn't reach JS-injected spans) ──
+  const charsA = tagLineA ? splitChars(tagLineA) : [];
+  const charsB = tagLineB ? splitChars(tagLineB) : [];
+  if (charsA.length || charsB.length) {
+    gsap.set([...charsA, ...charsB], { yPercent: 110, opacity: 0, display: 'inline-block' });
   }
-  requestAnimationFrame(fitName);
 
-  let resizeRAF = 0;
-  function onResize() {
-    cancelAnimationFrame(resizeRAF);
-    resizeRAF = requestAnimationFrame(fitName);
+  // ── Live clock ──
+  if (clockTimeEl) {
+    const tick = () => {
+      const now = new Date();
+      const fmt = (n: number) => n.toString().padStart(2, '0');
+      clockTimeEl.textContent = `${fmt(now.getHours())}:${fmt(now.getMinutes())}:${fmt(now.getSeconds())}`;
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    cleanups.push(() => clearInterval(id));
   }
-  window.addEventListener('resize', onResize);
 
-  // ── Reduced motion: render final state, skip all animation ──
+  // ── Index counter (hero is 00/04) ──
+  if (indexCurEl) indexCurEl.textContent = '00';
+
+  // ── WebGL liquid signature ──
+  let liquid: LiquidText | null = null;
+  if (liquidCanvas) {
+    try {
+      liquid = new LiquidText(liquidCanvas, {
+        text: 'GIORDI',
+        color: '#DF6A58',
+        fill: 0.78,  // texture fill ratio; safety margins inside drawTexture prevent edge clip
+      });
+      liquid.start();
+
+      const onResize = () => liquid?.resize();
+      window.addEventListener('resize', onResize);
+      cleanups.push(() => window.removeEventListener('resize', onResize));
+      cleanups.push(() => liquid?.dispose());
+
+      // visibility pause
+      const onVis = () => { if (document.hidden) liquid?.stop(); else liquid?.start(); };
+      document.addEventListener('visibilitychange', onVis);
+      cleanups.push(() => document.removeEventListener('visibilitychange', onVis));
+    } catch (err) {
+      console.warn('[hero] WebGL liquid init failed', err);
+      // hard fallback: paint static text on canvas via 2d
+      if (liquidCanvas) {
+        const ctx = liquidCanvas.getContext('2d');
+        if (ctx) {
+          liquidCanvas.width = liquidCanvas.clientWidth;
+          liquidCanvas.height = liquidCanvas.clientHeight;
+          ctx.fillStyle = '#DF6A58';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.font = `800 ${Math.min(liquidCanvas.height * 0.5, liquidCanvas.width * 0.18)}px Syne, sans-serif`;
+          ctx.fillText('GIORDI', liquidCanvas.width / 2, liquidCanvas.height / 2);
+        }
+      }
+    }
+  }
+
+  // ── Reduced motion: render final state, no animation ──
   if (prefersReduced) {
-    gsap.set([heroName, heroTag, heroCard, ...uiGroup], { opacity: 1, clearProps: 'transform' });
-    gsap.set(scroll, { opacity: 1, xPercent: -50 });
-    window.addEventListener('beforeunload', () => window.removeEventListener('resize', onResize));
-    document.addEventListener('astro:before-swap', () => {
-      window.removeEventListener('resize', onResize);
-    }, { once: true });
+    if (liquid) liquid.setProgress(1);
+    [...charsA, ...charsB].forEach((c) => {
+      c.style.transform = 'none'; c.style.opacity = '1';
+    });
+    if (subTagline) { subTagline.style.opacity = '1'; subTagline.style.transform = 'none'; }
+    if (marquee) marquee.style.opacity = '1';
+    uiSelectors.forEach((s) => {
+      const el = heroEl.querySelector<HTMLElement>(s);
+      if (el) { el.style.opacity = '1'; el.style.transform = 'none'; }
+    });
+    document.addEventListener('astro:before-swap', () => cleanups.forEach((c) => c()), { once: true });
     return;
   }
 
-  // Initial states
-  if (heroName) gsap.set(heroName, { opacity: 0, y: '0.05em' });
-  if (heroTag)  gsap.set(heroTag,  { opacity: 0, y: 14 });
-  gsap.set(heroCard, { opacity: 0, y: -24 });
-  gsap.set(uiGroup, { opacity: 0, y: 8 });
-  gsap.set(scroll,  { opacity: 0, y: 8, xPercent: -50 });
+  // ── ACT 1: LOAD CHOREOGRAPHY ──
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
-  // Entrance timeline
-  const tl = gsap.timeline({ delay: 0.15 });
+  // Liquid condenses (uProgress 0 → 1)
+  if (liquid) {
+    const obj = { v: 0 };
+    tl.to(obj, {
+      v: 1,
+      duration: 2.2,
+      ease: 'power3.out',
+      onUpdate: () => liquid!.setProgress(obj.v),
+    }, 0.1);
+  }
 
-  if (heroName) tl.to(heroName, { opacity: 1, y: 0, duration: 1.0, ease: 'expo.out' });
-  tl.to(heroCard, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=0.7');
-  if (heroTag) tl.to(heroTag, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.6');
-  tl.to([...uiGroup, scroll], {
+  // Char-split tagline lines stagger up
+  if (charsA.length) {
+    tl.to(charsA, {
+      yPercent: 0, opacity: 1,
+      duration: 0.9,
+      stagger: 0.018,
+      ease: 'expo.out',
+    }, 0.9);
+  }
+  if (charsB.length) {
+    tl.to(charsB, {
+      yPercent: 0, opacity: 1,
+      duration: 0.9,
+      stagger: 0.018,
+      ease: 'expo.out',
+    }, 1.05);
+  }
+
+  // Subtagline
+  if (subTagline) {
+    tl.to(subTagline, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 1.4);
+  }
+
+  // Marquee fade in
+  if (marquee) {
+    tl.to(marquee, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 1.3);
+  }
+
+  // UI corners stagger — enter AFTER letterform lock so the type leads the reveal
+  const uiEls = uiSelectors
+    .map((s) => heroEl.querySelector<HTMLElement>(s))
+    .filter((el): el is HTMLElement => !!el);
+  gsap.set(uiEls, { opacity: 0, y: 10 });
+  tl.to(uiEls, {
     opacity: 1, y: 0,
-    duration: 0.5,
-    stagger: 0.06,
-    ease: 'power2.out',
-  }, '-=0.4');
+    duration: 0.6, stagger: 0.07, ease: 'power2.out',
+  }, 1.85);
 
-  // Idle float (absolute value, robust under yoyo)
-  let floatTween: gsap.core.Tween | null = null;
-  tl.add(() => {
-    floatTween = gsap.to(cardStage, {
-      y: -8,
-      duration: 3.0,
+  // ── ACT 2: INTERACT — marquee infinite scroll ──
+  let marqueeTween: gsap.core.Tween | null = null;
+  if (marqueeTrack) {
+    const trackWidth = () => marqueeTrack.scrollWidth / 2;
+    gsap.set(marqueeTrack, { x: 0 });
+    marqueeTween = gsap.to(marqueeTrack, {
+      x: () => -trackWidth(),
+      duration: 28,
+      ease: 'none',
+      repeat: -1,
+      modifiers: { x: gsap.utils.unitize((x: number) => parseFloat(x.toString()) % -trackWidth()) },
+    });
+    cleanups.push(() => marqueeTween?.kill());
+  }
+
+  // ── Aurora slow drift (subtle parallax) ──
+  auroraBlobs.forEach((blob, i) => {
+    const dur = 18 + i * 4;
+    const range = 60 + i * 20;
+    const tween = gsap.to(blob, {
+      x: () => gsap.utils.random(-range, range),
+      y: () => gsap.utils.random(-range / 2, range / 2),
+      duration: dur,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1,
     });
-  }, '+=0.2');
+    cleanups.push(() => tween.kill());
+  });
 
-  // Scroll indicator: thumb travels down the track on loop
-  const scrollThumb = heroEl.querySelector('.ui-scroll-thumb') as HTMLElement | null;
-  let thumbTween: gsap.core.Tween | null = null;
-  if (scrollThumb) {
-    thumbTween = gsap.fromTo(scrollThumb,
-      { yPercent: -120 },
-      { yPercent: 220, duration: 1.6, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.3 }
-    );
-  }
-
-  // ── Custom cursor + 3D tilt (hover-capable devices only) ──
-  let dot: HTMLDivElement | null = null;
-  let ring: HTMLDivElement | null = null;
-  let onMouseMove: ((e: MouseEvent) => void) | null = null;
-  let onMouseLeave: (() => void) | null = null;
+  // ── Mouse-driven liquid disturbance + parallax + magnetic CTAs ──
+  let dotEl: HTMLDivElement | null = null;
+  let ringEl: HTMLDivElement | null = null;
 
   if (supportsHover) {
-    dot  = Object.assign(document.createElement('div'), { className: 'cursor' });
-    ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-    heroEl.classList.add('cursor-active'); // hide system cursor only now that custom exists
+    dotEl  = Object.assign(document.createElement('div'), { className: 'cursor-dot' });
+    ringEl = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
+    document.body.appendChild(dotEl);
+    document.body.appendChild(ringEl);
+    heroEl.classList.add('cursor-active');
 
-    const dotX  = gsap.quickTo(dot,  'x', { duration: 0.08 });
-    const dotY  = gsap.quickTo(dot,  'y', { duration: 0.08 });
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' });
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
+    const dotX = gsap.quickTo(dotEl, 'x', { duration: 0.05 });
+    const dotY = gsap.quickTo(dotEl, 'y', { duration: 0.05 });
+    const ringX = gsap.quickTo(ringEl, 'x', { duration: 0.4, ease: 'power3.out' });
+    const ringY = gsap.quickTo(ringEl, 'y', { duration: 0.4, ease: 'power3.out' });
 
-    const rotXTo = gsap.quickTo(cardStage, 'rotateX', { duration: 0.65, ease: 'power3.out' });
-    const rotYTo = gsap.quickTo(cardStage, 'rotateY', { duration: 0.65, ease: 'power3.out' });
+    let lastX = 0, lastY = 0, lastT = performance.now();
 
-    onMouseMove = (e: MouseEvent) => {
-      dotX(e.clientX); dotY(e.clientY);
-      ringX(e.clientX); ringY(e.clientY);
-      rotXTo(gsap.utils.mapRange(0, window.innerHeight, 8, -8)(e.clientY));
-      rotYTo(gsap.utils.mapRange(0, window.innerWidth, -12, 12)(e.clientX));
+    const onMouseMove = (e: MouseEvent) => {
+      const x = e.clientX, y = e.clientY;
+      dotX(x); dotY(y); ringX(x); ringY(y);
+
+      const now = performance.now();
+      const dt = Math.max(now - lastT, 1);
+      const vx = (x - lastX) / dt;
+      const vy = (y - lastY) / dt;
+      const energy = Math.min(Math.hypot(vx, vy) * 0.06, 1);
+      lastX = x; lastY = y; lastT = now;
+
+      if (liquid && liquidCanvas) {
+        const rect = liquidCanvas.getBoundingClientRect();
+        liquid.setMouse(x - rect.left, y - rect.top, energy);
+      }
     };
-    onMouseLeave = () => { rotXTo(0); rotYTo(0); };
+
+    const onMouseLeave = () => {
+      if (ringEl) ringEl.classList.remove('is-hover');
+    };
 
     heroEl.addEventListener('mousemove', onMouseMove);
     heroEl.addEventListener('mouseleave', onMouseLeave);
+    cleanups.push(() => {
+      heroEl.removeEventListener('mousemove', onMouseMove);
+      heroEl.removeEventListener('mouseleave', onMouseLeave);
+    });
+
+    // Magnetic hover on CTAs (nav + scroll)
+    const magnets = heroEl.querySelectorAll<HTMLElement>('[data-magnetic]');
+    magnets.forEach((m) => {
+      const mx = gsap.quickTo(m, 'x', { duration: 0.45, ease: 'power3.out' });
+      const my = gsap.quickTo(m, 'y', { duration: 0.45, ease: 'power3.out' });
+      const onEnter = () => ringEl?.classList.add('is-hover');
+      const onMove = (e: MouseEvent) => {
+        const r = m.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const strength = 0.32;
+        mx((e.clientX - cx) * strength);
+        my((e.clientY - cy) * strength);
+      };
+      const onLeave = () => { mx(0); my(0); ringEl?.classList.remove('is-hover'); };
+      m.addEventListener('mouseenter', onEnter);
+      m.addEventListener('mousemove', onMove);
+      m.addEventListener('mouseleave', onLeave);
+      cleanups.push(() => {
+        m.removeEventListener('mouseenter', onEnter);
+        m.removeEventListener('mousemove', onMove);
+        m.removeEventListener('mouseleave', onLeave);
+      });
+    });
+
+    cleanups.push(() => { dotEl?.remove(); ringEl?.remove(); heroEl.classList.remove('cursor-active'); });
   }
 
-  // Cleanup
+  // ── ACT 3: SCROLL DISSOLVE ──
+  const stObj = { d: 0 };
+  const st = ScrollTrigger.create({
+    trigger: heroEl,
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.6,
+    onUpdate: (self) => {
+      const p = self.progress;
+      stObj.d = p;
+      if (liquid) liquid.setDissolve(p);
+    },
+  });
+  cleanups.push(() => st.kill());
+
+  // Parallax tagline + marquee — slower fade across full hero
+  const scrollFade = gsap.timeline({
+    scrollTrigger: {
+      trigger: heroEl,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 0.6,
+    },
+  });
+  if (tagLineA && tagLineB) {
+    scrollFade.to([tagLineA, tagLineB], { y: -60, opacity: 0, ease: 'none' }, 0);
+  }
+  if (subTagline) scrollFade.to(subTagline, { y: -40, opacity: 0, ease: 'none' }, 0);
+  cleanups.push(() => scrollFade.scrollTrigger?.kill());
+
+  // UI corners + marquee fade fast — gone by mid-scroll
+  const fastFadeTargets: HTMLElement[] = [...uiEls];
+  if (marquee) fastFadeTargets.push(marquee);
+  if (fastFadeTargets.length) {
+    const uiFade = gsap.to(fastFadeTargets, {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroEl,
+        start: 'top top',
+        end: '45% top',
+        scrub: 0.4,
+      },
+    });
+    cleanups.push(() => uiFade.scrollTrigger?.kill());
+  }
+
+  // Aurora bleed-out: fade in last third of scroll so it doesn't ghost into next section
+  const auroraEl = heroEl.querySelector<HTMLElement>('.hero-aurora');
+  const grainEl  = heroEl.querySelector<HTMLElement>('.hero-grain');
+  const atmoTargets: HTMLElement[] = [];
+  if (auroraEl) atmoTargets.push(auroraEl);
+  if (grainEl)  atmoTargets.push(grainEl);
+  if (atmoTargets.length) {
+    const atmoFade = gsap.to(atmoTargets, {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroEl,
+        start: '55% top',
+        end: 'bottom top',
+        scrub: 0.4,
+      },
+    });
+    cleanups.push(() => atmoFade.scrollTrigger?.kill());
+  }
+
+  // ── Cleanup ──
   document.addEventListener('astro:before-swap', () => {
-    window.removeEventListener('resize', onResize);
-    if (dot) dot.remove();
-    if (ring) ring.remove();
-    if (onMouseMove) heroEl.removeEventListener('mousemove', onMouseMove);
-    if (onMouseLeave) heroEl.removeEventListener('mouseleave', onMouseLeave);
-    floatTween?.kill();
-    thumbTween?.kill();
-    gsap.killTweensOf([heroCard, cardStage, heroName, heroTag]);
+    cleanups.forEach((c) => c());
   }, { once: true });
 }
 
 document.addEventListener('astro:page-load', initHero);
-initHero();
+if (document.readyState !== 'loading') initHero();
 </script>

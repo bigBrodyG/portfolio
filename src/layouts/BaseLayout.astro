@@ -64,6 +64,9 @@ const {
         });
 
         gsap.ticker.lagSmoothing(0);
+
+        // Expose for intro gating (Hero stops/starts smooth scroll during reveal)
+        (window as any).__lenis = lenis;
       }
 
       // Init on first load
