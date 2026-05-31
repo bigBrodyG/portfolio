@@ -1,0 +1,546 @@
+---
+// HeroSection.astro
+---
+
+<section id="hero" aria-label="Intro">
+
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- Subordinate photo card (supporting accent, off-center) -->
+  <div class="hero-card-stage" id="heroCardStage" aria-hidden="true">
+    <div class="hero-card" id="heroCard">
+      <span class="hero-card-status"><span class="hero-card-dot"></span>Available</span>
+      <span class="hero-card-meta">For select work<br />— 2026</span>
+      <span class="hero-card-index">01 / 04</span>
+    </div>
+  </div>
+
+  <!-- Dominant anchor: name + tagline -->
+  <div class="hero-headline">
+    <h1 class="hero-name" id="heroName">GIORDI</h1>
+    <p class="hero-tagline" id="heroTagline">
+      Designing &amp; building digital experiences with precision and craft.
+    </p>
+  </div>
+
+  <!-- UI overlay -->
+  <div class="hero-ui">
+
+    <div class="ui-monogram" id="uiMonogram"><span>G.</span></div>
+
+    <nav class="ui-nav" id="uiNav" aria-label="Main navigation">
+      <button class="ui-nav-toggle" aria-expanded="false" aria-label="Open menu">
+        MENU <span class="ui-nav-dot" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <div class="ui-bottom-left" id="uiBottomLeft">
+      <span class="ui-smiley" aria-hidden="true">☺</span>
+      <span class="ui-copy">©2026</span>
+    </div>
+
+    <a class="ui-scroll" id="uiScroll" href="#about" aria-label="Scroll to content">
+      <span class="ui-scroll-label">SCROLL</span>
+      <span class="ui-scroll-track" aria-hidden="true">
+        <span class="ui-scroll-thumb"></span>
+      </span>
+    </a>
+
+    <div class="ui-role" id="uiRole">
+      <span>DEVELOPER &amp; DESIGNER</span>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+/* ─── Hero ─── */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+#hero.cursor-active { cursor: none; }
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: 0;
+}
+
+/* ─── Dominant headline (name + tagline) ─── */
+.hero-headline {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.hero-name {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.hero-tagline {
+  max-width: 34ch;
+  margin-top: clamp(16px, 2.2vh, 28px);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.82);
+  text-wrap: balance;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ─── Subordinate card (perspective container for 3D tilt) ─── */
+.hero-card-stage {
+  position: absolute;
+  z-index: 15; /* subordinate accent, lower-right — sits below name baseline */
+  top: 70%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+}
+
+.hero-card {
+  width: clamp(150px, 14vw, 200px);
+  aspect-ratio: 4 / 5;
+  background: var(--color-bg-warm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(0.85rem, 1vw, 1.1rem);
+  rotate: 4deg;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.hero-card-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 rgba(223, 106, 88, 0.5);
+  animation: heroCardPulse 2.4s ease-out infinite;
+}
+
+@keyframes heroCardPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(223, 106, 88, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(223, 106, 88, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(223, 106, 88, 0); }
+}
+
+.hero-card-meta {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  margin-top: auto;
+}
+
+.hero-card-index {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.3);
+  align-self: flex-end;
+}
+
+/* ─── UI overlay ─── */
+.hero-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hero-ui > * {
+  position: absolute;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+:where(.ui-nav-toggle, .ui-scroll):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Top-left monogram */
+.ui-monogram {
+  top: clamp(20px, 3vw, 36px);
+  left: clamp(20px, 3vw, 36px);
+}
+
+.ui-monogram span {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+/* Top-right nav */
+.ui-nav {
+  top: clamp(20px, 3vw, 36px);
+  right: clamp(20px, 3vw, 36px);
+}
+
+.ui-nav-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.ui-nav-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  flex-shrink: 0;
+  transition: background-color 0.3s var(--ease-out-expo),
+              transform 0.3s var(--ease-out-expo);
+}
+
+.ui-nav-toggle:hover .ui-nav-dot,
+.ui-nav-toggle:focus-visible .ui-nav-dot {
+  background: var(--color-accent);
+  transform: scale(1.15);
+}
+
+/* Bottom-left: smiley + copyright */
+.ui-bottom-left {
+  bottom: clamp(20px, 3vw, 36px);
+  left: clamp(20px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ui-smiley {
+  font-size: 1rem;
+  color: var(--color-ink);
+  line-height: 1;
+  display: inline-block;
+}
+
+.ui-copy {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Bottom-center: scroll indicator */
+.ui-scroll {
+  bottom: clamp(20px, 3vw, 36px);
+  left: 50%;
+  /* xPercent: -50 set via GSAP set() before reveal */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.ui-scroll-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.ui-scroll-track {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.ui-scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: var(--color-accent);
+}
+
+.ui-scroll:hover .ui-scroll-label,
+.ui-scroll:focus-visible .ui-scroll-label {
+  color: var(--color-ink);
+}
+
+/* Bottom-right: role */
+.ui-role {
+  bottom: clamp(20px, 3vw, 36px);
+  right: clamp(20px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+}
+
+.ui-role span {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Custom cursor ─── */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+/* ─── Responsive ─── */
+/* Wide desktop: card sits further out, larger */
+@media (min-width: 1440px) {
+  .hero-card-stage { left: 76%; }
+  .hero-card { width: clamp(200px, 13vw, 240px); }
+}
+
+/* Tablet: pull card inward, slightly smaller */
+@media (max-width: 1024px) {
+  .hero-card-stage { left: 82%; }
+}
+
+/* Small tablet / large phone: card moves to empty zone above the name, centered */
+@media (max-width: 768px) {
+  .hero-card-stage {
+    top: 20%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-card {
+    width: clamp(130px, 30vw, 170px);
+    rotate: 3deg;
+  }
+  .hero-tagline { max-width: 28ch; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .hero-card-stage { top: 18%; }
+  .hero-card { width: 130px; }
+  .ui-role { display: none; }
+  .hero-tagline {
+    font-size: 0.95rem;
+    max-width: 26ch;
+  }
+}
+</style>
+
+<script>
+import gsap from 'gsap';
+
+function initHero() {
+  const heroName  = document.getElementById('heroName') as HTMLElement | null;
+  const heroTag   = document.getElementById('heroTagline') as HTMLElement | null;
+  const heroCard  = document.getElementById('heroCard') as HTMLElement | null;
+  const cardStage = document.getElementById('heroCardStage') as HTMLElement | null;
+  const heroEl    = document.getElementById('hero') as HTMLElement | null;
+
+  if (!heroEl || !heroCard || !cardStage) return;
+
+  const uiGroup = ['#uiMonogram', '#uiNav', '#uiBottomLeft', '#uiRole'];
+  const scroll  = '#uiScroll';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsHover  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Fit name to a fraction of viewport width (rAF to batch the reflow read)
+  function fitName() {
+    if (!heroName) return;
+    const TARGET = 0.9; // dominant but leaves edge margin
+    heroName.style.fontSize = '10px';
+    const vw = document.documentElement.clientWidth;
+    const ratio = vw / heroName.scrollWidth;
+    heroName.style.fontSize = `${10 * ratio * TARGET}px`;
+  }
+  requestAnimationFrame(fitName);
+
+  let resizeRAF = 0;
+  function onResize() {
+    cancelAnimationFrame(resizeRAF);
+    resizeRAF = requestAnimationFrame(fitName);
+  }
+  window.addEventListener('resize', onResize);
+
+  // ── Reduced motion: render final state, skip all animation ──
+  if (prefersReduced) {
+    gsap.set([heroName, heroTag, heroCard, ...uiGroup], { opacity: 1, clearProps: 'transform' });
+    gsap.set(scroll, { opacity: 1, xPercent: -50 });
+    window.addEventListener('beforeunload', () => window.removeEventListener('resize', onResize));
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('resize', onResize);
+    }, { once: true });
+    return;
+  }
+
+  // Initial states
+  if (heroName) gsap.set(heroName, { opacity: 0, y: '0.05em' });
+  if (heroTag)  gsap.set(heroTag,  { opacity: 0, y: 14 });
+  gsap.set(heroCard, { opacity: 0, y: -24 });
+  gsap.set(uiGroup, { opacity: 0, y: 8 });
+  gsap.set(scroll,  { opacity: 0, y: 8, xPercent: -50 });
+
+  // Entrance timeline
+  const tl = gsap.timeline({ delay: 0.15 });
+
+  if (heroName) tl.to(heroName, { opacity: 1, y: 0, duration: 1.0, ease: 'expo.out' });
+  tl.to(heroCard, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=0.7');
+  if (heroTag) tl.to(heroTag, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.6');
+  tl.to([...uiGroup, scroll], {
+    opacity: 1, y: 0,
+    duration: 0.5,
+    stagger: 0.06,
+    ease: 'power2.out',
+  }, '-=0.4');
+
+  // Idle float (absolute value, robust under yoyo)
+  let floatTween: gsap.core.Tween | null = null;
+  tl.add(() => {
+    floatTween = gsap.to(cardStage, {
+      y: -8,
+      duration: 3.0,
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+  }, '+=0.2');
+
+  // Scroll indicator: thumb travels down the track on loop
+  const scrollThumb = heroEl.querySelector('.ui-scroll-thumb') as HTMLElement | null;
+  let thumbTween: gsap.core.Tween | null = null;
+  if (scrollThumb) {
+    thumbTween = gsap.fromTo(scrollThumb,
+      { yPercent: -120 },
+      { yPercent: 220, duration: 1.6, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.3 }
+    );
+  }
+
+  // ── Custom cursor + 3D tilt (hover-capable devices only) ──
+  let dot: HTMLDivElement | null = null;
+  let ring: HTMLDivElement | null = null;
+  let onMouseMove: ((e: MouseEvent) => void) | null = null;
+  let onMouseLeave: (() => void) | null = null;
+
+  if (supportsHover) {
+    dot  = Object.assign(document.createElement('div'), { className: 'cursor' });
+    ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    heroEl.classList.add('cursor-active'); // hide system cursor only now that custom exists
+
+    const dotX  = gsap.quickTo(dot,  'x', { duration: 0.08 });
+    const dotY  = gsap.quickTo(dot,  'y', { duration: 0.08 });
+    const ringX = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3.out' });
+    const ringY = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3.out' });
+
+    const rotXTo = gsap.quickTo(cardStage, 'rotateX', { duration: 0.65, ease: 'power3.out' });
+    const rotYTo = gsap.quickTo(cardStage, 'rotateY', { duration: 0.65, ease: 'power3.out' });
+
+    onMouseMove = (e: MouseEvent) => {
+      dotX(e.clientX); dotY(e.clientY);
+      ringX(e.clientX); ringY(e.clientY);
+      rotXTo(gsap.utils.mapRange(0, window.innerHeight, 8, -8)(e.clientY));
+      rotYTo(gsap.utils.mapRange(0, window.innerWidth, -12, 12)(e.clientX));
+    };
+    onMouseLeave = () => { rotXTo(0); rotYTo(0); };
+
+    heroEl.addEventListener('mousemove', onMouseMove);
+    heroEl.addEventListener('mouseleave', onMouseLeave);
+  }
+
+  // Cleanup
+  document.addEventListener('astro:before-swap', () => {
+    window.removeEventListener('resize', onResize);
+    if (dot) dot.remove();
+    if (ring) ring.remove();
+    if (onMouseMove) heroEl.removeEventListener('mousemove', onMouseMove);
+    if (onMouseLeave) heroEl.removeEventListener('mouseleave', onMouseLeave);
+    floatTween?.kill();
+    thumbTween?.kill();
+    gsap.killTweensOf([heroCard, cardStage, heroName, heroTag]);
+  }, { once: true });
+}
+
+document.addEventListener('astro:page-load', initHero);
+initHero();
+</script>

@@ -1,9 +1,0 @@
-{
-  "name": "nextn",
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/next"
-    }
-  ]
-}

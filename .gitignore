@@ -1,45 +1,44 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+node_modules/
 
-# testing
-/coverage
+# build
+dist/
+.output/
+.vercel/
+.netlify/
 
-# next.js
-/.next/
-/out/
+# Astro
+.astro/
 
-# production
-/build
+# env
+.env
+.env.*
+!.env.example
 
-# misc
+# OS
 .DS_Store
-*.pem
+Thumbs.db
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# IDE
+.vscode/settings.json
+.idea/
 
-# vercel
-.vercel
+# logs
+*.log
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Cloudflare / wrangler
+.wrangler/
 
-.genkit/*
-.env*
+# tooling caches / artifacts
+.next/
+.codegraph/
+.cursor/
+.playwright-mcp/
+.claude/
 
-# firebase
-firebase-debug.log
-firestore-debug.log
+# local screenshots
+hero-*.png
+
+# large local doc packs
+astro6-context.txt
+gsap-source.txt
