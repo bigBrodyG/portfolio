@@ -1,13 +1,10 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
-const isDev = process.env.NODE_ENV !== 'production';
-
+// Static output for Cloudflare Pages — no SSR adapter needed; deploy ./dist directly.
 export default defineConfig({
   output: 'static',
-  adapter: isDev ? undefined : cloudflare(),
   integrations: [
     react(),
   ],

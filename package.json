@@ -9,7 +9,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.0.0",
     "@astrojs/react": "^4.2.0",
     "astro": "^6.3.0",
     "gsap": "^3.13.0",
@@ -25,6 +24,6 @@
     "typescript": "^5.7.0"
   },
   "overrides": {
-    "miniflare": "4.20260504.0"
+    "vite": "7.3.3"
   }
 }
