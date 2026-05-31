@@ -1,17 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSection from '../components/sections/HeroSection.astro';
-import AboutSection from '../components/sections/AboutSection.astro';
-import WorkSection from '../components/sections/WorkSection.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
+import HeroBanner from '../components/home/HeroBanner.astro';
+import HomeIntro from '../components/home/HomeIntro.astro';
+import FeaturedWorks from '../components/home/FeaturedWorks.astro';
+import SectionBreakPreview from '../components/home/SectionBreakPreview.astro';
 ---
 
-<BaseLayout
-  title="Giordi Fornari — Developer & Designer"
-  description="Portfolio of Giordi Fornari — building digital experiences with precision and craft."
->
-  <HeroSection />
-  <AboutSection />
-  <!-- <WorkSection /> -->
-  <!-- <ContactSection /> -->
+<BaseLayout title="Giordi Fornari — Creative Developer">
+  <HeroBanner />
+  <HomeIntro />
+  <FeaturedWorks />
+  <SectionBreakPreview />
 </BaseLayout>

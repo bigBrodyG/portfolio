@@ -1,0 +1,464 @@
+---
+---
+
+<section class="section-hero-banner">
+  <div class="t-cr-wrapper">
+    <div class="t-cr">
+
+      <!-- Spacer box -->
+      <div class="t-box spacer"></div>
+
+      <!-- H1: name with char-split hover effect -->
+      <div class="t-box title-intro">
+        <div class="hg-1-wrapper">
+          <h1 class="hg-1" aria-label="Giordi Fornari">
+            <!-- Chars split by JS -->
+          </h1>
+        </div>
+      </div>
+
+      <!-- Caption boxes: left + right -->
+      <div class="t-box caption-container">
+        <div class="t-caption t-caption-1">
+          <div><div>MOTION DESIGN</div></div>
+          <div><div>DEVELOPER</div></div>
+        </div>
+        <div class="t-caption t-caption-2">
+          <div><div>SINCE</div></div>
+          <div><div>2024</div></div>
+        </div>
+      </div>
+
+      <!-- Title row: "A CREATIVE" [card] "DESIGNER" -->
+      <div class="t-title-container">
+        <div class="t-box t-title t-title-1">
+          <div class="t-line">
+            <span>A</span><span>C</span><span>R</span><span>E</span><span>A</span><span>T</span><span>I</span><span>V</span><span>E</span>
+          </div>
+        </div>
+
+        <!-- Media card: pinned content -->
+        <div class="media-outer">
+          <div class="media-caption--left"><div>INTERACTION DESIGN</div></div>
+          <div class="t-media-wrapper">
+            <div class="t-media">
+              <div class="t-media-inner">
+                <img src="/placeholder-hero.jpg" alt="Featured work placeholder" />
+              </div>
+            </div>
+          </div>
+          <div class="media-caption--right"><div>2025</div></div>
+        </div>
+
+        <div class="t-box t-title t-title-2">
+          <div class="t-line">
+            <span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span><span>E</span><span>R</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator-wrapper">
+        <div class="scroll-indicator">
+          <span>SCROLL DOWN</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* ── Section ────────────────────────────────── */
+.section-hero-banner {
+  position: relative;
+  background: rgba(var(--cl-primary-white), 1);
+  color: rgba(var(--cl-background-dark), 1);
+  overflow: hidden;
+}
+
+/* ── Pinned wrapper ─────────────────────────── */
+.t-cr-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.t-cr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  padding: calc(20 / 1512 * 100vw) 0 calc(60 / 1512 * 100vw);
+  overflow: hidden;
+}
+
+/* ── Name H1 ────────────────────────────────── */
+.title-intro {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(10 / 1512 * 100vw);
+  margin-top: calc(30 / 1512 * 100vw);
+}
+
+.hg-1-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hg-1 {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(228 / 1512 * 100vw);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: rgba(var(--cl-background-dark), 1);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  white-space: nowrap;
+  width: 100%;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Each char wrapper (created by JS) */
+.hg-1 .char-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+}
+
+.hg-1 .char-wrap > div {
+  display: inline-block;
+}
+
+.hg-1 .char-wrap > div:nth-child(2) {
+  position: absolute;
+  right: -100%;
+  top: 0%;
+}
+
+/* ── Captions ───────────────────────────────── */
+.caption-container {
+  position: absolute;
+  bottom: calc(120 / 1512 * 100vw);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(30 / 1512 * 100vw);
+  pointer-events: none;
+}
+
+.t-caption {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(14 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 / 1512 * 100vw);
+}
+
+.t-caption > div {
+  overflow: hidden;
+}
+
+.t-caption-2 {
+  text-align: right;
+}
+
+/* ── Title row ("A CREATIVE" [card] "DESIGNER") ─ */
+.t-title-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 calc(30 / 1512 * 100vw);
+  flex: 1;
+  gap: calc(20 / 1512 * 100vw);
+}
+
+.t-title {
+  overflow: hidden;
+}
+
+.t-line {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(120 / 1512 * 100vw);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: rgba(var(--cl-background-dark), 1);
+  display: flex;
+  gap: 0;
+}
+
+.t-title-1 .t-line { text-align: left; }
+.t-title-2 .t-line { text-align: right; }
+
+/* ── Media Card ─────────────────────────────── */
+.media-outer {
+  display: flex;
+  align-items: center;
+  gap: calc(16 / 1512 * 100vw);
+  flex-shrink: 0;
+}
+
+.media-caption--left,
+.media-caption--right {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(11 / 1512 * 100vw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.media-caption--left > div,
+.media-caption--right > div {
+  transform: translateY(-100%);
+}
+
+.t-media-wrapper {
+  position: relative;
+  overflow: hidden;
+  width: calc(390 / 1512 * 100vw);
+  aspect-ratio: 390 / 506;
+}
+
+.t-media {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.t-media-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.t-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Scroll Indicator ───────────────────────── */
+.scroll-indicator-wrapper {
+  position: absolute;
+  bottom: calc(30 / 1512 * 100vw);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-indicator {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(11 / 1512 * 100vw);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+/* ── Spacer ─────────────────────────────────── */
+.spacer {
+  height: calc(20 / 1512 * 100vw);
+}
+
+/* ── Mobile ─────────────────────────────────── */
+@media (max-width: 601px) {
+  .hg-1 {
+    font-size: clamp(36px, 13.5vw, 120px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .t-title-container { flex-direction: column; padding: 0 20px; }
+  .t-line { font-size: clamp(28px, 9vw, 80px); }
+  .t-media-wrapper { width: 70vw; aspect-ratio: 3/4; }
+  .t-caption { font-size: 10px; }
+  .scroll-indicator { font-size: 10px; }
+  .media-caption--left, .media-caption--right { display: none; }
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const NAME = 'GIORDI FORNARI';
+
+  function initHero() {
+    const section = document.querySelector<HTMLElement>('.section-hero-banner');
+    if (!section) return;
+
+    const h1 = section.querySelector<HTMLElement>('.hg-1')!;
+    const titleIntro = section.querySelector<HTMLElement>('.title-intro')!;
+    const hg1Wrapper = section.querySelector<HTMLElement>('.hg-1-wrapper')!;
+    const scrollIndicator = section.querySelector<HTMLElement>('.scroll-indicator')!;
+    const mediaWrapper = section.querySelector<HTMLElement>('.t-media-wrapper')!;
+    const mediaInner = section.querySelector<HTMLElement>('.t-media-inner')!;
+    const captionLeft = section.querySelector<HTMLElement>('.media-caption--left')!;
+    const captionRight = section.querySelector<HTMLElement>('.media-caption--right')!;
+    const titleLeft = section.querySelector<HTMLElement>('.t-title-1 .t-line')!;
+    const titleRight = section.querySelector<HTMLElement>('.t-title-2 .t-line')!;
+    const captions = section.querySelectorAll<HTMLElement>('.t-caption');
+
+    // ── Build char-split H1 ──
+    h1.innerHTML = '';
+    [...NAME].forEach(char => {
+      const wrap = document.createElement('div');
+      wrap.className = 'char-wrap';
+      const inner1 = document.createElement('div');
+      inner1.textContent = char === ' ' ? ' ' : char;
+      const inner2 = document.createElement('div');
+      inner2.textContent = char === ' ' ? ' ' : char;
+      wrap.appendChild(inner1);
+      wrap.appendChild(inner2);
+      h1.appendChild(wrap);
+    });
+
+    const charWraps = [...h1.querySelectorAll<HTMLElement>('.char-wrap')];
+    const chars1 = charWraps.map(w => w.children[0] as HTMLElement);
+    const chars2 = charWraps.map(w => w.children[1] as HTMLElement);
+
+    // Initial states
+    gsap.set(chars1, { xPercent: 0 });
+    gsap.set(chars2, { xPercent: 0 });
+    gsap.set(hg1Wrapper, { overflow: 'hidden' });
+    gsap.set([captionLeft.children[0], captionRight.children[0]], { yPercent: -100 });
+    gsap.set(scrollIndicator, { opacity: 0.2, yPercent: 100 });
+
+    // ── Char hover effect ──
+    charWraps.forEach(wrap => {
+      gsap.set(wrap, { overflow: 'clip' });
+      gsap.set(wrap.children[1], { position: 'absolute', right: '-100%', top: '0%' });
+
+      wrap.addEventListener('mouseenter', () => {
+        gsap.timeline()
+          .fromTo(wrap.children[0], { xPercent: 0 }, {
+            xPercent: -100, duration: 0.8, ease: 'expo.out', overwrite: true,
+          })
+          .fromTo(wrap.children[1], { xPercent: 0 }, {
+            xPercent: -100, duration: 0.8, ease: 'expo.out', overwrite: true,
+          }, '<+=0.18');
+      });
+    });
+
+    // ── Enter animation (after preloader) ──
+    const enterTL = gsap.timeline({ paused: true });
+
+    // H1 chars slide in
+    enterTL.fromTo(chars1, { xPercent: 0 }, {
+      xPercent: -100,
+      duration: 1.2,
+      ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+      stagger: { each: 0.05 },
+    });
+    enterTL.fromTo(chars2, { xPercent: 0 }, {
+      xPercent: -100,
+      duration: 0.9,
+      ease: 'expo.out',
+      stagger: { each: 0.04 },
+    }, '<+=1');
+
+    // Media card reveal
+    gsap.set(mediaWrapper, { clipPath: 'inset(0 0 100% 0)', scale: 1.6, yPercent: -100 });
+    enterTL.to(mediaWrapper, {
+      clipPath: 'inset(0 0 0% 0)',
+      scale: 1,
+      yPercent: 0,
+      duration: 1.8,
+      ease: 'expo.out',
+    }, '-=1.04');
+
+    // Captions slide up
+    enterTL.fromTo(
+      [captionLeft.children[0], captionRight.children[0], titleLeft, titleRight],
+      { yPercent: -100 },
+      { yPercent: 0, duration: 1.8, ease: 'expo.out' },
+      '<+=0.1'
+    );
+
+    // Scroll indicator
+    enterTL.to(scrollIndicator, {
+      yPercent: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: 'expo.out',
+    }, '-=0.7');
+
+    // Play after preloader finishes (preloader is ~3s)
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      const observer = new MutationObserver(() => {
+        if ((preloader as HTMLElement).style.pointerEvents === 'none') {
+          observer.disconnect();
+          enterTL.play();
+        }
+      });
+      observer.observe(preloader, { attributes: true, attributeFilter: ['style'] });
+
+      // Fallback
+      setTimeout(() => enterTL.play(), 3200);
+    } else {
+      enterTL.play();
+    }
+
+    // ── Scroll animation: expand card, fly text apart ──
+    const isDesktop = window.matchMedia('(min-width: 602px)').matches;
+    if (!isDesktop) return;
+
+    const wrapper = section.querySelector<HTMLElement>('.t-cr-wrapper')!;
+
+    const scrollTL = gsap.timeline({
+      scrollTrigger: {
+        trigger: wrapper,
+        pin: true,
+        start: 'top top',
+        end: 'bottom+=150% top',
+        scrub: true,
+        pinSpacing: true,
+      }
+    });
+
+    // "A CREATIVE" flies left, "DESIGNER" flies right
+    scrollTL
+      .fromTo(titleLeft, { x: 0 }, {
+        x: () => -(titleLeft.getBoundingClientRect().right + 40),
+        duration: 1.8,
+      })
+      .fromTo(titleRight, { x: 0 }, {
+        x: () => (window.innerWidth - titleRight.getBoundingClientRect().left + 40),
+        duration: 1.8,
+      }, '<');
+
+    // Media expands to fullscreen
+    scrollTL.fromTo(mediaWrapper, {
+      width: () => mediaWrapper.getBoundingClientRect().width,
+      height: () => mediaWrapper.getBoundingClientRect().height,
+    }, {
+      width: '100vw',
+      height: '100vh',
+      duration: 2,
+    }, '<+=0.2');
+
+    scrollTL.fromTo(mediaInner.querySelector('img')!, { scale: 1 }, {
+      scale: 1.2,
+      duration: 1,
+    }, '<');
+  }
+
+  initHero();
+</script>

@@ -1,0 +1,155 @@
+---
+const navLinks = [
+  { label: 'Home',  href: '/',       type: 'home' },
+  { label: 'Works', href: '/works/', type: 'project' },
+  { label: 'Break', href: '/break/', type: 'break' },
+  { label: 'About', href: '/about/', type: 'about' },
+];
+---
+
+<header class="main-header" style="opacity:0">
+  <div class="main-header-inner">
+    <div class="location">
+      <span class="location-dot"></span>
+      PARMA, IT
+    </div>
+    <div class="time">
+      <div class="clock" id="nav-clock">— CET</div>
+    </div>
+    <div class="coords">44.8015° N, 10.3279°</div>
+    <nav>
+      {navLinks.map(link => (
+        <a class="nav-item__outer" href={link.href} data-transition-type={link.type}>
+          <div class="nav-item">
+            <div>{link.label}</div>
+            <div>{link.label}</div>
+          </div>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: calc(20 / 1512 * 100vw) calc(30 / 1512 * 100vw);
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+.main-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: all;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: calc(6 / 1512 * 100vw);
+  color: rgba(var(--cl-background-dark), 1);
+}
+
+.location-dot {
+  width: calc(6 / 1512 * 100vw);
+  height: calc(6 / 1512 * 100vw);
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+.time, .coords {
+  color: rgba(var(--cl-background-dark), 1);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: calc(32 / 1512 * 100vw);
+}
+
+.nav-item__outer {
+  display: block;
+  overflow: hidden;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  height: 1.2em;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  color: rgba(var(--cl-background-dark), 1);
+}
+
+.nav-item:hover {
+  transform: translateY(-50%);
+}
+
+.nav-item > div {
+  flex: 0 0 100%;
+  line-height: 1.2;
+}
+
+/* Dark page variant (works/break) */
+:global(.dark-page) .location,
+:global(.dark-page) .time,
+:global(.dark-page) .coords,
+:global(.dark-page) .nav-item {
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+:global(.dark-page) .location-dot {
+  background: rgba(var(--cl-primary-white), 1);
+}
+
+/* About page variant */
+:global(.about-page) .location,
+:global(.about-page) .time,
+:global(.about-page) .coords,
+:global(.about-page) .nav-item {
+  color: rgba(var(--cl-text-1), 1);
+}
+
+:global(.about-page) .location-dot {
+  background: rgba(var(--cl-text-1), 1);
+}
+
+@media (max-width: 601px) {
+  .main-header-inner {
+    font-size: 10px;
+    padding: 12px 20px;
+  }
+  .time, .coords { display: none; }
+  .location { gap: 5px; }
+  nav { gap: 16px; }
+}
+</style>
+
+<script>
+  function updateClock() {
+    const el = document.getElementById('nav-clock');
+    if (!el) return;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Europe/Rome',
+    });
+    el.textContent = `${timeStr}  CET+1`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>

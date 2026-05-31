@@ -1,0 +1,227 @@
+---
+const items = [
+  { num: '01', title: 'Experiment A', year: '2025' },
+  { num: '02', title: 'Experiment B' },
+  { num: '03', title: 'Experiment C', year: '2024' },
+  { num: '04', title: 'Experiment D' },
+  { num: '05', title: 'Experiment E', year: '2025' },
+];
+---
+
+<section class="section-break">
+  <div class="t-cr">
+
+    <div class="break-header">
+      <div class="break-label">
+        <div class="t-caption"><div>BREAK</div></div>
+        <div class="t-caption-sub"><div>SHORT, EXPERIMENTAL DESIGNS</div></div>
+      </div>
+      <div class="break-badge"><div>SMALL SCALE VISUAL</div></div>
+    </div>
+
+    <div class="break-list">
+      {items.map(item => (
+        <div class="break-item">
+          <a href="/break/" class="break-item-link">
+            <span class="break-item-num">{item.num}</span>
+            <div class="break-item-title">
+              <div>{item.title}</div>
+              <div>{item.title}</div>
+            </div>
+            {item.year && <span class="break-item-year">{item.year}</span>}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="break-footer">
+      <a href="/break/" class="see-all-link">
+        <span>See All Work</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.section-break {
+  background: rgba(var(--cl-background-dark), 1);
+  color: rgba(var(--cl-primary-white), 1);
+  padding: calc(80 / 1512 * 100vw) calc(30 / 1512 * 100vw);
+  min-height: 100dvh;
+}
+
+.break-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: calc(80 / 1512 * 100vw);
+}
+
+.t-caption {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(200 / 1512 * 100vw);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.t-caption > div { transform: translateY(100%); }
+
+.t-caption-sub {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-top: calc(12 / 1512 * 100vw);
+  overflow: hidden;
+}
+
+.t-caption-sub > div { transform: translateY(100%); }
+
+.break-badge {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(11 / 1512 * 100vw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  text-align: right;
+}
+
+/* List */
+.break-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.break-item {
+  border-top: 1px solid rgba(var(--cl-primary-white), 0.1);
+}
+
+.break-item-link {
+  display: flex;
+  align-items: center;
+  gap: calc(20 / 1512 * 100vw);
+  padding: calc(16 / 1512 * 100vw) 0;
+  position: relative;
+}
+
+.break-item-num {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  opacity: 0.35;
+  flex-shrink: 0;
+  width: calc(32 / 1512 * 100vw);
+}
+
+.break-item-title {
+  font-family: mg, sans-serif;
+  font-weight: 800;
+  font-size: calc(140 / 1512 * 100vw);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  flex: 1;
+  overflow: hidden;
+  display: grid;
+  height: 1em;
+  transition: height 0.01s;
+}
+
+.break-item-title > div {
+  grid-area: 1 / 1;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.break-item-title > div:nth-child(2) {
+  transform: translateY(100%);
+  color: rgba(var(--cl-primary-white), 0.45);
+}
+
+.break-item-link:hover .break-item-title > div:nth-child(1) {
+  transform: translateY(-100%);
+}
+
+.break-item-link:hover .break-item-title > div:nth-child(2) {
+  transform: translateY(0%);
+}
+
+.break-item-year {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.08em;
+  opacity: 0.3;
+  flex-shrink: 0;
+}
+
+/* Footer */
+.break-footer {
+  margin-top: calc(60 / 1512 * 100vw);
+  border-top: 1px solid rgba(var(--cl-primary-white), 0.1);
+  padding-top: calc(20 / 1512 * 100vw);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.see-all-link {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(13 / 1512 * 100vw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: calc(8 / 1512 * 100vw);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.see-all-link:hover { opacity: 1; }
+
+@media (max-width: 601px) {
+  .section-break { padding: 60px 20px; }
+  .t-caption { font-size: clamp(52px, 16vw, 140px); }
+  .break-item-title { font-size: clamp(28px, 8vw, 80px); }
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('.section-break');
+  if (section) {
+    const caption = section.querySelector<HTMLElement>('.t-caption > div');
+    const captionSub = section.querySelector<HTMLElement>('.t-caption-sub > div');
+    const items = section.querySelectorAll<HTMLElement>('.break-item');
+
+    if (caption) gsap.fromTo(caption, { yPercent: 100 }, {
+      yPercent: 0, duration: 1.2, ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+      scrollTrigger: { trigger: section, start: 'top 75%' },
+    });
+
+    if (captionSub) gsap.fromTo(captionSub, { yPercent: 100 }, {
+      yPercent: 0, duration: 1.0, ease: 'cubic-bezier(0.76, 0, 0.24, 1)', delay: 0.1,
+      scrollTrigger: { trigger: section, start: 'top 75%' },
+    });
+
+    gsap.fromTo(items, { opacity: 0, y: 20 }, {
+      opacity: 1, y: 0,
+      duration: 0.6,
+      ease: 'power2.out',
+      stagger: 0.08,
+      scrollTrigger: { trigger: section, start: 'top 60%' },
+    });
+  }
+</script>

@@ -1,0 +1,113 @@
+---
+const name = 'GIORDI FORNARI';
+const chars = name.split('');
+---
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    {chars.map((char, i) => (
+      <span class="preloader-char" style={`--i:${i}`}>
+        {char === ' ' ? ' ' : char}
+      </span>
+    ))}
+  </div>
+  <div class="preloader-counter">
+    <span id="preloader-num">0</span>
+  </div>
+</div>
+
+<style>
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--cl-page-preloader-bg);
+  color: var(--cl-page-preloader-tx);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preloader-inner {
+  display: flex;
+  align-items: center;
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(100 / 1512 * 100vw);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.preloader-char {
+  display: inline-block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+.preloader-counter {
+  position: absolute;
+  bottom: calc(30 / 1512 * 100vw);
+  right: calc(30 / 1512 * 100vw);
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}
+
+@media (max-width: 601px) {
+  .preloader-inner { font-size: clamp(28px, 9vw, 72px); }
+  .preloader-counter { font-size: 10px; bottom: 20px; right: 20px; }
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const preloader = document.getElementById('preloader')!;
+  const chars = preloader.querySelectorAll<HTMLElement>('.preloader-char');
+  const counter = document.getElementById('preloader-num')!;
+  const header = document.querySelector<HTMLElement>('.main-header')!;
+
+  const tl = gsap.timeline({
+    onComplete() {
+      preloader.style.pointerEvents = 'none';
+      // mark first load done
+      (window as any).__firstLoad = true;
+    }
+  });
+
+  // Count up 0 → 100
+  tl.to(counter, {
+    innerHTML: 100,
+    duration: 1.6,
+    ease: 'power2.inOut',
+    snap: { innerHTML: 1 },
+  });
+
+  // Chars slide in staggered
+  tl.to(chars, {
+    yPercent: 0,
+    duration: 1.2,
+    ease: 'expo.out',
+    stagger: { each: 0.04 },
+  }, '-=1.0');
+
+  // Hold briefly then collapse up
+  tl.to(preloader, {
+    yPercent: -100,
+    duration: 1.0,
+    ease: 'expo.inOut',
+    delay: 0.3,
+  });
+
+  // Nav fades in
+  tl.to(header, {
+    opacity: 1,
+    duration: 0.8,
+    ease: 'power2.out',
+  }, '-=0.4');
+</script>

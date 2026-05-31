@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  { num: '01', title: 'Project Alpha', tags: ['Concept', 'Design', 'Motion'], year: '2025' },
+  { num: '02', title: 'Project Beta', tags: ['Art Direction', 'Concept', 'Design'], year: '2025' },
+  { num: '03', title: 'Project Gamma', tags: ['Concept', 'Design', 'Motion'], year: '2024' },
+  { num: '04', title: 'Project Delta', tags: ['Concept', 'Design', 'Motion'], year: '2024' },
+  { num: '05', title: 'Project Epsilon', tags: ['Concept', 'Design'], year: '2024' },
+  { num: '06', title: 'Project Zeta', tags: ['Art Direction', 'Motion'], year: '2023' },
+];
+---
+
+<BaseLayout title="Works — Giordi Fornari" bodyClass="dark-page">
+  <div class="list-curated-work">
+
+    <!-- Giant title overlay -->
+    <div class="t-hg-wrapper">
+      <div class="t-hg">WORKS</div>
+    </div>
+
+    <!-- Slide number -->
+    <div class="slide-counter">
+      <span id="slide-current">01</span>
+      <span class="slide-sep">/</span>
+      <span class="slide-total">{String(projects.length).padStart(2, '0')}</span>
+    </div>
+
+    <!-- Nav prev/next -->
+    <div class="slide-nav">
+      <button class="slide-btn" id="slide-prev" aria-label="Previous">PREV</button>
+      <button class="slide-btn" id="slide-next" aria-label="Next">NEXT</button>
+    </div>
+
+    <!-- Cards slider -->
+    <div class="card-slider-wrapper" id="works-slider">
+      <div class="card-slider">
+        {projects.map((p, i) => (
+          <div class={`t-card ${i === 0 ? 'is--active' : ''}`} data-index={i}>
+            <div class="t-card-media">
+              <div class="t-card-hover-media">
+                <img src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt={p.title} />
+              </div>
+              <div class="t-card-featured-image-wrapper">
+                <img class="t-card-featured-image" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt="" />
+              </div>
+            </div>
+            <div class="t-card-info">
+              <span class="t-card-number">{p.num}</span>
+              <div class="t-card-title">{p.title}</div>
+              <div class="t-card-tags">
+                {p.tags.map(tag => <span class="t-tag">{tag}</span>)}
+              </div>
+              <span class="t-card-year">{p.year}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Dot navigation -->
+    <div class="slide-dots">
+      {projects.map((_, i) => (
+        <button class={`slide-dot ${i === 0 ? 'is-active' : ''}`} data-dot={i} aria-label={`Go to slide ${i + 1}`}>{i + 1}</button>
+      ))}
+    </div>
+
+    <!-- Timer indicator -->
+    <div class="play-state">
+      <div class="play-state-label">
+        <span class="play-state-label-dot"></span>
+        <span>00:00:00</span>
+      </div>
+      <span>PAUSED</span>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+.list-curated-work {
+  background: rgba(var(--cl-background-dark), 1);
+  color: rgba(var(--cl-primary-white), 1);
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Giant title bg */
+.t-hg-wrapper {
+  align-items: center;
+  display: flex;
+  height: 100dvh;
+  left: 0;
+  padding: 0 calc(30 / 1512 * 100vw);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+}
+
+.t-hg {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(298 / 1512 * 100vw);
+  line-height: 0.75;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  opacity: 0.04;
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+/* Counter */
+.slide-counter {
+  position: absolute;
+  bottom: calc(40 / 1512 * 100vw);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(14 / 1512 * 100vw);
+  letter-spacing: 0.1em;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  opacity: 0.6;
+}
+
+.slide-sep { opacity: 0.4; }
+
+/* Prev/Next nav */
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(30 / 1512 * 100vw);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.slide-btn {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: rgba(var(--cl-primary-white), 0.5);
+  cursor: pointer;
+  pointer-events: all;
+  transition: opacity 0.3s ease;
+}
+
+.slide-btn:hover { opacity: 1; color: rgba(var(--cl-primary-white), 1); }
+
+/* Cards */
+.card-slider-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.card-slider {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.t-card {
+  grid-area: 1 / 1;
+  background: rgba(var(--cl-background-dark), 1);
+  width: calc(527 / 1512 * 100vw);
+  height: calc(314 / 1512 * 100vw);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.t-card.is--active {
+  opacity: 1;
+}
+
+.t-card-media {
+  display: grid;
+  height: 100%;
+  width: 100%;
+}
+
+.t-card-hover-media,
+.t-card-featured-image-wrapper {
+  grid-area: 1 / 1;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.t-card-featured-image-wrapper {
+  transition: opacity 1.2s cubic-bezier(0.496, 0.004, 0, 1);
+}
+
+.t-card.is--active .t-card-featured-image-wrapper {
+  opacity: 0;
+}
+
+.t-card-hover-media img,
+.t-card-featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.t-card-info {
+  position: absolute;
+  bottom: calc(-60 / 1512 * 100vw);
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  gap: calc(16 / 1512 * 100vw);
+}
+
+.t-card-number {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  opacity: 0.4;
+}
+
+.t-card-title {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(32 / 1512 * 100vw);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.t-card-tags {
+  display: flex;
+  gap: calc(8 / 1512 * 100vw);
+}
+
+.t-tag {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(10 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.t-card-year {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(10 / 1512 * 100vw);
+  opacity: 0.3;
+  margin-left: auto;
+}
+
+/* Dots */
+.slide-dots {
+  position: absolute;
+  bottom: calc(30 / 1512 * 100vw);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(4 / 1512 * 100vw);
+  z-index: 10;
+  margin-bottom: calc(20 / 1512 * 100vw);
+}
+
+.slide-dot {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(10 / 1512 * 100vw);
+  background: none;
+  border: none;
+  color: rgba(var(--cl-primary-white), 0.3);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.3s ease;
+}
+
+.slide-dot.is-active { color: rgba(var(--cl-primary-white), 1); }
+
+/* Play state */
+.play-state {
+  position: absolute;
+  bottom: calc(38 / 1512 * 100vw);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(30 / 1512 * 100vw);
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.3;
+  z-index: 5;
+}
+
+.play-state-label {
+  display: flex;
+  align-items: center;
+  gap: calc(6 / 1512 * 100vw);
+}
+
+.play-state-label-dot {
+  width: calc(8 / 1512 * 100vw);
+  height: calc(8 / 1512 * 100vw);
+  background: red;
+  border-radius: 50%;
+}
+
+@media (max-width: 601px) {
+  .t-hg { font-size: clamp(60px, 18vw, 140px); }
+  .t-card { width: 85vw; height: 55vw; }
+  .slide-btn { font-size: 10px; }
+  .t-card-title { font-size: clamp(16px, 4vw, 32px); }
+}
+</style>
+
+<script>
+  let current = 0;
+  const cards = document.querySelectorAll<HTMLElement>('.t-card');
+  const dots = document.querySelectorAll<HTMLElement>('.slide-dot');
+  const counter = document.getElementById('slide-current');
+  const total = cards.length;
+
+  function goTo(idx: number) {
+    cards[current].classList.remove('is--active');
+    dots[current].classList.remove('is-active');
+    current = (idx + total) % total;
+    cards[current].classList.add('is--active');
+    dots[current].classList.add('is-active');
+    if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+  }
+
+  document.getElementById('slide-prev')?.addEventListener('click', () => goTo(current - 1));
+  document.getElementById('slide-next')?.addEventListener('click', () => goTo(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+</script>

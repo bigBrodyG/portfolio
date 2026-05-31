@@ -1,14 +1,20 @@
 ---
 import '../styles/global.css';
+import Nav from '../components/ui/Nav.astro';
+import Preloader from '../components/ui/Preloader.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  bodyClass?: string;
+  bodyBg?: string;
 }
 
 const {
-  title = 'Giordi Fornari — Developer & Designer',
-  description = 'Portfolio of Giordi Fornari — crafting digital experiences with precision and intent.',
+  title = 'Giordi Fornari',
+  description = 'Creative developer. Motion design, WebGL, frontend craft.',
+  bodyClass = '',
+  bodyBg = '',
 } = Astro.props;
 ---
 
@@ -20,67 +26,32 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Preconnect to Google Fonts -->
+    <!-- Preload MG fonts -->
+    <link rel="preload" href="/fonts/MG-EB.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/MG-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/MG-Black.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
     <title>{title}</title>
   </head>
-  <body>
+  <body class={bodyClass} style={bodyBg ? `background:${bodyBg}` : ''}>
+
+    <Preloader />
+    <Nav />
+
     <slot />
 
-    <!-- Global: Lenis smooth scroll + GSAP ticker sync -->
     <script>
-      import Lenis from 'lenis';
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
       gsap.registerPlugin(ScrollTrigger);
 
-      let lenis: InstanceType<typeof Lenis> | null = null;
-
-      function initLenis() {
-        if (lenis) lenis.destroy();
-
-        // Respect prefers-reduced-motion
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
-
-        lenis = new Lenis({
-          duration: 1.2,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          orientation: 'vertical',
-          smoothWheel: true,
-        });
-
-        lenis.on('scroll', ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-          lenis?.raf(time * 1000);
-        });
-
-        gsap.ticker.lagSmoothing(0);
-
-        // Expose for intro gating (Hero stops/starts smooth scroll during reveal)
-        (window as any).__lenis = lenis;
-      }
-
-      // Init on first load
-      initLenis();
-
-      // Re-init after each page transition (Astro ClientRouter)
-      document.addEventListener('astro:page-load', initLenis);
-
-      // Cleanup before page swap
-      document.addEventListener('astro:before-swap', () => {
-        ScrollTrigger.getAll().forEach((t) => t.kill());
-        lenis?.destroy();
-        lenis = null;
-      });
+      ScrollTrigger.defaults({ markers: false });
     </script>
   </body>
 </html>

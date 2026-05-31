@@ -1,0 +1,210 @@
+---
+---
+
+<section class="section-home-intro">
+  <div class="t-cr">
+
+    <div class="t-caption-row">
+      <div class="t-caption t-caption-left">
+        <div><div>SINGLE FRAME</div></div>
+        <div><div>EXPRESSION</div></div>
+      </div>
+      <div class="t-caption t-caption-right">
+        <div><div>FUN</div></div>
+        <div><div>EXPERIMENTS</div></div>
+      </div>
+    </div>
+
+    <div class="t-title t-title--1">
+      <div class="t-line"><div>PURPOSEFUL</div></div>
+    </div>
+
+    <div class="t-media">
+      <img src="/placeholder-intro.jpg" alt="" aria-hidden="true" />
+    </div>
+
+    <div class="t-title t-title--2">
+      <div class="t-line"><div>Design</div></div>
+    </div>
+
+    <div class="intro-stacked">
+      <div class="intro-line"><span class="intro-word">CREATING</span></div>
+      <div class="intro-line"><span class="intro-word">MOTION</span></div>
+      <div class="intro-desc">Narrative through ANIMATION</div>
+      <div class="intro-line intro-line--sub"><span class="intro-word">WITH</span></div>
+      <div class="intro-line intro-line--sub"><span class="intro-word">MEANING</span></div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.section-home-intro {
+  position: relative;
+  background: rgba(var(--cl-primary-white), 1);
+  color: rgba(var(--cl-background-dark), 1);
+  min-height: 300dvh;
+  overflow: hidden;
+}
+
+.t-cr {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: calc(60 / 1512 * 100vw) calc(30 / 1512 * 100vw);
+}
+
+.t-caption-row {
+  position: absolute;
+  top: calc(30 / 1512 * 100vw);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(30 / 1512 * 100vw);
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.t-caption > div { overflow: hidden; }
+.t-caption-right { text-align: right; }
+
+.t-title--1, .t-title--2 {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(280 / 1512 * 100vw);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow: hidden;
+  grid-area: 1 / 1;
+}
+
+.t-title--1 { align-self: start; justify-self: start; }
+.t-title--2 {
+  font-weight: 700;
+  font-style: italic;
+  align-self: end;
+  justify-self: end;
+  font-size: calc(200 / 1512 * 100vw);
+}
+
+.t-line { overflow: hidden; }
+.t-line > div { transform: translateX(-100%); }
+.t-title--2 .t-line > div { transform: translateX(15%); }
+
+.t-media {
+  grid-area: 1 / 1;
+  width: calc(390 / 1512 * 100vw);
+  aspect-ratio: 390/280;
+  overflow: hidden;
+  clip-path: inset(0 50% 0 50%);
+}
+
+.t-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2);
+}
+
+.intro-stacked {
+  position: absolute;
+  bottom: calc(60 / 1512 * 100vw);
+  right: calc(30 / 1512 * 100vw);
+  text-align: right;
+  font-family: mg, sans-serif;
+  font-weight: 800;
+  font-size: calc(72 / 1512 * 100vw);
+  line-height: 0.9;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.intro-line { overflow: hidden; }
+.intro-word { display: block; transform: translateX(-100%); }
+.intro-line--sub .intro-word { color: rgba(var(--cl-background-dark), 0.4); }
+.intro-desc {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(13 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: calc(8 / 1512 * 100vw) 0;
+  opacity: 0.5;
+}
+
+@media (max-width: 601px) {
+  .t-title--1 { font-size: clamp(48px, 16vw, 160px); }
+  .t-title--2 { font-size: clamp(36px, 12vw, 120px); }
+  .t-media { width: 70vw; }
+  .intro-stacked { font-size: clamp(20px, 6vw, 60px); }
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('.section-home-intro');
+  if (section) {
+    const titleLeft = section.querySelector<HTMLElement>('.t-title--1 .t-line > div');
+    const titleRight = section.querySelector<HTMLElement>('.t-title--2 .t-line > div');
+    const media = section.querySelector<HTMLElement>('.t-media');
+    const mediaImg = section.querySelector<HTMLElement>('.t-media img');
+    const captionLines = section.querySelectorAll<HTMLElement>('.t-caption > div > div');
+    const words = section.querySelectorAll<HTMLElement>('.intro-word');
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+        end: 'bottom 20%',
+        toggleActions: 'play none none reverse',
+      }
+    });
+
+    // Captions
+    tl.fromTo(captionLines, { yPercent: 100 }, {
+      yPercent: 0, duration: 1, ease: 'cubic-bezier(0.76, 0, 0.24, 1)', stagger: 0.05,
+    });
+
+    // Title left slides from left
+    if (titleLeft) tl.fromTo(titleLeft, { xPercent: -100 }, {
+      xPercent: 0, duration: 1.4, ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+    }, '<');
+
+    // Title right slides from right
+    if (titleRight) tl.fromTo(titleRight, { xPercent: 15 }, {
+      xPercent: 0, duration: 1.4, ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+    }, '<');
+
+    // Media reveal
+    if (media && mediaImg) {
+      tl.fromTo(media, {
+        clipPath: 'inset(0 50% 0 50%)',
+        scale: 0.7,
+      }, {
+        clipPath: 'inset(0 0% 0 0%)',
+        scale: 1,
+        duration: 1.4,
+        ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+      }, '<+=0.25');
+      tl.fromTo(mediaImg, { scale: 2 }, { scale: 1, duration: 1.4, ease: 'cubic-bezier(0.76, 0, 0.24, 1)' }, '<');
+    }
+
+    // Stacked words
+    tl.fromTo(words, { xPercent: -100 }, {
+      xPercent: 0, duration: 0.8, ease: 'cubic-bezier(0.76, 0, 0.24, 1)', stagger: 0.05,
+    }, '<');
+  }
+</script>

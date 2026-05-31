@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  { num: '01', title: 'Avant-Garde 2025', tags: ['Motion', 'Concept'], year: '2025' },
+  { num: '02', title: 'Pea', tags: ['Motion', 'Illustration'], year: '2025' },
+  { num: '03', title: 'Graff Mayhem', tags: ['Motion', 'Typography'], year: '2024' },
+  { num: '04', title: 'Future Proof', tags: ['Motion', 'Design'], year: '2024' },
+  { num: '05', title: 'Xenoflora', tags: ['Motion', 'Art Direction'], year: '2024' },
+  { num: '06', title: 'Sleeping Creature', tags: ['Motion', 'Illustration'], year: '2023' },
+  { num: '07', title: 'Elemental Alphabet', tags: ['Rotoscope', 'Motion'], year: '2023' },
+  { num: '08', title: '12 Principles of Animation', tags: ['Motion', 'Education'], year: '2023' },
+  { num: '09', title: 'Nabe', tags: ['Motion', 'Branding'], year: '2022' },
+  { num: '10', title: 'Haku Blossom', tags: ['Motion', 'Illustration'], year: '2022' },
+];
+---
+
+<BaseLayout title="Break — Giordi Fornari" bodyClass="dark-page">
+  <div class="list-all-break-wrapper">
+    <div class="list-all-break">
+
+      <!-- Corner ornaments -->
+      <div class="corner-ornament-container">
+        <div class="corner-ornament-wrapper corner-ornament--tl">
+          <svg class="corner-ornament" width="29" height="24" viewBox="0 0 29 24" fill="none">
+            <path d="M28.1497 1.08252H0.76149V23.906" stroke="rgba(235,234,228,0.25)"/>
+          </svg>
+        </div>
+        <div class="corner-ornament-wrapper corner-ornament--tr">
+          <svg class="corner-ornament" width="29" height="24" viewBox="0 0 29 24" fill="none" style="transform: scaleX(-1)">
+            <path d="M28.1497 1.08252H0.76149V23.906" stroke="rgba(235,234,228,0.25)"/>
+          </svg>
+        </div>
+        <div class="corner-ornament-wrapper corner-ornament--bl">
+          <svg class="corner-ornament" width="29" height="24" viewBox="0 0 29 24" fill="none" style="transform: scaleY(-1)">
+            <path d="M28.1497 1.08252H0.76149V23.906" stroke="rgba(235,234,228,0.25)"/>
+          </svg>
+        </div>
+        <div class="corner-ornament-wrapper corner-ornament--br">
+          <svg class="corner-ornament" width="29" height="24" viewBox="0 0 29 24" fill="none" style="transform: scale(-1,-1)">
+            <path d="M28.1497 1.08252H0.76149V23.906" stroke="rgba(235,234,228,0.25)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Giant title -->
+      <div class="t-hg-wrapper">
+        <h1 class="t-hg">Break</h1>
+      </div>
+
+      <!-- Title slider (horizontal scroll list) -->
+      <div class="title-slider">
+        <div class="title-slider-track" id="title-track">
+          {projects.map((p, i) => (
+            <a href="#" class="title-slider-item" data-index={i}>
+              <div class="title-slider-inner">{p.title}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Card slider -->
+      <div class="card-container-wrapper" id="card-track">
+        {projects.map((p, i) => (
+          <div class={`t-card ${i === 0 ? 'is--active' : ''}`} data-index={i}>
+            <div class="t-card-media">
+              <div class="t-card-hover-media">
+                <img src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt={p.title} />
+              </div>
+              <div class="t-card-featured-image-wrapper">
+                <img class="t-card-featured-image" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt="" />
+              </div>
+            </div>
+            <div class="t-card-info">
+              <span class="t-card-number">{p.num}</span>
+              <div class="t-card-title">{p.title}</div>
+              <div class="t-card-tags">
+                {p.tags.map(tag => <span class="t-tag">{tag}</span>)}
+              </div>
+              <span class="t-card-year">{p.year}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Slide nav -->
+      <div class="slide-navigation-container">
+        <button class="slide-navigation slide-navigation--prev" id="slide-prev">PREV</button>
+        <button class="slide-navigation slide-navigation--next" id="slide-next">NEXT</button>
+      </div>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.list-all-break-wrapper {
+  background: rgba(var(--cl-background-dark), 1);
+  color: rgba(var(--cl-primary-white), 1);
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-all-break {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Corner ornaments */
+.corner-ornament-container {
+  position: absolute;
+  inset: calc(20 / 1512 * 100vw);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-ornament-wrapper {
+  position: absolute;
+}
+
+.corner-ornament--tl { top: 0; left: 0; }
+.corner-ornament--tr { top: 0; right: 0; }
+.corner-ornament--bl { bottom: 0; left: 0; }
+.corner-ornament--br { bottom: 0; right: 0; }
+
+/* Giant title */
+.t-hg-wrapper {
+  position: absolute;
+  top: 50%;
+  left: calc(30 / 1512 * 100vw);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.t-hg {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(280 / 1512 * 100vw);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  opacity: 0.06;
+  color: rgba(var(--cl-primary-white), 1);
+  margin: 0;
+}
+
+/* Title slider */
+.title-slider {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  padding: 0 calc(30 / 1512 * 100vw);
+  margin-bottom: calc(60 / 1512 * 100vw);
+}
+
+.title-slider-track {
+  display: flex;
+  gap: calc(40 / 1512 * 100vw);
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.title-slider-track::-webkit-scrollbar { display: none; }
+
+.title-slider-item {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.title-slider-inner {
+  font-family: mg, sans-serif;
+  font-weight: 800;
+  font-size: calc(48 / 1512 * 100vw);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: rgba(var(--cl-primary-white), 0.3);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.title-slider-item.is-active .title-slider-inner,
+.title-slider-item:hover .title-slider-inner {
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+/* Card container */
+.card-container-wrapper {
+  position: relative;
+  z-index: 3;
+  width: calc(527 / 1512 * 100vw);
+  height: calc(314 / 1512 * 100vw);
+}
+
+.t-card {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  cursor: pointer;
+}
+
+.t-card.is--active {
+  opacity: 1;
+}
+
+.t-card-media {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.t-card-hover-media,
+.t-card-featured-image-wrapper {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.t-card-featured-image-wrapper {
+  transition: opacity 1.2s cubic-bezier(0.496, 0.004, 0, 1);
+}
+
+.t-card.is--active .t-card-featured-image-wrapper {
+  opacity: 0;
+}
+
+.t-card-hover-media img,
+.t-card-featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.t-card-info {
+  position: absolute;
+  bottom: calc(-60 / 1512 * 100vw);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: calc(16 / 1512 * 100vw);
+}
+
+.t-card-number {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  opacity: 0.35;
+  flex-shrink: 0;
+}
+
+.t-card-title {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(28 / 1512 * 100vw);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.t-card-tags {
+  display: flex;
+  gap: calc(8 / 1512 * 100vw);
+}
+
+.t-tag {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(10 / 1512 * 100vw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.t-card-year {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(10 / 1512 * 100vw);
+  opacity: 0.3;
+}
+
+/* Slide nav */
+.slide-navigation-container {
+  position: absolute;
+  bottom: calc(40 / 1512 * 100vw);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(30 / 1512 * 100vw);
+  z-index: 10;
+}
+
+.slide-navigation {
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: calc(12 / 1512 * 100vw);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: rgba(var(--cl-primary-white), 0.4);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 0;
+}
+
+.slide-navigation:hover {
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+@media (max-width: 601px) {
+  .t-hg { font-size: clamp(60px, 18vw, 140px); }
+  .card-container-wrapper { width: 85vw; height: 55vw; }
+  .title-slider-inner { font-size: clamp(20px, 5vw, 40px); }
+  .t-card-title { font-size: clamp(14px, 3.5vw, 24px); }
+}
+</style>
+
+<script>
+  let current = 0;
+  const cards = document.querySelectorAll<HTMLElement>('.t-card');
+  const titleItems = document.querySelectorAll<HTMLElement>('.title-slider-item');
+  const total = cards.length;
+
+  function goTo(idx: number) {
+    cards[current].classList.remove('is--active');
+    titleItems[current].classList.remove('is-active');
+    current = (idx + total) % total;
+    cards[current].classList.add('is--active');
+    titleItems[current].classList.add('is-active');
+
+    // scroll title into view
+    titleItems[current].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  document.getElementById('slide-prev')?.addEventListener('click', () => goTo(current - 1));
+  document.getElementById('slide-next')?.addEventListener('click', () => goTo(current + 1));
+  titleItems.forEach((item, i) => item.addEventListener('click', (e) => {
+    e.preventDefault();
+    goTo(i);
+  }));
+
+  // Drag scroll on title track
+  const track = document.getElementById('title-track');
+  if (track) {
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      track.style.cursor = 'grabbing';
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+    });
+    track.addEventListener('mouseleave', () => { isDown = false; track.style.cursor = 'grab'; });
+    track.addEventListener('mouseup', () => { isDown = false; track.style.cursor = 'grab'; });
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      track.scrollLeft = scrollLeft - walk;
+    });
+  }
+</script>

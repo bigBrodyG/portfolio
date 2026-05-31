@@ -1,19 +1,49 @@
-@import "tailwindcss";
+/* ─── Fonts ─── */
+@font-face {
+  font-display: swap;
+  font-family: mg;
+  font-weight: 700;
+  src: url('/fonts/MG-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: mg;
+  font-weight: 800;
+  src: url('/fonts/MG-EB.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: mg;
+  font-weight: 900;
+  src: url('/fonts/MG-Black.woff2') format('woff2');
+}
 
 /* ─── Design tokens ─── */
 :root {
-  --color-bg:        #111111;
-  --color-bg-warm:   #1a1a1a;
-  --color-ink:       #ffffff;
-  --color-ink-muted: rgba(255,255,255,0.45);
-  --color-accent:    #DF6A58;
+  /* Responsive scale: calc(Npx / 1512 * 100vw) */
+  --base-size: 1512;
+  --base-vw: 100vw;
 
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  /* Colors as RGB components for rgba() usage */
+  --cl-primary-white:    235,234,228;   /* #EBEAE4 cream */
+  --cl-background-dark:  9,9,9;         /* #090909 near-black */
+  --cl-text-1:           238,233,209;   /* #EEE9D1 warm white */
+  --cl-primary-dark:     9,9,9;
+  --cl-background-light: 235,234,228;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  /* Semantic shortcuts */
+  --cl-background:       rgba(235,234,228,1);
+
+  /* About page */
+  --cl-about-bg:         #4D5C04;       /* dark olive green */
+
+  /* Preloader */
+  --cl-page-preloader-bg: #090909;
+  --cl-page-preloader-tx: #EBEAE4;
+
+  /* Easing */
+  --ease-inout-1: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ─── Base reset ─── */
@@ -24,9 +54,9 @@
 }
 
 html {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-body);
+  background-color: rgba(var(--cl-primary-white), 1);
+  color: rgba(var(--cl-background-dark), 1);
+  font-family: 'Times New Roman', Times, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,18 +66,16 @@ body {
   overflow-x: hidden;
 }
 
-/* Lenis smooth scroll */
-html.lenis, html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* ─── Utility: accessibility ─── */
+/* ─── Scrollbar hide ─── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* ─── Accessibility ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
