@@ -2,82 +2,128 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
-  { num: '01', title: 'Project Alpha', tags: ['Concept', 'Design', 'Motion'], year: '2025' },
-  { num: '02', title: 'Project Beta', tags: ['Art Direction', 'Concept', 'Design'], year: '2025' },
-  { num: '03', title: 'Project Gamma', tags: ['Concept', 'Design', 'Motion'], year: '2024' },
-  { num: '04', title: 'Project Delta', tags: ['Concept', 'Design', 'Motion'], year: '2024' },
-  { num: '05', title: 'Project Epsilon', tags: ['Concept', 'Design'], year: '2024' },
-  { num: '06', title: 'Project Zeta', tags: ['Art Direction', 'Motion'], year: '2023' },
+  { title: 'Home in a Hot Pot', year: '2025', tags: ['Concept', 'Design', 'Motion'] },
+  { title: 'Yume', year: '2025', tags: ['Art Direction', 'Concept', 'Design'] },
+  { title: 'Tender Loving Care', year: '2025', tags: ['Concept', 'Design', 'Motion'] },
+  { title: 'Nocturnal', year: '2024', tags: ['Art Direction', 'Motion'] },
+  { title: 'Vessel', year: '2024', tags: ['Concept', 'Design', 'Motion'] },
+  { title: 'Sonder', year: '2024', tags: ['Art Direction', 'Concept'] },
+  { title: 'Reverie', year: '2024', tags: ['Concept', 'Design'] },
+  { title: 'Solstice', year: '2023', tags: ['Motion', 'Design'] },
+  { title: 'Archive', year: '2023', tags: ['Art Direction', 'Motion'] },
+  { title: 'Bloom', year: '2023', tags: ['Concept', 'Motion'] },
+  { title: 'Dusk', year: '2023', tags: ['Design', 'Motion'] },
+  { title: 'Cipher', year: '2022', tags: ['Concept', 'Art Direction'] },
 ];
+
+const total = projects.length;
 ---
 
 <BaseLayout title="Works — Giordi Fornari" bodyClass="dark-page">
   <div class="list-curated-work">
 
-    <!-- Giant title overlay -->
-    <div class="t-hg-wrapper">
-      <div class="t-hg">WORKS</div>
+    <!-- Play state indicator -->
+    <div class="play-state is--active">
+      <div class="play-state-duration" id="play-duration">00:00:00</div>
+      <div class="play-state-label">
+        <div class="play-state-label-dot"></div>
+        <div class="play-state-label-text">playing</div>
+      </div>
     </div>
 
-    <!-- Slide number -->
-    <div class="slide-counter">
-      <span id="slide-current">01</span>
-      <span class="slide-sep">/</span>
-      <span class="slide-total">{String(projects.length).padStart(2, '0')}</span>
+    <!-- Line ornaments -->
+    <div class="line-ornament-container-wrapper">
+      <div class="line-ornament-container-wrapper-inner">
+        <div class="corner-ornament-container">
+          <div class="corner-ornament-wrapper corner--tl">
+            <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.1497 1.08252H0.76149V23.906" stroke="rgba(235,234,228,0.3)" stroke-width="1"/></svg>
+          </div>
+          <div class="corner-ornament-wrapper corner--tr">
+            <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.850281 1.08252H28.2385V23.906" stroke="rgba(235,234,228,0.3)" stroke-width="1"/></svg>
+          </div>
+          <div class="corner-ornament-wrapper corner--bl">
+            <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.1497 22.9175H0.76149V0.093994" stroke="rgba(235,234,228,0.3)" stroke-width="1"/></svg>
+          </div>
+          <div class="corner-ornament-wrapper corner--br">
+            <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.850281 22.9175H28.2385V0.093994" stroke="rgba(235,234,228,0.3)" stroke-width="1"/></svg>
+          </div>
+        </div>
+        <div class="line-ornament-container">
+          <div class="t-line"><div class="t-line__1"></div></div>
+          <div class="t-line"><div class="t-line__1"></div></div>
+          <div class="t-line"><div class="t-line__1"></div></div>
+          <div class="t-line"><div class="t-line__1"></div></div>
+        </div>
+      </div>
     </div>
 
-    <!-- Nav prev/next -->
-    <div class="slide-nav">
-      <button class="slide-btn" id="slide-prev" aria-label="Previous">PREV</button>
-      <button class="slide-btn" id="slide-next" aria-label="Next">NEXT</button>
+    <!-- Title slider (vertical column, window near top of page) -->
+    <div class="title-slider" aria-hidden="true">
+      <div class="title-slider-container-wrapper">
+        <div class="title-slider-container" id="title-container">
+          {projects.map((p, i) => (
+            <div class="title-slider-item" data-index={i}>
+              <div class="title-slider-inner">{p.title}</div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
 
-    <!-- Cards slider -->
-    <div class="card-slider-wrapper" id="works-slider">
-      <div class="card-slider">
-        {projects.map((p, i) => (
-          <div class={`t-card ${i === 0 ? 'is--active' : ''}`} data-index={i}>
-            <div class="t-card-media">
-              <div class="t-card-hover-media">
-                <img src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt={p.title} />
-              </div>
-              <div class="t-card-featured-image-wrapper">
-                <img class="t-card-featured-image" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt="" />
+    <!-- Card slider (horizontal, centered via grid) -->
+    <div class="card-slider">
+      <div class="card-container-wrapper">
+        <div class="card-container">
+          {projects.map((p, i) => (
+            <div class={`t-card ${i === 0 ? 'is--active' : ''}`} data-index={i}>
+              <div class="t-card-media">
+                <img class="t-card-hover-media" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt={p.title} />
+                <picture class="t-card-featured-image-wrapper">
+                  <img class="t-card-featured-image" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt="" />
+                </picture>
               </div>
             </div>
-            <div class="t-card-info">
-              <span class="t-card-number">{p.num}</span>
-              <div class="t-card-title">{p.title}</div>
-              <div class="t-card-tags">
-                {p.tags.map(tag => <span class="t-tag">{tag}</span>)}
-              </div>
-              <span class="t-card-year">{p.year}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide controls -->
+    <div class="t-slide-controls">
+      <div class="t-slide-navigation-container">
+        <div class="t-slide-navigation prev" id="slide-prev" role="button" tabindex="0" aria-label="Previous project">PREV</div>
+        <div class="t-slide-navigation next" id="slide-next" role="button" tabindex="0" aria-label="Next project">NEXT</div>
+      </div>
+      <div class="t-slide-navigation-number-wrapper">
+        <div class="t-slide-navigation-number-container" id="nav-number-container">
+          {projects.map((_, i) => (
+            <div class={`t-slide-navigation-number ${i === 0 ? 'is--active' : ''}`} data-index={i}>
+              <div class="t-slide-navigation-number-inner">{i + 1}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="t-slide-number-container">
+        <div class="t-slide-number-current">
+          <div class="t-slide-number-current-container-wrapper">
+            <div class="t-slide-number-current-container" id="current-container">
+              {projects.map((_, i) => (
+                <div class="t-slide-number-current-item">
+                  <div class="t-slide-number-current-inner">{i + 1}</div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
+        <div class="t-slide-number-total">/{total}</div>
       </div>
-    </div>
-
-    <!-- Dot navigation -->
-    <div class="slide-dots">
-      {projects.map((_, i) => (
-        <button class={`slide-dot ${i === 0 ? 'is-active' : ''}`} data-dot={i} aria-label={`Go to slide ${i + 1}`}>{i + 1}</button>
-      ))}
-    </div>
-
-    <!-- Timer indicator -->
-    <div class="play-state">
-      <div class="play-state-label">
-        <span class="play-state-label-dot"></span>
-        <span>00:00:00</span>
-      </div>
-      <span>PAUSED</span>
     </div>
 
   </div>
 </BaseLayout>
 
 <style>
+/* ── Container ─────────────────────────────── */
 .list-curated-work {
   background: rgba(var(--cl-background-dark), 1);
   color: rgba(var(--cl-primary-white), 1);
@@ -87,110 +133,191 @@ const projects = [
   width: 100%;
 }
 
-/* Giant title bg */
-.t-hg-wrapper {
+/* ── Play state ─────────────────────────────── */
+.play-state {
+  position: absolute;
+  bottom: calc(38 / 1512 * 100vw);
+  left: calc(30 / 1512 * 100vw);
+  display: flex;
   align-items: center;
-  display: flex;
-  height: 100dvh;
-  left: 0;
-  padding: 0 calc(30 / 1512 * 100vw);
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 0;
-}
-
-.t-hg {
-  font-family: mg, sans-serif;
-  font-weight: 900;
-  font-size: calc(298 / 1512 * 100vw);
-  line-height: 0.75;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  opacity: 0.04;
-  color: rgba(var(--cl-primary-white), 1);
-}
-
-/* Counter */
-.slide-counter {
-  position: absolute;
-  bottom: calc(40 / 1512 * 100vw);
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(14 / 1512 * 100vw);
-  letter-spacing: 0.1em;
-  z-index: 10;
-  display: flex;
-  gap: 4px;
-  opacity: 0.6;
-}
-
-.slide-sep { opacity: 0.4; }
-
-/* Prev/Next nav */
-.slide-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 calc(30 / 1512 * 100vw);
-  pointer-events: none;
-  z-index: 10;
-}
-
-.slide-btn {
+  gap: calc(20 / 1512 * 100vw);
   font-family: Manrope, sans-serif;
   font-weight: 700;
   font-size: calc(12 / 1512 * 100vw);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: none;
-  border: none;
-  color: rgba(var(--cl-primary-white), 0.5);
-  cursor: pointer;
-  pointer-events: all;
-  transition: opacity 0.3s ease;
+  opacity: 0.35;
+  z-index: 10;
+  pointer-events: none;
 }
 
-.slide-btn:hover { opacity: 1; color: rgba(var(--cl-primary-white), 1); }
+.play-state-duration {
+  font-variant-numeric: tabular-nums;
+}
 
-/* Cards */
-.card-slider-wrapper {
-  position: absolute;
-  inset: 0;
+.play-state-label {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: calc(6 / 1512 * 100vw);
+}
+
+.play-state-label-dot {
+  width: calc(6 / 1512 * 100vw);
+  height: calc(6 / 1512 * 100vw);
+  background: #ff0000;
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ── Line ornaments ─────────────────────────── */
+.line-ornament-container-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 1;
 }
 
-.card-slider {
-  display: grid;
+.line-ornament-container-wrapper-inner {
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
-.t-card {
-  grid-area: 1 / 1;
-  background: rgba(var(--cl-background-dark), 1);
-  width: calc(527 / 1512 * 100vw);
-  height: calc(314 / 1512 * 100vw);
+.corner-ornament-container {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: calc(20 / 1512 * 100vw);
+  z-index: 2;
+}
+
+.corner-ornament-wrapper {
+  position: absolute;
+}
+
+.corner-ornament-wrapper svg {
+  width: calc(29 / 1512 * 100vw);
+  height: calc(24 / 1512 * 100vw);
+  display: block;
+}
+
+.corner--tl { top: 0; left: 0; }
+.corner--tr { top: 0; right: 0; }
+.corner--bl { bottom: 0; left: 0; }
+.corner--br { bottom: 0; right: 0; }
+
+.line-ornament-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.t-line {
+  flex: 1;
+  position: relative;
+}
+
+.t-line__1 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(var(--cl-primary-white), 0.06);
+}
+
+/* ── Title slider (vertical, window near top) ── */
+.title-slider {
+  display: grid;
+  height: 100dvh;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.title-slider-container-wrapper {
+  font-size: calc(20 / 1512 * 100vw);
+  grid-area: 1 / 1;
+  height: calc(27 / 1512 * 100vw);
+  overflow: hidden;
+  place-self: center;
+  pointer-events: all;
+  width: 100%;
+  /* Shift up from center to show near top of viewport */
+  transform: translateY(calc(-100% - calc(199 / 1512 * 100vw)));
+}
+
+.title-slider-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-slider-item {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  height: calc(27 / 1512 * 100vw);
+  justify-content: center;
+}
+
+.title-slider-inner {
+  color: rgba(var(--cl-primary-white), 1);
+  font-family: Manrope, sans-serif;
+  font-size: calc(20 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Card slider (centered via grid) ─────────── */
+.card-slider {
+  display: grid;
+  height: 100dvh;
+  place-content: center;
+  position: relative;
+  width: 100%;
+  z-index: 3;
+}
+
+.card-container-wrapper {
+  cursor: grab;
+  grid-area: 1 / 1;
+  height: fit-content;
+  position: relative;
+  width: calc(527.25201 / 1512 * 100vw);
+}
+
+.card-container-wrapper:active { cursor: grabbing; }
+
+.card-container {
+  position: relative;
+  width: 100%;
+  height: calc(314.10791 / 1512 * 100vw);
+}
+
+.t-card {
+  background: rgb(9, 9, 9);
+  height: calc(314.10791 / 1512 * 100vw);
+  left: 0;
   opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
   transition: opacity 0.8s ease;
+  width: calc(527.25201 / 1512 * 100vw);
 }
 
 .t-card.is--active {
   opacity: 1;
+  pointer-events: all;
 }
 
 .t-card-media {
@@ -203,8 +330,8 @@ const projects = [
 .t-card-featured-image-wrapper {
   grid-area: 1 / 1;
   height: 100%;
-  width: 100%;
   overflow: hidden;
+  width: 100%;
 }
 
 .t-card-featured-image-wrapper {
@@ -215,141 +342,225 @@ const projects = [
   opacity: 0;
 }
 
-.t-card-hover-media img,
+.t-card-hover-media,
 .t-card-featured-image {
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
+  width: 100%;
 }
 
-.t-card-info {
+/* ── Slide controls ─────────────────────────── */
+.t-slide-controls {
+  inset: 0;
+  pointer-events: none;
   position: absolute;
-  bottom: calc(-60 / 1512 * 100vw);
-  left: 0;
-  display: flex;
-  align-items: baseline;
-  gap: calc(16 / 1512 * 100vw);
-}
-
-.t-card-number {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(12 / 1512 * 100vw);
-  opacity: 0.4;
-}
-
-.t-card-title {
-  font-family: mg, sans-serif;
-  font-weight: 900;
-  font-size: calc(32 / 1512 * 100vw);
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-
-.t-card-tags {
-  display: flex;
-  gap: calc(8 / 1512 * 100vw);
-}
-
-.t-tag {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(10 / 1512 * 100vw);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.4;
-}
-
-.t-card-year {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(10 / 1512 * 100vw);
-  opacity: 0.3;
-  margin-left: auto;
-}
-
-/* Dots */
-.slide-dots {
-  position: absolute;
-  bottom: calc(30 / 1512 * 100vw);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: calc(4 / 1512 * 100vw);
   z-index: 10;
-  margin-bottom: calc(20 / 1512 * 100vw);
 }
 
-.slide-dot {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(10 / 1512 * 100vw);
-  background: none;
-  border: none;
-  color: rgba(var(--cl-primary-white), 0.3);
-  cursor: pointer;
-  padding: 2px 4px;
-  transition: color 0.3s ease;
-}
-
-.slide-dot.is-active { color: rgba(var(--cl-primary-white), 1); }
-
-/* Play state */
-.play-state {
-  position: absolute;
-  bottom: calc(38 / 1512 * 100vw);
-  left: 0;
-  right: 0;
+.t-slide-navigation-container {
   display: flex;
   justify-content: space-between;
+  left: 0;
   padding: 0 calc(30 / 1512 * 100vw);
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(12 / 1512 * 100vw);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.3;
-  z-index: 5;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.play-state-label {
+.t-slide-navigation {
+  color: rgba(var(--cl-primary-white), 0.4);
+  cursor: pointer;
+  font-family: Manrope, sans-serif;
+  font-size: calc(12 / 1512 * 100vw);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: all;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.t-slide-navigation:hover {
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+.t-slide-navigation-number-wrapper {
+  bottom: calc(44 / 1512 * 100vw);
+  left: 50%;
+  max-width: 200px;
+  overflow: hidden;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.t-slide-navigation-number-container {
   display: flex;
-  align-items: center;
   gap: calc(6 / 1512 * 100vw);
 }
 
-.play-state-label-dot {
-  width: calc(8 / 1512 * 100vw);
-  height: calc(8 / 1512 * 100vw);
-  background: red;
-  border-radius: 50%;
+.t-slide-navigation-number {
+  color: rgba(var(--cl-primary-white), 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: Manrope, sans-serif;
+  font-size: calc(10 / 1512 * 100vw);
+  font-weight: 800;
+  pointer-events: all;
+  transition: color 0.3s ease;
 }
 
+.t-slide-navigation-number.is--active {
+  color: rgba(var(--cl-primary-white), 1);
+}
+
+.t-slide-navigation-number-inner { line-height: 1; }
+
+.t-slide-number-container {
+  align-items: baseline;
+  bottom: calc(38 / 1512 * 100vw);
+  display: flex;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  gap: calc(2 / 1512 * 100vw);
+  pointer-events: none;
+  position: absolute;
+  right: calc(30 / 1512 * 100vw);
+}
+
+.t-slide-number-current {
+  height: calc(18 / 1512 * 100vw);
+  overflow: hidden;
+}
+
+.t-slide-number-current-container-wrapper {
+  height: 100%;
+  width: 100%;
+}
+
+.t-slide-number-current-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.t-slide-number-current-item {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  height: calc(18 / 1512 * 100vw);
+}
+
+.t-slide-number-current-inner {
+  color: rgba(var(--cl-primary-white), 1);
+  font-size: calc(14 / 1512 * 100vw);
+  line-height: 1;
+}
+
+.t-slide-number-total {
+  color: rgba(var(--cl-primary-white), 0.3);
+  font-size: calc(12 / 1512 * 100vw);
+}
+
+/* ── Mobile ─────────────────────────────────── */
 @media (max-width: 601px) {
-  .t-hg { font-size: clamp(60px, 18vw, 140px); }
-  .t-card { width: 85vw; height: 55vw; }
-  .slide-btn { font-size: 10px; }
-  .t-card-title { font-size: clamp(16px, 4vw, 32px); }
+  .card-container-wrapper {
+    width: 85vw;
+  }
+  .card-container {
+    height: 55vw;
+  }
+  .t-card {
+    width: 85vw;
+    height: 55vw;
+  }
+  .title-slider-inner { font-size: clamp(10px, 3vw, 18px); }
+  .title-slider-container-wrapper { height: clamp(14px, 3vw, 24px); }
+  .title-slider-item { height: clamp(14px, 3vw, 24px); }
+  .t-slide-navigation { font-size: 10px; }
+  .t-slide-navigation-number { font-size: 8px; }
+  .play-state { font-size: 9px; bottom: 20px; left: 16px; }
+  .t-slide-number-container { right: 16px; bottom: 20px; }
+  .t-slide-number-current { height: 16px; }
+  .t-slide-number-current-item { height: 16px; }
+  .t-slide-number-current-inner { font-size: 12px; }
 }
 </style>
 
 <script>
+  import gsap from 'gsap';
+
   let current = 0;
-  const cards = document.querySelectorAll<HTMLElement>('.t-card');
-  const dots = document.querySelectorAll<HTMLElement>('.slide-dot');
-  const counter = document.getElementById('slide-current');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.list-curated-work .t-card'));
+  const navNums = Array.from(document.querySelectorAll<HTMLElement>('.list-curated-work .t-slide-navigation-number'));
+  const titleContainer = document.getElementById('title-container');
+  const currentContainer = document.querySelector<HTMLElement>('.list-curated-work .t-slide-number-current-container');
   const total = cards.length;
 
+  function getItemH() {
+    const item = document.querySelector<HTMLElement>('.list-curated-work .title-slider-item');
+    return item ? item.offsetHeight : 27;
+  }
+
+  function getCurrentItemH() {
+    const item = document.querySelector<HTMLElement>('.list-curated-work .t-slide-number-current-item');
+    return item ? item.offsetHeight : 18;
+  }
+
   function goTo(idx: number) {
-    cards[current].classList.remove('is--active');
-    dots[current].classList.remove('is-active');
-    current = (idx + total) % total;
-    cards[current].classList.add('is--active');
-    dots[current].classList.add('is-active');
-    if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+    const next = (idx + total) % total;
+    if (next === current) return;
+    const prev = current;
+    current = next;
+
+    // Card crossfade
+    gsap.to(cards[prev], { opacity: 0, duration: 0.5, ease: 'power2.out' });
+    gsap.to(cards[next], { opacity: 1, duration: 0.8, ease: 'power2.out' });
+    cards[prev].classList.remove('is--active');
+    cards[next].classList.add('is--active');
+
+    // Title vertical scroll
+    if (titleContainer) {
+      gsap.to(titleContainer, {
+        y: -next * getItemH(),
+        duration: 0.8,
+        ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+      });
+    }
+
+    // Nav number dots
+    navNums[prev]?.classList.remove('is--active');
+    navNums[next]?.classList.add('is--active');
+
+    // Current number vertical scroll
+    if (currentContainer) {
+      gsap.to(currentContainer, {
+        y: -next * getCurrentItemH(),
+        duration: 0.5,
+        ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
+      });
+    }
   }
 
   document.getElementById('slide-prev')?.addEventListener('click', () => goTo(current - 1));
   document.getElementById('slide-next')?.addEventListener('click', () => goTo(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+  navNums.forEach((n, i) => n.addEventListener('click', () => goTo(i)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Play state timer
+  const durationEl = document.getElementById('play-duration');
+  let elapsed = 0;
+  if (durationEl) {
+    setInterval(() => {
+      elapsed++;
+      const h = Math.floor(elapsed / 3600).toString().padStart(2, '0');
+      const m = Math.floor((elapsed % 3600) / 60).toString().padStart(2, '0');
+      const s = (elapsed % 60).toString().padStart(2, '0');
+      durationEl.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+  }
 </script>

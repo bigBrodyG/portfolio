@@ -42,3 +42,4 @@ hero-*.png
 # large local doc packs
 astro6-context.txt
 gsap-source.txt
+.gstack/

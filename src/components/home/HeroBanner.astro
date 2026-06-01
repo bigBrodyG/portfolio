@@ -5,63 +5,59 @@
   <div class="t-cr-wrapper">
     <div class="t-cr">
 
-      <!-- Spacer box -->
+      <!-- Spacer -->
       <div class="t-box spacer"></div>
 
-      <!-- H1: name with char-split hover effect -->
+      <!-- Name: absolutely centered, chars split by JS -->
       <div class="t-box title-intro">
         <div class="hg-1-wrapper">
           <h1 class="hg-1" aria-label="Giordi Fornari">
-            <!-- Chars split by JS -->
+            <!-- chars injected by JS -->
           </h1>
         </div>
       </div>
 
-      <!-- Caption boxes: left + right -->
-      <div class="t-box caption-container">
-        <div class="t-caption t-caption-1">
-          <div><div>MOTION DESIGN</div></div>
-          <div><div>DEVELOPER</div></div>
-        </div>
-        <div class="t-caption t-caption-2">
-          <div><div>SINCE</div></div>
-          <div><div>2024</div></div>
-        </div>
-      </div>
-
-      <!-- Title row: "A CREATIVE" [card] "DESIGNER" -->
-      <div class="t-title-container">
-        <div class="t-box t-title t-title-1">
-          <div class="t-line">
-            <span>A</span><span>C</span><span>R</span><span>E</span><span>A</span><span>T</span><span>I</span><span>V</span><span>E</span>
-          </div>
-        </div>
-
-        <!-- Media card: pinned content -->
+      <!-- Media card + flanking title text -->
+      <div class="t-box video-intro">
         <div class="media-outer">
-          <div class="media-caption--left"><div>INTERACTION DESIGN</div></div>
-          <div class="t-media-wrapper">
-            <div class="t-media">
-              <div class="t-media-inner">
-                <img src="/placeholder-hero.jpg" alt="Featured work placeholder" />
+
+          <!-- Captions sit above the media card -->
+          <div class="media-caption-container-wrapper">
+            <div class="media-caption-container">
+              <div class="media-caption media-caption--left">
+                <div class="media-caption-inner">INTERACTION DESIGN</div>
+              </div>
+              <div class="media-caption media-caption--right">
+                <div class="media-caption-inner">2025</div>
               </div>
             </div>
           </div>
-          <div class="media-caption--right"><div>2025</div></div>
+
+          <!-- Media card (expands to fullscreen on scroll) -->
+          <div class="media-wrapper">
+            <img class="t-ma" src="/placeholder-hero.jpg" alt="Giordi Fornari — featured work" />
+          </div>
         </div>
 
-        <div class="t-box t-title t-title-2">
-          <div class="t-line">
-            <span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span><span>E</span><span>R</span>
+        <!-- "A CREATIVE" ··· "DESIGNER" flanking the card -->
+        <div class="heading-2-container-wrapper">
+          <div class="heading-2-container">
+            <div class="hg-2 hg-2--left">
+              <div class="hg-2-inner">A CREATIVE</div>
+            </div>
+            <div class="hg-2 hg-2--right">
+              <div class="hg-2-inner">DESIGNER</div>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Placeholder height so ScrollTrigger pin has room -->
+      <div class="t-box media-scroll-placeholder"></div>
+
       <!-- Scroll indicator -->
-      <div class="scroll-indicator-wrapper">
-        <div class="scroll-indicator">
-          <span>SCROLL DOWN</span>
-        </div>
+      <div class="t-box scroll-indicator-wrapper">
+        <div class="scroll-indicator">SCROLL</div>
       </div>
 
     </div>
@@ -69,225 +65,253 @@
 </section>
 
 <style>
-/* ── Section ────────────────────────────────── */
+/* ── Section ──────────────────────────────────── */
 .section-hero-banner {
-  position: relative;
   background: rgba(var(--cl-primary-white), 1);
   color: rgba(var(--cl-background-dark), 1);
-  overflow: hidden;
+  min-height: 100vh;
+  padding-bottom: calc(100vh);
+  width: 100%;
+  position: relative;
 }
 
-/* ── Pinned wrapper ─────────────────────────── */
+/* ── Pin wrapper ──────────────────────────────── */
 .t-cr-wrapper {
-  position: relative;
+  height: fit-content;
   width: 100%;
-  min-height: 100dvh;
 }
 
 .t-cr {
-  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  height: fit-content;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
   width: 100%;
-  min-height: 100dvh;
-  padding: calc(20 / 1512 * 100vw) 0 calc(60 / 1512 * 100vw);
-  overflow: hidden;
 }
 
-/* ── Name H1 ────────────────────────────────── */
-.title-intro {
+.t-cr > .t-box {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 0 calc(10 / 1512 * 100vw);
-  margin-top: calc(30 / 1512 * 100vw);
+}
+
+/* ── Spacer ───────────────────────────────────── */
+.spacer {
+  height: calc(223.5 / 1512 * 100vw);
+  margin-top: calc(72 / 1512 * 100vw);
+}
+
+/* ── Name (h1) ────────────────────────────────── */
+.title-intro {
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  width: 100vw;
+  pointer-events: none;
 }
 
 .hg-1-wrapper {
+  --margin-top: 0;
+  left: 50%;
+  margin-top: calc(72 / 1512 * 100vw * var(--margin-top));
+  overflow: clip;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%);
   width: 100%;
-  overflow: hidden;
 }
 
-.hg-1 {
-  font-family: mg, sans-serif;
-  font-weight: 900;
-  font-size: calc(228 / 1512 * 100vw);
-  line-height: 0.85;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: rgba(var(--cl-background-dark), 1);
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
-  white-space: nowrap;
-  width: 100%;
-  justify-content: space-between;
-  overflow: hidden;
-}
-
-/* Each char wrapper (created by JS) */
-.hg-1 .char-wrap {
+/* char-wrap elements are JS-created — :global() bypasses Astro scoping */
+:global(.hg-1 .char-wrap) {
   position: relative;
   display: inline-block;
   overflow: clip;
 }
-
-.hg-1 .char-wrap > div {
+:global(.hg-1 .char-wrap > div) {
   display: inline-block;
 }
-
-.hg-1 .char-wrap > div:nth-child(2) {
+:global(.hg-1 .char-wrap > div:nth-child(2)) {
   position: absolute;
   right: -100%;
   top: 0%;
 }
 
-/* ── Captions ───────────────────────────────── */
-.caption-container {
-  position: absolute;
-  bottom: calc(120 / 1512 * 100vw);
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 calc(30 / 1512 * 100vw);
-  pointer-events: none;
-}
-
-.t-caption {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(14 / 1512 * 100vw);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  display: flex;
-  flex-direction: column;
-  gap: calc(4 / 1512 * 100vw);
-}
-
-.t-caption > div {
-  overflow: hidden;
-}
-
-.t-caption-2 {
-  text-align: right;
-}
-
-/* ── Title row ("A CREATIVE" [card] "DESIGNER") ─ */
-.t-title-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0 calc(30 / 1512 * 100vw);
-  flex: 1;
-  gap: calc(20 / 1512 * 100vw);
-}
-
-.t-title {
-  overflow: hidden;
-}
-
-.t-line {
+.hg-1 {
   font-family: mg, sans-serif;
-  font-weight: 900;
-  font-size: calc(120 / 1512 * 100vw);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-size: calc(298 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 75%;
+  margin-left: calc(5.5 / 1512 * 100vw);
+  text-align: center;
   text-transform: uppercase;
-  color: rgba(var(--cl-background-dark), 1);
-  display: flex;
-  gap: 0;
-}
-
-.t-title-1 .t-line { text-align: left; }
-.t-title-2 .t-line { text-align: right; }
-
-/* ── Media Card ─────────────────────────────── */
-.media-outer {
-  display: flex;
-  align-items: center;
-  gap: calc(16 / 1512 * 100vw);
-  flex-shrink: 0;
-}
-
-.media-caption--left,
-.media-caption--right {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  overflow: hidden;
   white-space: nowrap;
 }
 
-.media-caption--left > div,
-.media-caption--right > div {
-  transform: translateY(-100%);
-}
-
-.t-media-wrapper {
+/* ── Video / media section ────────────────────── */
+.video-intro {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: auto;
+  padding-bottom: calc(176 / 1512 * 100vw);
+  padding-top: calc(89.9 / 1512 * 100vw);
   position: relative;
-  overflow: hidden;
-  width: calc(390 / 1512 * 100vw);
-  aspect-ratio: 390 / 506;
+  width: calc(1452 / 1512 * 100vw);
+  z-index: 1;
 }
 
-.t-media {
-  width: 100%;
+/* ── Media card ───────────────────────────────── */
+.media-outer {
+  height: calc(308.55 / 1512 * 100vw);
+  position: relative;
+  width: calc(490 / 1512 * 100vw);
+  z-index: 2;
+}
+
+.media-wrapper {
   height: 100%;
+  left: 0;
   overflow: hidden;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
-.t-media-inner {
-  width: 100%;
-  height: 100%;
-}
-
-.t-media img {
-  width: 100%;
+.t-ma {
+  display: block;
   height: 100%;
   object-fit: cover;
+  width: 100%;
+}
+
+/* ── Media captions (above card) ─────────────── */
+.media-caption-container-wrapper {
+  left: 0;
+  position: absolute;
+  top: calc(-2 / 1512 * 100vw);
+  transform: translateY(-100%);
+  width: 100%;
+}
+
+.media-caption-container {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.6;
+  width: 100%;
+}
+
+.media-caption {
+  font-family: Manrope, sans-serif;
+  font-size: calc(12 / 1512 * 100vw);
+  font-weight: 800;
+  overflow: clip;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.media-caption-inner {
   display: block;
 }
 
-/* ── Scroll Indicator ───────────────────────── */
-.scroll-indicator-wrapper {
-  position: absolute;
-  bottom: calc(30 / 1512 * 100vw);
+/* ── Flanking title "A CREATIVE" / "DESIGNER" ── */
+.heading-2-container-wrapper {
   left: 50%;
-  transform: translateX(-50%);
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  z-index: 1;
+}
+
+.heading-2-container {
+  align-items: center;
+  display: flex;
+  height: calc(308.55 / 1512 * 100vw);
+  justify-content: space-between;
+  margin-top: calc(-89.9 / 1512 * 100vw);
+  width: 100%;
+}
+
+.hg-2 {
+  font-family: mg, sans-serif;
+  font-size: calc(96 / 1512 * 100vw);
+  font-weight: 700;
+  line-height: 75%;
+  overflow: clip;
+  white-space: nowrap;
+}
+
+.hg-2--left {
+  padding-right: calc(8 / 1512 * 100vw);
+}
+
+.hg-2--right {
+  padding-left: calc(8 / 1512 * 100vw);
+}
+
+.hg-2-inner {
+  display: block;
+}
+
+/* ── Scroll placeholder ───────────────────────── */
+.media-scroll-placeholder {
+  height: calc(176 / 1512 * 100vw);
+}
+
+/* ── Scroll indicator ─────────────────────────── */
+.scroll-indicator-wrapper {
+  padding: 0 calc(30 / 1512 * 100vw) calc(30 / 1512 * 100vw);
+  display: flex;
+  justify-content: center;
 }
 
 .scroll-indicator {
   font-family: Manrope, sans-serif;
-  font-weight: 700;
   font-size: calc(11 / 1512 * 100vw);
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0;
 }
 
-/* ── Spacer ─────────────────────────────────── */
-.spacer {
-  height: calc(20 / 1512 * 100vw);
-}
-
-/* ── Mobile ─────────────────────────────────── */
+/* ── Mobile ───────────────────────────────────── */
 @media (max-width: 601px) {
   .hg-1 {
-    font-size: clamp(36px, 13.5vw, 120px);
-    flex-wrap: wrap;
-    justify-content: center;
+    font-size: calc(140 / 1512 * 100vw);
+    white-space: wrap;
+    width: 80%;
+    margin: 0 auto;
   }
-  .t-title-container { flex-direction: column; padding: 0 20px; }
-  .t-line { font-size: clamp(28px, 9vw, 80px); }
-  .t-media-wrapper { width: 70vw; aspect-ratio: 3/4; }
-  .t-caption { font-size: 10px; }
+  .video-intro {
+    flex-direction: column;
+    padding-bottom: calc(92 / 1512 * 100vw);
+    width: 100%;
+  }
+  .media-outer {
+    height: calc(264.87 / 1512 * 100vw);
+    width: 100%;
+  }
+  .hg-2 {
+    font-size: clamp(20px, 8vw, 60px);
+    line-height: 80%;
+  }
+  .hg-2--left { padding-right: 0; }
+  .hg-2--right { padding-left: 0; }
+  .heading-2-container {
+    flex-direction: column;
+    height: fit-content;
+    margin-top: calc(60 / 1512 * 100vw);
+  }
+  .heading-2-container-wrapper {
+    position: static;
+    transform: none;
+  }
   .scroll-indicator { font-size: 10px; }
-  .media-caption--left, .media-caption--right { display: none; }
+  .media-caption { font-size: 9px; }
+  .spacer { height: 60px; margin-top: 20px; }
 }
 </style>
 
@@ -304,18 +328,15 @@
     if (!section) return;
 
     const h1 = section.querySelector<HTMLElement>('.hg-1')!;
-    const titleIntro = section.querySelector<HTMLElement>('.title-intro')!;
     const hg1Wrapper = section.querySelector<HTMLElement>('.hg-1-wrapper')!;
     const scrollIndicator = section.querySelector<HTMLElement>('.scroll-indicator')!;
-    const mediaWrapper = section.querySelector<HTMLElement>('.t-media-wrapper')!;
-    const mediaInner = section.querySelector<HTMLElement>('.t-media-inner')!;
-    const captionLeft = section.querySelector<HTMLElement>('.media-caption--left')!;
-    const captionRight = section.querySelector<HTMLElement>('.media-caption--right')!;
-    const titleLeft = section.querySelector<HTMLElement>('.t-title-1 .t-line')!;
-    const titleRight = section.querySelector<HTMLElement>('.t-title-2 .t-line')!;
-    const captions = section.querySelectorAll<HTMLElement>('.t-caption');
+    const mediaWrapper = section.querySelector<HTMLElement>('.media-wrapper')!;
+    const captionLeft = section.querySelector<HTMLElement>('.media-caption--left .media-caption-inner')!;
+    const captionRight = section.querySelector<HTMLElement>('.media-caption--right .media-caption-inner')!;
+    const hg2Left = section.querySelector<HTMLElement>('.hg-2--left .hg-2-inner')!;
+    const hg2Right = section.querySelector<HTMLElement>('.hg-2--right .hg-2-inner')!;
 
-    // ── Build char-split H1 ──
+    // ── Build char-split h1 ──────────────────────
     h1.innerHTML = '';
     [...NAME].forEach(char => {
       const wrap = document.createElement('div');
@@ -333,73 +354,80 @@
     const chars1 = charWraps.map(w => w.children[0] as HTMLElement);
     const chars2 = charWraps.map(w => w.children[1] as HTMLElement);
 
-    // Initial states
+    // ── Initial states ───────────────────────────
     gsap.set(chars1, { xPercent: 0 });
     gsap.set(chars2, { xPercent: 0 });
-    gsap.set(hg1Wrapper, { overflow: 'hidden' });
-    gsap.set([captionLeft.children[0], captionRight.children[0]], { yPercent: -100 });
-    gsap.set(scrollIndicator, { opacity: 0.2, yPercent: 100 });
 
-    // ── Char hover effect ──
+    // Caption / hg-2 initial states (hidden below clip)
+    gsap.set([captionLeft, captionRight], { yPercent: 100 });
+    gsap.set([hg2Left, hg2Right], { yPercent: 110 });
+    gsap.set(scrollIndicator, { opacity: 0, yPercent: 20 });
+
+    // Media card: start clipped, slightly scaled
+    gsap.set(mediaWrapper, { clipPath: 'inset(0 0 100% 0)' });
+
+    // ── Char hover ───────────────────────────────
     charWraps.forEach(wrap => {
-      gsap.set(wrap, { overflow: 'clip' });
-      gsap.set(wrap.children[1], { position: 'absolute', right: '-100%', top: '0%' });
-
       wrap.addEventListener('mouseenter', () => {
         gsap.timeline()
           .fromTo(wrap.children[0], { xPercent: 0 }, {
-            xPercent: -100, duration: 0.8, ease: 'expo.out', overwrite: true,
+            xPercent: -100, duration: 0.7, ease: 'expo.out', overwrite: true,
           })
           .fromTo(wrap.children[1], { xPercent: 0 }, {
-            xPercent: -100, duration: 0.8, ease: 'expo.out', overwrite: true,
-          }, '<+=0.18');
+            xPercent: -100, duration: 0.7, ease: 'expo.out', overwrite: true,
+          }, '<+=0.15');
       });
     });
 
-    // ── Enter animation (after preloader) ──
+    // ── Enter animation ───────────────────────────
     const enterTL = gsap.timeline({ paused: true });
 
-    // H1 chars slide in
+    // Name: chars1 slide out left, chars2 follow from right into view
     enterTL.fromTo(chars1, { xPercent: 0 }, {
       xPercent: -100,
-      duration: 1.2,
+      duration: 1.4,
       ease: 'cubic-bezier(0.76, 0, 0.24, 1)',
-      stagger: { each: 0.05 },
+      stagger: { each: 0.04 },
     });
     enterTL.fromTo(chars2, { xPercent: 0 }, {
       xPercent: -100,
-      duration: 0.9,
+      duration: 1.0,
       ease: 'expo.out',
-      stagger: { each: 0.04 },
-    }, '<+=1');
+      stagger: { each: 0.035 },
+    }, '<+=0.9');
 
     // Media card reveal
-    gsap.set(mediaWrapper, { clipPath: 'inset(0 0 100% 0)', scale: 1.6, yPercent: -100 });
     enterTL.to(mediaWrapper, {
       clipPath: 'inset(0 0 0% 0)',
-      scale: 1,
-      yPercent: 0,
-      duration: 1.8,
+      duration: 1.6,
       ease: 'expo.out',
-    }, '-=1.04');
+    }, '<+=0.3');
 
-    // Captions slide up
+    // Captions slide in from below
     enterTL.fromTo(
-      [captionLeft.children[0], captionRight.children[0], titleLeft, titleRight],
-      { yPercent: -100 },
-      { yPercent: 0, duration: 1.8, ease: 'expo.out' },
+      [captionLeft, captionRight],
+      { yPercent: 100 },
+      { yPercent: 0, duration: 1.2, ease: 'expo.out' },
+      '<'
+    );
+
+    // Flanking title text reveal
+    enterTL.fromTo(
+      [hg2Left, hg2Right],
+      { yPercent: 110 },
+      { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.05 },
       '<+=0.1'
     );
 
     // Scroll indicator
     enterTL.to(scrollIndicator, {
+      opacity: 0.5,
       yPercent: 0,
-      opacity: 1,
-      duration: 1.2,
+      duration: 1.0,
       ease: 'expo.out',
-    }, '-=0.7');
+    }, '-=0.6');
 
-    // Play after preloader finishes (preloader is ~3s)
+    // Trigger after preloader exits
     const preloader = document.getElementById('preloader');
     if (preloader) {
       const observer = new MutationObserver(() => {
@@ -409,14 +437,12 @@
         }
       });
       observer.observe(preloader, { attributes: true, attributeFilter: ['style'] });
-
-      // Fallback
-      setTimeout(() => enterTL.play(), 3200);
+      setTimeout(() => enterTL.play(), 3500);
     } else {
       enterTL.play();
     }
 
-    // ── Scroll animation: expand card, fly text apart ──
+    // ── Scroll: pin, slide name left, expand media ──
     const isDesktop = window.matchMedia('(min-width: 602px)').matches;
     if (!isDesktop) return;
 
@@ -427,36 +453,47 @@
         trigger: wrapper,
         pin: true,
         start: 'top top',
-        end: 'bottom+=150% top',
-        scrub: true,
+        end: 'bottom+=200% top',
+        scrub: 1.2,
         pinSpacing: true,
       }
     });
 
-    // "A CREATIVE" flies left, "DESIGNER" flies right
-    scrollTL
-      .fromTo(titleLeft, { x: 0 }, {
-        x: () => -(titleLeft.getBoundingClientRect().right + 40),
-        duration: 1.8,
-      })
-      .fromTo(titleRight, { x: 0 }, {
-        x: () => (window.innerWidth - titleRight.getBoundingClientRect().left + 40),
-        duration: 1.8,
-      }, '<');
+    // hg-1-wrapper slides left (name drifts while scrolling)
+    scrollTL.to(hg1Wrapper, {
+      xPercent: -30,
+      duration: 2,
+      ease: 'none',
+    });
 
-    // Media expands to fullscreen
-    scrollTL.fromTo(mediaWrapper, {
-      width: () => mediaWrapper.getBoundingClientRect().width,
-      height: () => mediaWrapper.getBoundingClientRect().height,
-    }, {
-      width: '100vw',
-      height: '100vh',
+    // "A CREATIVE" flies left, "DESIGNER" flies right
+    scrollTL.to(section.querySelector('.hg-2--left')!, {
+      x: () => -(section.querySelector<HTMLElement>('.hg-2--left')!.getBoundingClientRect().right + 80),
+      duration: 1.6,
+      ease: 'none',
+    }, '<');
+
+    scrollTL.to(section.querySelector('.hg-2--right')!, {
+      x: () => (window.innerWidth - section.querySelector<HTMLElement>('.hg-2--right')!.getBoundingClientRect().left + 80),
+      duration: 1.6,
+      ease: 'none',
+    }, '<');
+
+    // Media card expands to fullscreen
+    const mediaOuter = section.querySelector<HTMLElement>('.media-outer')!;
+    scrollTL.to(mediaWrapper, {
+      width: () => window.innerWidth + 'px',
+      height: () => window.innerHeight + 'px',
+      x: () => -(mediaOuter.getBoundingClientRect().left),
+      y: () => -(mediaOuter.getBoundingClientRect().top),
+      ease: 'none',
       duration: 2,
     }, '<+=0.2');
 
-    scrollTL.fromTo(mediaInner.querySelector('img')!, { scale: 1 }, {
-      scale: 1.2,
-      duration: 1,
+    scrollTL.to(mediaWrapper.querySelector('img')!, {
+      scale: 1.08,
+      duration: 2,
+      ease: 'none',
     }, '<');
   }
 

@@ -7,18 +7,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="t-cr-wrapper">
       <div class="t-cr">
 
-        <!-- Giant name title -->
-        <div class="title-intro">
+        <!-- Giant title: absolutely centered in 100vh window -->
+        <div class="t-box title-intro">
           <div class="hg-1-wrapper">
-            <h1 class="hg-1">About Giordi</h1>
+            <h1 class="hg-1" aria-label="About Giordi"><!-- chars by JS --></h1>
           </div>
         </div>
 
-        <!-- Photo with captions -->
-        <div class="media-intro-wrapper">
+        <!-- Media card: absolutely positioned below title -->
+        <div class="t-box media-intro-wrapper">
           <div class="media-intro">
             <div class="media-outer">
 
+              <!-- Captions above photo -->
               <div class="media-caption-container-wrapper">
                 <div class="media-caption-container">
                   <div class="media-caption media-caption--left">
@@ -30,18 +31,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
               </div>
 
+              <!-- Photo -->
               <div class="media-wrapper">
                 <img class="t-ma" src="/placeholder-about.jpg" alt="Giordi Fornari" />
               </div>
 
+              <!-- Social links below photo -->
               <div class="media-social-container-wrapper">
                 <div class="media-social-container">
-                  <a class="btn-cta" href="#" target="_blank">
-                    <div class="btn-cta-inner"><span class="btn-cta-text">RESUME</span></div>
-                  </a>
-                  <a class="btn-cta" href="https://linkedin.com" target="_blank" rel="noopener">
-                    <div class="btn-cta-inner"><span class="btn-cta-text">LINKEDIN</span></div>
-                  </a>
+                  <a class="media-social" href="#" target="_blank">RESUME</a>
+                  <a class="media-social" href="https://linkedin.com" target="_blank" rel="noopener">LINKEDIN</a>
                 </div>
               </div>
 
@@ -49,461 +48,381 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <!-- Body text + captions -->
-        <div class="section-body">
+        <!-- Body text: in-flow, margin-top pushes it below media -->
+        <div class="t-box section-body">
           <div class="body-caption-container">
-            <div class="body-caption body-caption-1">ADVOCATE OF<br>TYPE</div>
-            <div class="body-caption body-caption-2">CREATIVE, KIND,<br>A HUMAN BEING</div>
-            <div class="body-caption body-caption-3">COFFEE + CODE<br>ENJOYER</div>
+            <div class="body-caption">ADVOCATE OF<br />TYPE</div>
+            <div class="body-caption">CREATIVE, KIND,<br />A HUMAN BEING</div>
+            <div class="body-caption">COFFEE + CODE<br />ENJOYER</div>
           </div>
-
-          <div class="t-body">
-            Heya, I'm Giordi, a creative developer from Parma, Italy, working across interaction design, motion, and frontend engineering.<br><br>
-            I love the intersection of code and craft — building things that feel alive and move with intention.<br><br>
-            When I'm not at the screen, I'm usually shooting film, listening to obscure music, or trying new recipes.<br><br>
-            Feel free to reach out:<br>
-            <a href="mailto:giordi@example.com" class="body-email">giordi@example.com</a>
-          </div>
+          <p class="t-body">
+            HEYA, I'M GIORDI, A CREATIVE DEVELOPER FROM PARMA, ITALY, WORKING ACROSS INTERACTION DESIGN, MOTION, AND FRONTEND ENGINEERING. I LOVE THE INTERSECTION OF CODE AND CRAFT — BUILDING THINGS THAT FEEL ALIVE AND MOVE WITH INTENTION.
+          </p>
         </div>
 
       </div>
     </div>
   </section>
-
-  <!-- Skills / labels -->
-  <section class="section-skills">
-    <div class="t-cr">
-      <div class="skills-grid">
-        <div class="skill-col">
-          <div class="skill-label">SKILLS</div>
-          <ul class="skill-list">
-            <li>Interaction Design</li>
-            <li>Motion Design</li>
-            <li>Frontend Development</li>
-            <li>Creative Direction</li>
-            <li>Brand Identity</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <div class="skill-label">TOOLS</div>
-          <ul class="skill-list">
-            <li>Figma</li>
-            <li>After Effects</li>
-            <li>GSAP / Three.js</li>
-            <li>Astro / React</li>
-            <li>Cinema 4D</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <div class="skill-label">CURRENTLY</div>
-          <ul class="skill-list">
-            <li>Open to freelance</li>
-            <li>Parma, IT</li>
-            <li>44° N, 10° E</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Marquee footer -->
-  <div class="t-marquee" aria-hidden="true">
-    <div class="t-marquee-track">
-      {Array.from({ length: 6 }).map(() => (
-        <div class="t-marquee-item">
-          <div class="t-marquee-item-inner">CREATIVE DEVELOPER</div>
-          <div class="t-marquee-item-inner t-marquee-item-inner--sep">✦</div>
-          <div class="t-marquee-item-inner">MOTION DESIGN</div>
-          <div class="t-marquee-item-inner t-marquee-item-inner--sep">✦</div>
-          <div class="t-marquee-item-inner">INTERACTION</div>
-          <div class="t-marquee-item-inner t-marquee-item-inner--sep">✦</div>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="about-footer">
-    <div class="footer-inner">
-      <div class="footer-links">
-        <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener">LINKEDIN</a>
-        <a href="https://behance.net" target="_blank" rel="noopener">BEHANCE</a>
-        <a href="mailto:giordi@example.com">EMAIL</a>
-      </div>
-      <nav class="footer-nav">
-        <a href="/">Home</a>
-        <a href="/works/">Works</a>
-        <a href="/break/">Break</a>
-        <a href="/about/">About</a>
-      </nav>
-      <div class="footer-meta">
-        <span class="footer-location">PARMA, IT</span>
-        <span class="footer-copy">ALL RIGHTS RESERVED</span>
-      </div>
-    </div>
-  </footer>
-
 </BaseLayout>
 
 <style>
-/* About page uses olive bg */
+/* ── Section ─────────────────────────────────── */
 .section-about-banner {
-  background: var(--cl-about-bg, #4D5C04);
-  color: rgba(var(--cl-primary-white), 1);
-  min-height: 100dvh;
-  position: relative;
+  overflow: hidden;
+  width: 100%;
+  --height-factor: 1;
 }
 
 .t-cr-wrapper {
+  height: fit-content;
   position: relative;
+}
+
+/* Olive background: 100vh tall */
+.t-cr-wrapper::before {
+  background: #4D5C04;
+  content: '';
+  height: calc(845 / 1512 * 100vw + (100vh - 845 / 1512 * 100vw) * var(--height-factor));
+  position: absolute;
   width: 100%;
+  z-index: 0;
 }
 
 .t-cr {
-  padding: calc(80 / 1512 * 100vw) calc(30 / 1512 * 100vw);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  gap: calc(60 / 1512 * 100vw);
-  align-items: start;
+  color: rgba(var(--cl-text-1), 1);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  min-height: 100vh;
+  padding-bottom: calc(65 / 1512 * 100vw);
+  position: relative;
+  z-index: 1;
 }
 
-/* Giant title */
+.t-cr > .t-box {
+  width: 100%;
+}
+
+/* ── Giant title ─────────────────────────────── */
 .title-intro {
-  grid-column: 1 / 3;
-  overflow: hidden;
+  height: 100vh;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100vw;
 }
 
-.hg-1-wrapper { overflow: hidden; }
+.hg-1-wrapper {
+  left: 50%;
+  overflow: clip;
+  position: absolute;
+  top: calc(120 / 1512 * 100vw);
+  transform: translate(-50%);
+  width: 100%;
+}
 
 .hg-1 {
   font-family: mg, sans-serif;
-  font-weight: 900;
-  font-size: calc(180 / 1512 * 100vw);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: rgba(var(--cl-primary-white), 1);
+  font-size: calc(298 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 75%;
   margin: 0;
-  transform: translateY(100%);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Photo column */
-.media-intro-wrapper {
-  grid-column: 1;
+:global(.section-about-banner .hg-1 .char-wrap) {
+  display: inline-block;
+  overflow: clip;
   position: relative;
+}
+:global(.section-about-banner .hg-1 .char-wrap > div) {
+  display: inline-block;
+}
+
+/* ── Media card ──────────────────────────────── */
+.media-intro-wrapper {
+  height: calc(810 / 1512 * 100vw);
+  position: absolute;
+  top: calc(490 / 1512 * 100vw);
+  width: 100%;
+}
+
+.media-intro {
+  align-items: center;
+  display: flex;
+  height: fit-content;
+  justify-content: center;
+  padding: 0 calc(30 / 1512 * 100vw);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 1;
 }
 
 .media-outer {
+  height: calc(810 / 1512 * 100vw);
   position: relative;
+  width: calc(716 / 1512 * 100vw);
+  z-index: 1;
 }
 
+/* Captions above photo */
 .media-caption-container-wrapper {
-  margin-bottom: calc(12 / 1512 * 100vw);
+  left: 0;
+  position: absolute;
+  top: calc(-12 / 1512 * 100vw);
+  transform: translateY(-100%);
+  width: 100%;
 }
 
 .media-caption-container {
+  align-items: center;
   display: flex;
   justify-content: space-between;
+  opacity: 0.6;
+  width: 100%;
+}
+
+.media-caption {
+  font-family: Manrope, sans-serif;
+  font-size: calc(12 / 1512 * 100vw);
+  font-weight: 800;
+  overflow: clip;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .media-caption-inner {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.5;
+  display: block;
+  width: fit-content;
 }
 
+/* Photo */
 .media-wrapper {
-  width: 100%;
-  aspect-ratio: 854 / 1280;
+  height: 100%;
   overflow: hidden;
-  clip-path: inset(0 50% 0 50%);
+  width: 100%;
 }
 
 .t-ma {
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
-  transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+  width: 100%;
 }
 
+/* Social links */
 .media-social-container-wrapper {
-  margin-top: calc(20 / 1512 * 100vw);
+  margin-top: calc(21 / 1512 * 100vw);
+  position: relative;
 }
 
 .media-social-container {
   display: flex;
-  gap: calc(12 / 1512 * 100vw);
-}
-
-.btn-cta {
-  display: inline-flex;
-  align-items: center;
+  gap: calc(39 / 1512 * 100vw);
   justify-content: center;
-  border: 1px solid rgba(var(--cl-primary-white), 0.4);
-  padding: calc(10 / 1512 * 100vw) calc(20 / 1512 * 100vw);
-  text-decoration: none;
-  transition: border-color 0.3s ease, background 0.3s ease;
 }
 
-.btn-cta:hover {
-  border-color: rgba(var(--cl-primary-white), 1);
-  background: rgba(var(--cl-primary-white), 0.08);
-}
-
-.btn-cta-text {
+.media-social {
+  background-color: rgba(var(--cl-primary-dark), 1);
+  border-radius: calc(30 / 1512 * 100vw);
+  color: rgba(var(--cl-text-1), 1);
   font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.1em;
+  font-size: calc(14 / 1512 * 100vw);
+  font-weight: 800;
+  line-height: 100%;
+  padding: calc(3.5 / 1512 * 100vw) calc(10 / 1512 * 100vw);
+  text-decoration: none;
   text-transform: uppercase;
-  color: rgba(var(--cl-primary-white), 1);
 }
 
-/* Body column */
+/* ── Body section ────────────────────────────── */
 .section-body {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: calc(40 / 1512 * 100vw);
-  padding-top: calc(40 / 1512 * 100vw);
+  color: rgba(var(--cl-primary-dark), 1);
+  margin-top: calc(1560.5 / 1512 * 100vw);
+  padding: 0 calc(30 / 1512 * 100vw);
 }
 
 .body-caption-container {
-  display: flex;
-  flex-direction: column;
-  gap: calc(8 / 1512 * 100vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: space-between;
+  width: 100%;
 }
 
 .body-caption {
   font-family: Manrope, sans-serif;
+  font-size: calc(16 / 1512 * 100vw);
   font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.08em;
+  line-height: calc(20 / 1512 * 100vw);
   text-transform: uppercase;
-  opacity: 0.5;
-  line-height: 1.6;
+  width: fit-content;
+}
+
+.body-caption:first-child {
+  grid-column: 1 / 2;
+  text-align: left;
+}
+
+.body-caption:nth-child(2) {
+  grid-column: 2 / 3;
+  justify-self: center;
+  text-align: center;
+}
+
+.body-caption:nth-child(3) {
+  grid-column: 3 / 4;
+  justify-self: end;
+  text-align: right;
 }
 
 .t-body {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: calc(18 / 1512 * 100vw);
-  line-height: 1.65;
-  color: rgba(var(--cl-primary-white), 0.85);
-}
-
-.body-email {
-  color: rgba(var(--cl-primary-white), 1);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Skills section */
-.section-skills {
-  background: rgba(var(--cl-background-dark), 1);
-  color: rgba(var(--cl-primary-white), 1);
-  padding: calc(80 / 1512 * 100vw) calc(30 / 1512 * 100vw);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(40 / 1512 * 100vw);
-  border-top: 1px solid rgba(var(--cl-primary-white), 0.15);
-  padding-top: calc(40 / 1512 * 100vw);
-}
-
-.skill-label {
   font-family: Manrope, sans-serif;
+  font-size: calc(32 / 1512 * 100vw);
   font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.1em;
+  line-height: calc(35 / 1512 * 100vw);
+  margin: calc(79 / 1512 * 100vw) auto 0;
+  text-align: center;
   text-transform: uppercase;
-  opacity: 0.4;
-  margin-bottom: calc(20 / 1512 * 100vw);
+  width: calc(578 / 1512 * 100vw);
 }
 
-.skill-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: calc(10 / 1512 * 100vw);
-}
-
-.skill-list li {
-  font-family: mg, sans-serif;
-  font-weight: 700;
-  font-size: calc(22 / 1512 * 100vw);
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-/* Marquee */
-.t-marquee {
-  background: rgba(var(--cl-background-dark), 1);
-  border-top: 1px solid rgba(var(--cl-primary-white), 0.1);
-  overflow: hidden;
-  padding: calc(20 / 1512 * 100vw) 0;
-}
-
-.t-marquee-track {
-  display: flex;
-  gap: 0;
-  animation: marquee 20s linear infinite;
-  width: max-content;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.t-marquee-item {
-  display: flex;
-  align-items: center;
-  gap: calc(20 / 1512 * 100vw);
-  padding: 0 calc(20 / 1512 * 100vw);
-}
-
-.t-marquee-item-inner {
-  font-family: mg, sans-serif;
-  font-weight: 800;
-  font-size: calc(20 / 1512 * 100vw);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(var(--cl-primary-white), 0.5);
-  white-space: nowrap;
-}
-
-.t-marquee-item-inner--sep {
-  opacity: 0.3;
-  font-size: calc(14 / 1512 * 100vw);
-}
-
-/* Footer */
-.about-footer {
-  background: rgba(var(--cl-background-dark), 1);
-  color: rgba(var(--cl-primary-white), 1);
-  padding: calc(30 / 1512 * 100vw) calc(30 / 1512 * 100vw);
-  border-top: 1px solid rgba(var(--cl-primary-white), 0.1);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-links {
-  display: flex;
-  gap: calc(24 / 1512 * 100vw);
-}
-
-.footer-links a,
-.footer-nav a {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(12 / 1512 * 100vw);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(var(--cl-primary-white), 0.4);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-links a:hover,
-.footer-nav a:hover { color: rgba(var(--cl-primary-white), 1); }
-
-.footer-nav {
-  display: flex;
-  gap: calc(24 / 1512 * 100vw);
-}
-
-.footer-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: calc(4 / 1512 * 100vw);
-}
-
-.footer-location,
-.footer-copy {
-  font-family: Manrope, sans-serif;
-  font-weight: 700;
-  font-size: calc(11 / 1512 * 100vw);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.3;
-}
-
+/* ── Mobile ──────────────────────────────────── */
 @media (max-width: 601px) {
-  .t-cr {
-    grid-template-columns: 1fr;
-    padding: 80px 20px;
-    gap: 40px;
+  .hg-1 {
+    font-size: clamp(36px, 13vw, 100px);
+    white-space: nowrap;
   }
-  .title-intro { grid-column: 1; }
-  .hg-1 { font-size: clamp(48px, 14vw, 120px); }
-  .media-intro-wrapper { grid-column: 1; }
-  .section-body { grid-column: 1; }
-  .t-body { font-size: 16px; }
-  .skills-grid { grid-template-columns: 1fr; padding: 40px 20px; }
-  .footer-inner { flex-direction: column; gap: 20px; align-items: flex-start; }
+  .media-intro-wrapper {
+    height: auto;
+    position: relative;
+    top: auto;
+    margin-top: 40vh;
+  }
+  .media-intro { padding: 0 20px; }
+  .media-outer { width: 80vw; height: 96vw; }
+  .media-caption { font-size: 9px; }
+  .section-body { margin-top: 40px; padding: 0 20px; }
+  .body-caption { font-size: 10px; line-height: 14px; }
+  .t-body { font-size: 16px; line-height: 20px; width: 100%; }
+  .media-social { font-size: 11px; padding: 4px 12px; }
 }
 </style>
 
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
   gsap.registerPlugin(ScrollTrigger);
 
-  const h1 = document.querySelector<HTMLElement>('.hg-1');
-  const mediaWrapper = document.querySelector<HTMLElement>('.media-wrapper');
-  const mediaImg = document.querySelector<HTMLElement>('.t-ma');
-  const captionEls = document.querySelectorAll<HTMLElement>('.media-caption-inner');
-  const bodyEls = document.querySelectorAll<HTMLElement>('.body-caption, .t-body');
-  const skillItems = document.querySelectorAll<HTMLElement>('.skill-list li');
+  const NAME = 'ABOUT GIORDI';
 
-  const tl = gsap.timeline({ defaults: { ease: 'cubic-bezier(0.76, 0, 0.24, 1)' } });
+  function initAbout() {
+    const section = document.querySelector<HTMLElement>('.section-about-banner');
+    if (!section) return;
 
-  if (h1) tl.to(h1, { yPercent: 0, duration: 1.4 }, 0);
+    const h1 = section.querySelector<HTMLElement>('.hg-1');
+    const mediaWrapper = section.querySelector<HTMLElement>('.media-wrapper');
+    const captionLeft = section.querySelector<HTMLElement>('.media-caption--left .media-caption-inner');
+    const captionRight = section.querySelector<HTMLElement>('.media-caption--right .media-caption-inner');
+    const socialWrapper = section.querySelector<HTMLElement>('.media-social-container-wrapper');
+    const bodySection = section.querySelector<HTMLElement>('.section-body');
 
-  if (mediaWrapper && mediaImg) {
-    tl.to(mediaWrapper, {
-      clipPath: 'inset(0 0% 0 0%)',
-      duration: 1.4,
-    }, 0.2);
-    tl.fromTo(mediaImg, { scale: 1.1 }, { scale: 1, duration: 1.4 }, 0.2);
-  }
+    if (!h1) return;
 
-  if (captionEls.length) {
-    tl.fromTo(captionEls, { yPercent: 100, opacity: 0 }, {
-      yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.8,
-    }, 0.4);
-  }
-
-  if (bodyEls.length) {
-    tl.fromTo(bodyEls, { opacity: 0, y: 20 }, {
-      opacity: 1, y: 0, stagger: 0.1, duration: 0.8,
-    }, 0.6);
-  }
-
-  if (skillItems.length) {
-    gsap.fromTo(skillItems, { opacity: 0, y: 20 }, {
-      opacity: 1, y: 0,
-      duration: 0.6,
-      stagger: 0.05,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: '.section-skills', start: 'top 70%' },
+    // ── Build char-split h1 ──────────────────────
+    h1.textContent = '';
+    [...NAME].forEach(char => {
+      if (char === ' ') {
+        const space = document.createElement('span');
+        space.textContent = ' ';
+        space.style.display = 'inline-block';
+        h1.appendChild(space);
+        return;
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'char-wrap';
+      const inner = document.createElement('div');
+      inner.textContent = char;
+      wrap.appendChild(inner);
+      h1.appendChild(wrap);
     });
+
+    const charInners = [...h1.querySelectorAll<HTMLElement>('.char-wrap > div')];
+
+    // ── Initial states ───────────────────────────
+    gsap.set(charInners, { yPercent: 100 });
+    if (captionLeft) gsap.set(captionLeft, { yPercent: 100 });
+    if (captionRight) gsap.set(captionRight, { yPercent: 100 });
+    if (mediaWrapper) gsap.set(mediaWrapper, { clipPath: 'inset(0 0 100% 0)' });
+    if (socialWrapper) gsap.set(socialWrapper, { opacity: 0, y: 12 });
+
+    // ── Enter animation ───────────────────────────
+    const enterTL = gsap.timeline({ paused: true });
+
+    enterTL.to(charInners, {
+      yPercent: 0,
+      duration: 1.2,
+      ease: 'expo.out',
+      stagger: { each: 0.03 },
+    });
+
+    if (mediaWrapper) {
+      enterTL.to(mediaWrapper, {
+        clipPath: 'inset(0 0 0% 0)',
+        duration: 1.4,
+        ease: 'expo.out',
+      }, '-=0.8');
+    }
+
+    if (captionLeft && captionRight) {
+      enterTL.to([captionLeft, captionRight], {
+        yPercent: 0,
+        duration: 1.0,
+        ease: 'expo.out',
+      }, '<');
+    }
+
+    if (socialWrapper) {
+      enterTL.to(socialWrapper, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'expo.out',
+      }, '-=0.5');
+    }
+
+    // Play after preloader exits
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      const observer = new MutationObserver(() => {
+        if ((preloader as HTMLElement).style.pointerEvents === 'none') {
+          observer.disconnect();
+          enterTL.play();
+        }
+      });
+      observer.observe(preloader, { attributes: true, attributeFilter: ['style'] });
+      setTimeout(() => enterTL.play(), 3500);
+    } else {
+      enterTL.play();
+    }
+
+    // ── Body section: scroll reveal ──────────────
+    if (bodySection) {
+      const bodyEls = [...bodySection.querySelectorAll<HTMLElement>('.body-caption, .t-body')];
+      gsap.set(bodyEls, { opacity: 0, y: 24 });
+      gsap.to(bodyEls, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: bodySection, start: 'top 80%' },
+      });
+    }
   }
+
+  initAbout();
 </script>
