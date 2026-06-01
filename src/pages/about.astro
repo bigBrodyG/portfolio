@@ -59,7 +59,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="body-caption">COFFEE + CODE<br />ENJOYER</div>
           </div>
           <p class="t-body">
-            HEYA, I'M GIORDI, A CREATIVE DEVELOPER FROM PARMA, ITALY, WORKING ACROSS INTERACTION DESIGN, MOTION, AND FRONTEND ENGINEERING. I LOVE THE INTERSECTION OF CODE AND CRAFT — BUILDING THINGS THAT FEEL ALIVE AND MOVE WITH INTENTION.
+            I'M GIORDI — A CREATIVE DEVELOPER FROM PARMA, ITALY. I BUILD AT THE EDGE OF DESIGN AND ENGINEERING: WEBGL EXPERIENCES, SCROLL-CHOREOGRAPHED INTERFACES, AND TYPE-DRIVEN LAYOUTS WHERE EVERY PIXEL IS DELIBERATE. FIVE YEARS MAKING SCREENS FEEL ALIVE.
           </p>
         </div>
 
@@ -451,19 +451,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }, '-=0.5');
     }
 
-    // Play after preloader exits
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      const observer = new MutationObserver(() => {
-        if ((preloader as HTMLElement).style.pointerEvents === 'none') {
-          observer.disconnect();
-          enterTL.play();
-        }
-      });
-      observer.observe(preloader, { attributes: true, attributeFilter: ['style'] });
-      setTimeout(() => enterTL.play(), 3500);
-    } else {
+    // Trigger after preloader done
+    if ((window as any).__preloaderDone) {
       enterTL.play();
+    } else {
+      document.addEventListener('preloader:done', () => enterTL.play(), { once: true });
     }
 
     // ── Body section: scroll reveal ──────────────

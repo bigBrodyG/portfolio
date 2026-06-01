@@ -67,47 +67,55 @@ const chars = name.split('');
 <script>
   import gsap from 'gsap';
 
-  const preloader = document.getElementById('preloader')!;
+  const preloader = document.getElementById('preloader') as HTMLElement;
   const chars = preloader.querySelectorAll<HTMLElement>('.preloader-char');
-  const counter = document.getElementById('preloader-num')!;
+  const counter = document.getElementById('preloader-num') as HTMLElement;
   const header = document.querySelector<HTMLElement>('.main-header')!;
 
-  const tl = gsap.timeline({
-    onComplete() {
-      preloader.style.pointerEvents = 'none';
-      // mark first load done
-      (window as any).__firstLoad = true;
-    }
-  });
+  const isReturn = !!sessionStorage.getItem('portfolio-visited');
+  sessionStorage.setItem('portfolio-visited', '1');
 
-  // Count up 0 → 100
-  tl.to(counter, {
-    innerHTML: 100,
-    duration: 1.6,
-    ease: 'power2.inOut',
-    snap: { innerHTML: 1 },
-  });
+  function signalDone() {
+    preloader.style.pointerEvents = 'none';
+    (window as any).__preloaderDone = true;
+    (window as any).__firstLoad = true;
+    document.dispatchEvent(new CustomEvent('preloader:done'));
+  }
 
-  // Chars slide in staggered
-  tl.to(chars, {
-    yPercent: 0,
-    duration: 1.2,
-    ease: 'expo.out',
-    stagger: { each: 0.04 },
-  }, '-=1.0');
+  if (isReturn) {
+    // Navigating from another page — skip preloader, signal done immediately
+    preloader.style.display = 'none';
+    gsap.set(header, { opacity: 1 });
+    signalDone();
+  } else {
+    // First visit — full preloader animation
+    const tl = gsap.timeline({ onComplete: signalDone });
 
-  // Hold briefly then collapse up
-  tl.to(preloader, {
-    yPercent: -100,
-    duration: 1.0,
-    ease: 'expo.inOut',
-    delay: 0.3,
-  });
+    tl.to(counter, {
+      innerHTML: 100,
+      duration: 1.6,
+      ease: 'power2.inOut',
+      snap: { innerHTML: 1 },
+    });
 
-  // Nav fades in
-  tl.to(header, {
-    opacity: 1,
-    duration: 0.8,
-    ease: 'power2.out',
-  }, '-=0.4');
+    tl.to(chars, {
+      yPercent: 0,
+      duration: 1.2,
+      ease: 'expo.out',
+      stagger: { each: 0.04 },
+    }, '-=1.0');
+
+    tl.to(preloader, {
+      yPercent: -100,
+      duration: 1.0,
+      ease: 'expo.inOut',
+      delay: 0.3,
+    });
+
+    tl.to(header, {
+      opacity: 1,
+      duration: 0.8,
+      ease: 'power2.out',
+    }, '-=0.4');
+  }
 </script>

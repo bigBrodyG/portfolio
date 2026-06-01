@@ -44,6 +44,21 @@ const {
     <Preloader />
     <Nav />
     <Cursor />
+    <!-- Page transition overlay -->
+    <div id="page-transition" aria-hidden="true"></div>
+
+    <style is:global>
+      #page-transition {
+        background: #090909;
+        inset: 0;
+        pointer-events: none;
+        position: fixed;
+        transform: scaleY(0);
+        transform-origin: bottom center;
+        will-change: transform;
+        z-index: 9998;
+      }
+    </style>
 
     <slot />
 
@@ -59,6 +74,43 @@ const {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
+
+      // ── Page transition overlay ──────────────────
+      const pt = document.getElementById('page-transition') as HTMLElement | null;
+
+      // If arriving via page-transition, slide overlay out
+      if (pt && sessionStorage.getItem('portfolio-nav')) {
+        sessionStorage.removeItem('portfolio-nav');
+        gsap.set(pt, { scaleY: 1, transformOrigin: 'top center' });
+        gsap.to(pt, { scaleY: 0, duration: 0.55, ease: 'expo.inOut' });
+      }
+
+      // Intercept internal nav link clicks
+      document.addEventListener('click', (e: MouseEvent) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href')!;
+        if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:')) return;
+        if (link.target === '_blank') return;
+
+        e.preventDefault();
+
+        if (pt) {
+          pt.style.pointerEvents = 'all';
+          gsap.set(pt, { transformOrigin: 'bottom center' });
+          gsap.to(pt, {
+            scaleY: 1,
+            duration: 0.5,
+            ease: 'expo.inOut',
+            onComplete() {
+              sessionStorage.setItem('portfolio-nav', '1');
+              window.location.href = href;
+            },
+          });
+        } else {
+          window.location.href = href;
+        }
+      }, { capture: true });
     </script>
   </body>
 </html>

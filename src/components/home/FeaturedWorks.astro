@@ -26,7 +26,7 @@ const works = [
 
     <div class="t-card-container">
       {works.map((work, wi) => (
-        <div class="t-card">
+        <div class="t-card" data-wi={wi}>
           <a href={`/works/`} class="t-card-link">
             <div class="t-card-inner">
               <span class="t-card-number">{work.num}</span>
@@ -34,11 +34,6 @@ const works = [
                 <div class="t-card-media">
                   <div class="t-card-featured-image-wrapper">
                     <div class="t-card-featured-image feat-art" data-wi={wi}></div>
-                  </div>
-                  <div class="hover-reveal">
-                    <div class="hover-reveal__inner">
-                      <div class="hover-reveal__img feat-art" data-wi={wi}></div>
-                    </div>
                   </div>
                 </div>
                 <div class="t-card-meta">
@@ -52,6 +47,13 @@ const works = [
           </a>
         </div>
       ))}
+    </div>
+
+    <!-- Shared cursor-following hover reveal -->
+    <div class="works-cursor-reveal" id="worksCursorReveal" aria-hidden="true">
+      <div class="wcr-inner">
+        <div class="wcr-img feat-art" id="worksCursorImg" data-wi="0"></div>
+      </div>
     </div>
 
     <div class="works-footer">
@@ -247,27 +249,34 @@ const works = [
   opacity: 0.45;
 }
 
-/* Hover reveal image */
-.hover-reveal {
-  position: absolute;
-  top: 0; left: 0;
-  pointer-events: none;
+/* Cursor-following hover reveal */
+.works-cursor-reveal {
+  height: calc(210 / 1512 * 100vw);
+  left: 0;
   opacity: 0;
-  z-index: -1;
-  width: calc(280 / 1512 * 100vw);
-  height: calc(190 / 1512 * 100vw);
-  will-change: transform;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: calc(300 / 1512 * 100vw);
+  will-change: transform, opacity;
+  z-index: 500;
 }
 
-.hover-reveal__inner {
-  width: 100%;
+.wcr-inner {
   height: 100%;
   overflow: hidden;
+  width: 100%;
 }
 
-.hover-reveal__img {
+.wcr-img {
   height: 100%;
   width: 100%;
+}
+
+@media (max-width: 601px) {
+  .works-cursor-reveal { display: none; }
 }
 
 /* Footer */
@@ -338,5 +347,32 @@ const works = [
       stagger: 0.1,
       scrollTrigger: { trigger: section, start: 'top 60%' },
     });
+
+    // Cursor-following hover reveal (desktop only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const reveal = document.getElementById('worksCursorReveal') as HTMLElement;
+      const revealImg = document.getElementById('worksCursorImg') as HTMLElement;
+
+      if (reveal && revealImg) {
+        const moveX = gsap.quickTo(reveal, 'x', { duration: 0.55, ease: 'power3.out' });
+        const moveY = gsap.quickTo(reveal, 'y', { duration: 0.55, ease: 'power3.out' });
+
+        document.addEventListener('mousemove', (e: MouseEvent) => {
+          moveX(e.clientX);
+          moveY(e.clientY);
+        });
+
+        cards.forEach((card) => {
+          const wi = card.dataset.wi ?? '0';
+          card.addEventListener('mouseenter', () => {
+            revealImg.setAttribute('data-wi', wi);
+            gsap.to(reveal, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(reveal, { opacity: 0, duration: 0.2, ease: 'power2.in' });
+          });
+        });
+      }
+    }
   }
 </script>

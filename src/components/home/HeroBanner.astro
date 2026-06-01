@@ -512,19 +512,11 @@
       opacity: 0.5, yPercent: 0, duration: 1.0, ease: 'expo.out',
     }, '-=0.6');
 
-    // Trigger after preloader
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      const observer = new MutationObserver(() => {
-        if ((preloader as HTMLElement).style.pointerEvents === 'none') {
-          observer.disconnect();
-          enterTL.play();
-        }
-      });
-      observer.observe(preloader, { attributes: true, attributeFilter: ['style'] });
-      setTimeout(() => { if (!enterTL.isActive() && enterTL.time() === 0) enterTL.play(); }, 3500);
-    } else {
+    // Trigger after preloader done
+    if ((window as any).__preloaderDone) {
       enterTL.play();
+    } else {
+      document.addEventListener('preloader:done', () => enterTL.play(), { once: true });
     }
 
     // ── Scroll: pin + dissolve + expand media ────
@@ -570,7 +562,7 @@
       y: () => -(mediaOuter.getBoundingClientRect().top),
       ease: 'none', duration: 2,
     }, '<+=0.2');
-    scrollTL.to(mediaWrapper.querySelector('img')!, {
+    scrollTL.to(mediaWrapper.querySelector('.t-ma')!, {
       scale: 1.08, duration: 2, ease: 'none',
     }, '<');
   }
