@@ -698,9 +698,17 @@ const total = projects.length;
     }
   }
 
-  document.getElementById('slide-prev')?.addEventListener('click', () => goTo(current - 1));
-  document.getElementById('slide-next')?.addEventListener('click', () => goTo(current + 1));
-  navNums.forEach((n, i) => n.addEventListener('click', () => goTo(i)));
+  function activateButton(el: HTMLElement | null, action: () => void) {
+    if (!el) return;
+    el.addEventListener('click', action);
+    el.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); }
+    });
+  }
+
+  activateButton(document.getElementById('slide-prev'), () => goTo(current - 1));
+  activateButton(document.getElementById('slide-next'), () => goTo(current + 1));
+  navNums.forEach((n, i) => activateButton(n as HTMLElement, () => goTo(i)));
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') goTo(current - 1);

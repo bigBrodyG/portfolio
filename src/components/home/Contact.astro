@@ -1,0 +1,207 @@
+---
+---
+
+<section class="section-contact">
+  <div class="contact-inner">
+
+    <div class="contact-label-row">
+      <div class="contact-label"><div>GET IN TOUCH</div></div>
+      <div class="contact-label contact-label--right"><div>OPEN TO WORK · 2025</div></div>
+    </div>
+
+    <div class="contact-cta">
+      <div class="contact-cta-line"><div>LET'S</div></div>
+      <div class="contact-cta-line"><div>WORK</div></div>
+      <div class="contact-cta-line contact-cta-line--italic"><div>TOGETHER</div></div>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:hello@giordi.dev" class="contact-email">
+        <span class="contact-email-inner">HELLO@GIORDI.DEV</span>
+      </a>
+      <div class="contact-social">
+        <a href="https://linkedin.com/in/giordi-fornari" class="contact-social-link" target="_blank" rel="noopener">
+          <span>LINKEDIN</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/giordi-dev" class="contact-social-link" target="_blank" rel="noopener">
+          <span>GITHUB</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-footer">
+      <span>© 2025 GIORDI FORNARI</span>
+      <span>PARMA, ITALY</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.section-contact {
+  background: rgba(var(--cl-background-dark), 1);
+  color: rgba(var(--cl-primary-white), 1);
+  overflow: hidden;
+  padding: calc(80 / 1512 * 100vw) calc(30 / 1512 * 100vw) calc(60 / 1512 * 100vw);
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(48 / 1512 * 100vw);
+}
+
+/* Label row */
+.contact-label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.contact-label {
+  font-family: Manrope, sans-serif;
+  font-size: calc(12 / 1512 * 100vw);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  text-transform: uppercase;
+  color: rgba(var(--cl-primary-white), 0.4);
+}
+
+.contact-label > div { transform: translateY(100%); }
+
+/* Big CTA type */
+.contact-cta {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-cta-line {
+  font-family: mg, sans-serif;
+  font-weight: 900;
+  font-size: calc(280 / 1512 * 100vw);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.contact-cta-line > div { transform: translateY(105%); }
+
+.contact-cta-line--italic {
+  font-style: italic;
+  font-weight: 700;
+  color: rgba(var(--cl-primary-white), 0.25);
+}
+
+/* Links */
+.contact-links {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  padding-top: calc(20 / 1512 * 100vw);
+  border-top: 1px solid rgba(var(--cl-primary-white), 0.1);
+}
+
+.contact-email {
+  font-family: mg, sans-serif;
+  font-size: calc(32 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+}
+
+.contact-email:hover { opacity: 0.6; }
+
+.contact-email-inner { display: block; }
+
+.contact-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(8 / 1512 * 100vw);
+}
+
+.contact-social-link {
+  display: flex;
+  align-items: center;
+  gap: calc(6 / 1512 * 100vw);
+  font-family: Manrope, sans-serif;
+  font-size: calc(13 / 1512 * 100vw);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.contact-social-link:hover { opacity: 1; }
+
+/* Footer */
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: Manrope, sans-serif;
+  font-size: calc(11 / 1512 * 100vw);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.25;
+}
+
+/* Mobile */
+@media (max-width: 601px) {
+  .section-contact { padding: 60px 20px 40px; }
+  .contact-inner { gap: 32px; }
+  .contact-label { font-size: 10px; }
+  .contact-cta-line { font-size: clamp(52px, 16vw, 180px); }
+  .contact-email { font-size: clamp(18px, 5vw, 40px); }
+  .contact-social { gap: 6px; }
+  .contact-social-link { font-size: 11px; }
+  .contact-footer { font-size: 9px; }
+}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('.section-contact');
+  if (section) {
+    const labels = section.querySelectorAll<HTMLElement>('.contact-label > div');
+    const lines = section.querySelectorAll<HTMLElement>('.contact-cta-line > div');
+    const emailInner = section.querySelector<HTMLElement>('.contact-email-inner');
+    const footer = section.querySelector<HTMLElement>('.contact-footer');
+
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: section, start: 'top 75%' },
+    });
+
+    tl.to(labels, {
+      yPercent: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04,
+    });
+
+    tl.to(lines, {
+      yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.06,
+    }, '<+=0.1');
+
+    if (emailInner) {
+      gsap.set(emailInner, { yPercent: 100 });
+      tl.to(emailInner, {
+        yPercent: 0, duration: 1.0, ease: 'expo.out',
+      }, '<+=0.3');
+    }
+
+    if (footer) {
+      gsap.set(footer, { opacity: 0, y: 12 });
+      tl.to(footer, {
+        opacity: 0.25, y: 0, duration: 0.8, ease: 'power2.out',
+      }, '-=0.4');
+    }
+  }
+</script>
