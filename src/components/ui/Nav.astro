@@ -7,9 +7,11 @@ const navLinks = [
 ];
 
 const { pathname } = Astro.url;
+const normalPath = pathname.replace(/\/$/, '') || '/';
 function isActive(href: string) {
-  if (href === '/') return pathname === '/';
-  return pathname.startsWith(href);
+  const normalHref = href.replace(/\/$/, '') || '/';
+  if (normalHref === '/') return normalPath === '/';
+  return normalPath === normalHref || normalPath.startsWith(normalHref + '/');
 }
 ---
 
