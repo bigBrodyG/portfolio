@@ -479,14 +479,16 @@ const total = projects.length;
 
 /* ── Mobile ─────────────────────────────────── */
 @media (max-width: 601px) {
-  .t-hg { font-size: clamp(60px, 18vw, 140px); }
-  .card-container-wrapper { width: 75vw; height: 80vw; }
-  .card-container { height: 80vw; }
-  .t-card { width: 75vw; height: 80vw; }
-  .title-slider-inner { font-size: clamp(8px, 2.5vw, 14px); }
-  .title-slider-container-wrapper { height: clamp(60px, 15vw, 108px); }
-  .title-slider-item { height: clamp(8px, 2.5vw, 14px); }
+  .t-hg { font-size: clamp(60px, 18vw, 140px); opacity: 0.12; }
+  .card-slider { padding-top: 50px; box-sizing: border-box; }
+  .card-container-wrapper { width: 78vw; height: 85vw; }
+  .card-container { height: 85vw; }
+  .t-card { width: 78vw; height: 85vw; }
+  .title-slider-inner { font-size: clamp(12px, 3.5vw, 20px); }
+  .title-slider-container-wrapper { height: clamp(16px, 4vw, 24px); }
+  .title-slider-item { height: clamp(16px, 4vw, 24px); }
   .t-slide-navigation { font-size: 10px; }
+  .t-slide-navigation-container { padding: 0 20px; }
   .t-slide-navigation-number { font-size: 8px; }
   .t-slide-number-container { right: 16px; bottom: 20px; }
   .t-slide-number-current { height: 16px; }

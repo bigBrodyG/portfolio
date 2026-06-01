@@ -57,6 +57,11 @@ const total = projects.length;
       </div>
     </div>
 
+    <!-- Giant title watermark -->
+    <div class="t-hg-wrapper">
+      <h2 class="t-hg" aria-hidden="true"><!-- chars by JS --></h2>
+    </div>
+
     <!-- Title slider (vertical column, window near top of page) -->
     <div class="title-slider" aria-hidden="true">
       <div class="title-slider-container-wrapper">
@@ -228,6 +233,44 @@ const total = projects.length;
   right: 0;
   height: 1px;
   background: rgba(var(--cl-primary-white), 0.06);
+}
+
+/* ── Watermark ──────────────────────────────── */
+.t-hg-wrapper {
+  height: 100dvh;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  padding-left: calc(30 / 1512 * 100vw);
+}
+
+.t-hg {
+  color: rgba(var(--cl-primary-white), 1);
+  font-family: mg, sans-serif;
+  font-size: calc(298 / 1512 * 100vw);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 0.75;
+  margin: 0;
+  opacity: 0.08;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:global(.list-curated-work .t-hg .char-wrap) {
+  display: inline-block;
+  overflow: clip;
+  position: relative;
+}
+
+:global(.list-curated-work .t-hg .char-wrap > div) {
+  display: inline-block;
 }
 
 /* ── Title slider (vertical, window near top) ── */
@@ -464,20 +507,16 @@ const total = projects.length;
 
 /* ── Mobile ─────────────────────────────────── */
 @media (max-width: 601px) {
-  .card-container-wrapper {
-    width: 85vw;
-  }
-  .card-container {
-    height: 55vw;
-  }
-  .t-card {
-    width: 85vw;
-    height: 55vw;
-  }
-  .title-slider-inner { font-size: clamp(10px, 3vw, 18px); }
-  .title-slider-container-wrapper { height: clamp(14px, 3vw, 24px); }
-  .title-slider-item { height: clamp(14px, 3vw, 24px); }
+  .t-hg { font-size: clamp(60px, 18vw, 140px); }
+  .card-slider { padding-top: 50px; box-sizing: border-box; }
+  .card-container-wrapper { width: 88vw; }
+  .card-container { height: calc(88vw * 0.596); }
+  .t-card { width: 88vw; height: calc(88vw * 0.596); }
+  .title-slider-inner { font-size: clamp(12px, 3.5vw, 20px); }
+  .title-slider-container-wrapper { height: clamp(16px, 4vw, 24px); }
+  .title-slider-item { height: clamp(16px, 4vw, 24px); }
   .t-slide-navigation { font-size: 10px; }
+  .t-slide-navigation-container { padding: 0 20px; }
   .t-slide-navigation-number { font-size: 8px; }
   .play-state { font-size: 9px; bottom: 20px; left: 16px; }
   .t-slide-number-container { right: 16px; bottom: 20px; }
@@ -489,6 +528,24 @@ const total = projects.length;
 
 <script>
   import gsap from 'gsap';
+
+  // Build WORKS watermark
+  const h2 = document.querySelector<HTMLElement>('.list-curated-work .t-hg');
+  if (h2) {
+    h2.textContent = '';
+    [...'WORKS'].forEach(char => {
+      const wrap = document.createElement('div');
+      wrap.className = 'char-wrap';
+      wrap.style.display = 'inline-block';
+      wrap.style.overflow = 'hidden';
+      wrap.style.position = 'relative';
+      const inner = document.createElement('div');
+      inner.style.display = 'inline-block';
+      inner.textContent = char;
+      wrap.appendChild(inner);
+      h2.appendChild(wrap);
+    });
+  }
 
   let current = 0;
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.list-curated-work .t-card'));

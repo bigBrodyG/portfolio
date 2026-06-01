@@ -150,6 +150,14 @@ nav {
   .time, .coords { display: none; }
   .location { gap: 5px; }
   nav { gap: 16px; }
+  .nav-item__outer {
+    position: relative;
+  }
+  .nav-item__outer::before {
+    content: '';
+    position: absolute;
+    inset: -14px -8px;
+  }
 }
 </style>
 
