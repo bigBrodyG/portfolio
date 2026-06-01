@@ -20,9 +20,10 @@
 
 /* ─── Design tokens ─── */
 :root {
-  /* Responsive scale: calc(Npx / 1512 * 100vw) */
+  /* Responsive scale: calc(N/var(--base-size)*var(--base-vw)) */
   --base-size: 1512;
   --base-vw: 100vw;
+  --base-size-desktop-h: 845;
 
   /* Colors as RGB components for rgba() usage */
   --cl-primary-white:    235,234,228;   /* #EBEAE4 cream */
@@ -74,6 +75,22 @@ a {
 /* ─── Scrollbar hide ─── */
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
+
+/* ─── Interactive defaults ─── */
+button, [role="button"], [tabindex]:not([tabindex="-1"]) {
+  cursor: pointer;
+}
+
+/* ─── Focus-visible ring ─── */
+:focus-visible {
+  outline: 2px solid rgba(var(--cl-primary-white), 0.8);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.dark-page :focus-visible {
+  outline-color: rgba(var(--cl-primary-white), 0.8);
+}
 
 /* ─── Accessibility ─── */
 @media (prefers-reduced-motion: reduce) {
