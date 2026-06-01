@@ -125,6 +125,7 @@ export class LiquidText {
   private text: string;
   private color: string;
   private fill: number;
+  private fontStack: string;
   private dpr: number;
 
   private raf = 0;
@@ -143,6 +144,7 @@ export class LiquidText {
     this.text = opts.text;
     this.color = opts.color ?? '#DF6A58';
     this.fill = opts.fill ?? 0.92;
+    this.fontStack = opts.fontStack ?? "800 1px 'Syne', sans-serif";
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -226,15 +228,17 @@ export class LiquidText {
     const SAFE_X = 0.86;
     const SAFE_Y = 0.70;
 
+    const mkFont = (sz: number) => this.fontStack.replace('1px', `${Math.floor(sz)}px`);
+
     // Start by sizing to a fraction of canvas height; we'll shrink if width overshoots.
     let size = h * SAFE_Y;
-    ctx.font = `800 ${size}px 'Syne', sans-serif`;
+    ctx.font = mkFont(size);
     let mw = ctx.measureText(this.text).width;
 
     const widthBudget = w * this.fill * SAFE_X;
     if (mw > widthBudget) {
       size *= widthBudget / mw;
-      ctx.font = `800 ${Math.floor(size)}px 'Syne', sans-serif`;
+      ctx.font = mkFont(size);
     }
 
     // Final safety: clamp by ascent.
@@ -242,7 +246,7 @@ export class LiquidText {
     const ascent = (m.actualBoundingBoxAscent || size * 0.72) + (m.actualBoundingBoxDescent || size * 0.18);
     if (ascent > h * 0.85) {
       size *= (h * 0.85) / ascent;
-      ctx.font = `800 ${Math.floor(size)}px 'Syne', sans-serif`;
+      ctx.font = mkFont(size);
     }
     ctx.fillText(this.text, w / 2, h / 2);
     this.texture.needsUpdate = true;
