@@ -31,9 +31,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
               </div>
 
-              <!-- Photo -->
+              <!-- Photo: generative portrait art -->
               <div class="media-wrapper">
-                <img class="t-ma" src="/placeholder-about.jpg" alt="Giordi Fornari" />
+                <div class="t-ma about-media-art" role="img" aria-label="Giordi Fornari portrait">
+                  <span class="ama-ghost" aria-hidden="true">G</span>
+                  <div class="ama-tag">CREATIVE DEV · PARMA</div>
+                </div>
               </div>
 
               <!-- Social links below photo -->
@@ -214,6 +217,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   width: 100%;
 }
 
+/* About media art */
+.about-media-art {
+  background: #1A2C0E;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-media-art::before {
+  background: radial-gradient(ellipse 75% 65% at 55% 35%, rgba(141, 164, 28, 0.28), transparent 65%);
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.about-media-art::after {
+  background: radial-gradient(circle at 15% 85%, rgba(9, 9, 9, 0.6), transparent 55%);
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.ama-ghost {
+  bottom: -0.1em;
+  color: rgba(235, 234, 228, 0.06);
+  font-family: mg, sans-serif;
+  font-size: calc(600 / 1512 * 100vw);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: -0.04em;
+  text-transform: uppercase;
+  user-select: none;
+  z-index: 1;
+}
+
+.ama-tag {
+  bottom: calc(20 / 1512 * 100vw);
+  color: rgba(235, 234, 228, 0.4);
+  font-family: Manrope, sans-serif;
+  font-size: calc(10 / 1512 * 100vw);
+  font-weight: 800;
+  left: calc(20 / 1512 * 100vw);
+  letter-spacing: 0.12em;
+  position: absolute;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+@media (max-width: 601px) {
+  .ama-ghost { font-size: 90vw; }
+  .ama-tag { font-size: 9px; bottom: 14px; left: 14px; }
+}
+
 /* Social links */
 .media-social-container-wrapper {
   margin-top: calc(21 / 1512 * 100vw);
@@ -302,7 +359,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     top: auto;
     margin-top: 40vh;
   }
-  .media-intro { padding: 0 20px; }
+  .media-intro { padding: 0 20px; position: relative; top: auto; height: auto; }
   .media-outer { width: 80vw; height: 96vw; }
   .media-caption { font-size: 9px; }
   .section-body { margin-top: 40px; padding: 0 20px; }

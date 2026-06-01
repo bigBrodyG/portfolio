@@ -71,10 +71,16 @@ const total = projects.length;
           {projects.map((p, i) => (
             <div class={`t-card ${i === 0 ? 'is--active' : ''}`} data-index={i}>
               <div class="t-card-media">
-                <img class="t-card-hover-media" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt={p.title} />
-                <picture class="t-card-featured-image-wrapper">
-                  <img class="t-card-featured-image" src={`/placeholder-work-${(i % 4) + 1}.jpg`} alt="" />
-                </picture>
+                <div class="t-card-hover-media card-art" data-art={(i + 2) % 6}>
+                  <div class="ca-shape-el"></div>
+                  <span class="ca-ghost" aria-hidden="true">{p.title.charAt(0)}</span>
+                  <div class="ca-content">
+                    <div class="ca-year">{p.year}</div>
+                    <div class="ca-title">{p.title}</div>
+                    <div class="ca-tagline">{p.tags.join(' · ')}</div>
+                  </div>
+                </div>
+                <div class="t-card-featured-image-wrapper ca-scrim"></div>
               </div>
             </div>
           ))}
@@ -477,6 +483,94 @@ const total = projects.length;
   font-size: calc(12 / 1512 * 100vw);
 }
 
+/* ── Generative card art ─────────────────────── */
+.card-art {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.card-art[data-art="0"] { background: #0F1C2E; --ca: #E06B4A; }
+.card-art[data-art="1"] { background: #1A1228; --ca: #C44E8C; }
+.card-art[data-art="2"] { background: #1C2810; --ca: #7DC44E; }
+.card-art[data-art="3"] { background: #080E1A; --ca: #5E8DD4; }
+.card-art[data-art="4"] { background: #1A1208; --ca: #C4984E; }
+.card-art[data-art="5"] { background: #14081C; --ca: #9058D4; }
+
+.ca-shape-el {
+  aspect-ratio: 1;
+  background: var(--ca, #E06B4A);
+  border-radius: 50%;
+  opacity: 0.14;
+  position: absolute;
+  width: 70%;
+}
+
+.card-art[data-art="0"] .ca-shape-el { right: -22%; top: -18%; }
+.card-art[data-art="1"] .ca-shape-el { right: -18%; bottom: -22%; }
+.card-art[data-art="2"] .ca-shape-el { left: -18%; top: -16%; }
+.card-art[data-art="3"] .ca-shape-el { left: -14%; bottom: -18%; }
+.card-art[data-art="4"] .ca-shape-el { right: -25%; top: 10%; }
+.card-art[data-art="5"] .ca-shape-el { left: 15%; top: -44%; }
+
+.ca-ghost {
+  color: var(--ca, #E06B4A);
+  font-family: mg, sans-serif;
+  font-size: calc(290 / 1512 * 100vw);
+  font-weight: 900;
+  left: calc(-2 / 1512 * 100vw);
+  line-height: 1;
+  opacity: 0.09;
+  pointer-events: none;
+  position: absolute;
+  text-transform: uppercase;
+  top: 50%;
+  transform: translateY(-50%);
+  user-select: none;
+}
+
+.ca-content {
+  bottom: calc(18 / 1512 * 100vw);
+  left: calc(16 / 1512 * 100vw);
+  position: absolute;
+  right: calc(16 / 1512 * 100vw);
+}
+
+.ca-year {
+  color: var(--ca, #E06B4A);
+  font-family: Manrope, sans-serif;
+  font-size: calc(9 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: calc(4 / 1512 * 100vw);
+  text-transform: uppercase;
+}
+
+.ca-title {
+  color: rgba(235, 234, 228, 0.92);
+  font-family: mg, sans-serif;
+  font-size: calc(16 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.ca-tagline {
+  color: rgba(235, 234, 228, 0.3);
+  font-family: Manrope, sans-serif;
+  font-size: calc(8 / 1512 * 100vw);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-top: calc(5 / 1512 * 100vw);
+  text-transform: uppercase;
+}
+
+.ca-scrim {
+  background: rgba(0, 0, 0, 0.55);
+}
+
 /* ── Mobile ─────────────────────────────────── */
 @media (max-width: 601px) {
   .t-hg { font-size: clamp(60px, 18vw, 140px); opacity: 0.12; }
@@ -494,6 +588,11 @@ const total = projects.length;
   .t-slide-number-current { height: 16px; }
   .t-slide-number-current-item { height: 16px; }
   .t-slide-number-current-inner { font-size: 12px; }
+  .ca-ghost { font-size: 52vw; }
+  .ca-content { bottom: 12px; left: 12px; right: 12px; }
+  .ca-year { font-size: 8px; margin-bottom: 3px; }
+  .ca-title { font-size: 12px; }
+  .ca-tagline { font-size: 8px; margin-top: 3px; }
 }
 </style>
 

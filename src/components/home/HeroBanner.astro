@@ -36,7 +36,13 @@
 
           <!-- Media card (expands to fullscreen on scroll) -->
           <div class="media-wrapper">
-            <img class="t-ma" src="/placeholder-hero.jpg" alt="Giordi Fornari — featured work" />
+            <div class="t-ma hero-media-art" role="img" aria-label="Giordi Fornari — Creative Developer, Parma Italy">
+              <span class="hma-ghost" aria-hidden="true">GF</span>
+              <div class="hma-info">
+                <div class="hma-location">PARMA · ITALY · 2025</div>
+                <div class="hma-role">CREATIVE DEVELOPER</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -200,6 +206,60 @@
   height: 100%;
   object-fit: cover;
   width: 100%;
+}
+
+/* ── Hero media art ───────────────────────────── */
+.hero-media-art {
+  background: #090909;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-media-art::before {
+  background: radial-gradient(ellipse 85% 75% at 65% 40%, rgba(223, 106, 88, 0.24), transparent 70%);
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.hma-ghost {
+  bottom: -0.12em;
+  color: rgba(235, 234, 228, 0.06);
+  font-family: mg, sans-serif;
+  font-size: calc(200 / 1512 * 100vw);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: -0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.hma-info {
+  bottom: calc(16 / 1512 * 100vw);
+  left: calc(16 / 1512 * 100vw);
+  position: absolute;
+  z-index: 1;
+}
+
+.hma-location {
+  color: rgba(235, 234, 228, 0.35);
+  font-family: Manrope, sans-serif;
+  font-size: calc(9 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hma-role {
+  color: rgba(235, 234, 228, 0.88);
+  font-family: mg, sans-serif;
+  font-size: calc(13 / 1512 * 100vw);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-top: calc(3 / 1512 * 100vw);
+  text-transform: uppercase;
 }
 
 /* ── Media captions (above card) ─────────────── */
