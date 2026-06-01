@@ -20,7 +20,10 @@
     </div>
 
     <div class="t-media">
-      <img src="/placeholder-intro.jpg" alt="" aria-hidden="true" />
+      <div class="intro-art" aria-hidden="true">
+        <span class="ia-ghost">P</span>
+        <div class="ia-tag">PURPOSEFUL · 2025</div>
+      </div>
     </div>
 
     <div class="t-title t-title--2">
@@ -108,11 +111,50 @@
   clip-path: inset(0 50% 0 50%);
 }
 
-.t-media img {
+.intro-art {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: #0f0c08;
+  position: relative;
+  overflow: hidden;
   transform: scale(2);
+}
+
+.intro-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 62% 38%, rgba(223, 106, 88, 0.32), transparent 65%);
+}
+
+.ia-ghost {
+  bottom: -0.1em;
+  color: rgba(235, 234, 228, 0.05);
+  font-family: mg, sans-serif;
+  font-size: 4em;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: -0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.ia-tag {
+  bottom: calc(10 / 1512 * 100vw);
+  color: rgba(235, 234, 228, 0.35);
+  font-family: Manrope, sans-serif;
+  font-size: calc(9 / 1512 * 100vw);
+  font-weight: 800;
+  left: calc(10 / 1512 * 100vw);
+  letter-spacing: 0.12em;
+  position: absolute;
+  text-transform: uppercase;
+}
+
+@media (max-width: 601px) {
+  .ia-tag { font-size: 8px; bottom: 8px; left: 8px; }
 }
 
 .intro-stacked {
@@ -160,7 +202,7 @@
     const titleLeft = section.querySelector<HTMLElement>('.t-title--1 .t-line > div');
     const titleRight = section.querySelector<HTMLElement>('.t-title--2 .t-line > div');
     const media = section.querySelector<HTMLElement>('.t-media');
-    const mediaImg = section.querySelector<HTMLElement>('.t-media img');
+    const mediaImg = section.querySelector<HTMLElement>('.t-media .intro-art');
     const captionLines = section.querySelectorAll<HTMLElement>('.t-caption > div > div');
     const words = section.querySelectorAll<HTMLElement>('.intro-word');
 
