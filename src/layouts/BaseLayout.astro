@@ -87,11 +87,16 @@ const {
 
       // Intercept internal nav link clicks
       document.addEventListener('click', (e: MouseEvent) => {
+        // Let modifier-key combos and non-primary buttons pass through
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
         const link = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
         if (!link) return;
         const href = link.getAttribute('href')!;
         if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:')) return;
         if (link.target === '_blank') return;
+        // Skip if already on this page
+        if (window.location.pathname === href || window.location.pathname === href.replace(/\/$/, '')) return;
 
         e.preventDefault();
 
